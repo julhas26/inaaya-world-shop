@@ -136,3 +136,18 @@ a.cat{text-decoration:none;color:inherit;display:block}
 .soc-ig{color:#E1306C!important}
 .soc-tt{color:#000!important}
 .soc-wa{color:#25D366!important}
+.social-btn{display:block;text-align:center;padding:12px;border-radius:12px;margin:8px 0;font-weight:700;text-decoration:none;color:#fff}
+.gmail-btn{background:#fff;color:#333;border:1px solid #ddd}
+.gmail-btn b{color:#EA4335}
+.fb-btn{background:#1877F2}
+.ig-btn{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+@media(max-width:860px){
+  .nav{flex-wrap:wrap;justify-content:center;padding:8px 12px;gap:8px}
+  .nav .logo{height:46px}
+  .nav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;font-size:14px;order:3;width:100%}
+  .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .cats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .hero{padding:36px 18px}
+  .section{padding:36px 16px}
+  .drawer{width:100%;max-width:100%}
+}
