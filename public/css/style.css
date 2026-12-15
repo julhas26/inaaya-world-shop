@@ -130,3 +130,9 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);border-co
 .auth-btns{display:flex;gap:8px}
 .signup-btn{background:#c9a24b;color:#2a0a1e}
 a.cat{text-decoration:none;color:inherit;display:block}
+.socials a{font-weight:700;padding:2px 8px;border-radius:12px;background:rgba(255,255,255,.92)}
+.soc-fb{color:#1877F2!important}
+.soc-yt{color:#FF0000!important}
+.soc-ig{color:#E1306C!important}
+.soc-tt{color:#000!important}
+.soc-wa{color:#25D366!important}
