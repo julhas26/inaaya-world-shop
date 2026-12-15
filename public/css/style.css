@@ -129,3 +129,4 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);border-co
 @media print{body{background:#fff}.memo-toolbar{display:none}.memo{border-width:2px;max-width:none;margin:0}}
 .auth-btns{display:flex;gap:8px}
 .signup-btn{background:#c9a24b;color:#2a0a1e}
+a.cat{text-decoration:none;color:inherit;display:block}
