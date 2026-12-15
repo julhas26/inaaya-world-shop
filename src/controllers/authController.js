@@ -4,7 +4,7 @@ import { Order } from '../models/Order.js';
 const sessionUser = (u) => ({ id: u.id, name: u.name, phone: u.phone, email: u.email, address: u.address, role: u.role });
 
 export const showAuth = (req, res) =>
-  res.render('auth', { next: req.query.next || '/account', error: null, tab: 'login' });
+  res.render('auth', { next: req.query.next || '/account', error: null, tab: req.query.tab === 'reg' ? 'reg' : 'login' });
 
 export const register = (req, res) => {
   const { name, phone, email, address, password, next } = req.body;
