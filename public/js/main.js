@@ -61,12 +61,3 @@ if (document.getElementById('cartItems')) {
 
 // PWA: service worker + install button
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
-let deferredInstall = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault(); deferredInstall = e;
-  const b = document.createElement('button');
-  b.textContent = '📱 Install INAAYA WORLD App';
-  b.style.cssText = 'position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:999;background:#2a0a1e;color:#e6c87a;border:1px solid #c9a24b;padding:12px 22px;border-radius:30px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.3)';
-  b.onclick = async () => { b.remove(); deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; };
-  document.body.appendChild(b);
-});
