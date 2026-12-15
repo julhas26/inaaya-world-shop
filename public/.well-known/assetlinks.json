@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.inaayaworld.app",
+        "sha256_cert_fingerprints": ["FB:2D:87:D4:33:11:D7:9D:28:14:0A:7B:5B:F7:F7:1F:92:A8:88:CB:AB:70:A3:B7:B0:0B:F0:87:92:DD:AE:BE"]
+      }
+    }]
