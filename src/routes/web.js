@@ -4,6 +4,7 @@ import * as auth from '../controllers/authController.js';
 import * as order from '../controllers/orderController.js';
 import * as admin from '../controllers/adminController.js';
 import { googleStart, googleCallback } from '../controllers/googleAuthController.js';
+import { facebookStart, facebookCallback, instagramStart } from '../controllers/socialAuthController.js';
 import { requireLogin, requireAdmin } from '../middleware/auth.js';
 
 const r = Router();
@@ -17,6 +18,9 @@ r.post('/auth/login', auth.login);
 r.get('/logout', auth.logout);
 r.get('/auth/google', googleStart);
 r.get('/auth/google/callback', googleCallback);
+r.get('/auth/facebook', facebookStart);
+r.get('/auth/facebook/callback', facebookCallback);
+r.get('/auth/instagram', instagramStart);
 r.get('/account', requireLogin, auth.account);
 r.post('/account/profile', requireLogin, auth.updateProfile);
 r.post('/account/notifications/read', requireLogin, auth.markNotificationsRead);
