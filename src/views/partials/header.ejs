@@ -2,7 +2,20 @@
   <a href="/"><img class="logo" src="/images/logo.png" alt="INAAYA WORLD"></a>
   <nav>
     <a href="/#shop">Shop</a>
-    <a href="/#categories">Categories</a>
+    <span class="dropdown"><a href="/#categories">Women ▾</a>
+      <span class="dropdown-menu">
+        <% ['Hijab','Abaya','Borka','Dresses','Saree','Salwar Kameez','Tops & Blouse','Skirt & Palazzo','Nightwear','Innerwear','Maternity','Shoes & Sandal','Bags','Jewellery','Watches','Sunglasses','Cosmetics','Skincare','Hair Care','Accessories'].forEach(c=>{ %>
+        <a href="/?cat=<%= encodeURIComponent(c) %>#shop"><%= c %></a>
+        <% }) %>
+      </span>
+    </span>
+    <span class="dropdown"><a href="/#categories">Kids ▾</a>
+      <span class="dropdown-menu">
+        <% ['Kids Dress','Kids Hijab','Kids Abaya','Baby Clothes','Boys Clothing','Girls Clothing','Kids Shoes','Kids Bags','Toys','Baby Care','Feeding','School Items'].forEach(c=>{ %>
+        <a href="/?cat=<%= encodeURIComponent(c) %>#shop"><%= c %></a>
+        <% }) %>
+      </span>
+    </span>
     <a href="/track">Track Order</a>
     <a href="#contact">Contact</a>
     <% if (user) { %>
