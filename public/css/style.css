@@ -127,3 +127,5 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--gold2);border-co
 .thanks{text-align:center;margin-top:36px;color:var(--purple)}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero h1{font-size:40px}.nav nav{display:none}.two-col{grid-template-columns:1fr}.memo{padding:28px 20px}}
 @media print{body{background:#fff}.memo-toolbar{display:none}.memo{border-width:2px;max-width:none;margin:0}}
+.auth-btns{display:flex;gap:8px}
+.signup-btn{background:#c9a24b;color:#2a0a1e}
