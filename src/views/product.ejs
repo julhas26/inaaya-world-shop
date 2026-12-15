@@ -1,0 +1,45 @@
+<%- include('partials/head',{title: product.name + ' — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="wrap">
+  <div class="panel" data-aos="fade-up" style="max-width:640px;margin:30px auto">
+    <div class="thumb" style="background:linear-gradient(135deg,<%= product.c1 %>,<%= product.c2 %>);height:280px;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px"><%= product.cat %></div>
+    <h1 style="margin:18px 0 6px"><%= product.name %></h1>
+    <div class="catname"><%= product.cat %></div>
+    <div class="price" style="font-size:26px;margin:12px 0">৳<%= product.price %><% if (product.old) { %><s>৳<%= product.old %></s><% } %></div>
+    <p class="muted">Delivery charge age dite hobe (bKash/Nagad <%= settings.phoneDisplay %>). Product er taka deliveryr somoy cash e dilei hobe.</p>
+    <button class="main-btn" onclick="addToCart(<%= product.id %>);toggleCart()">Add to Cart &amp; Order</button>
+    <p style="margin-top:14px"><a href="/#shop">← Sob product dekho</a></p>
+  </div>
+</div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="cartbtn" onclick="toggleCart()">Close</button></div>
+  <div class="items" id="cartItems"></div>
+  <form class="foot" method="post" action="/checkout" onsubmit="return prepareCheckout()">
+    <input type="hidden" name="items" id="itemsField">
+    <input name="name" placeholder="Customer name" value="<%= user?user.name:'' %>" required>
+    <input name="phone" placeholder="Phone number" value="<%= user?user.phone:'' %>" required>
+    <textarea name="address" rows="2" placeholder="Delivery address" required><%= user?user.address:'' %></textarea>
+    <select name="zone" id="zone" onchange="renderCart()">
+      <option value="<%= settings.deliveryInside %>">Inside Dhaka — Delivery ৳<%= settings.deliveryInside %></option>
+      <option value="<%= settings.deliveryOutside %>">Outside Dhaka — Delivery ৳<%= settings.deliveryOutside %></option>
+    </select>
+    <input name="promo" id="promo" placeholder="Discount code (INAAYA10)" oninput="renderCart()">
+    <select name="paymentMethod" id="paymentMethod">
+      <option>Delivery Charge Advance + Cash on Delivery</option>
+      <option>Full Payment — bKash</option>
+      <option>Full Payment — Nagad</option>
+    </select>
+    <div id="trxBox" style="background:#fdf0f6;border:1px solid #f3c6dd;border-radius:12px;padding:12px;margin:6px 0">
+      <b style="color:#b0005e">bKash/Nagad number: <%= settings.phoneDisplay %></b><br>
+      <small>Delivery charge (ba full bill) Send Money kore TrxID ta ekhane daw:</small>
+      <input name="trxId" placeholder="Transaction ID (TrxID)" required>
+    </div>
+    <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
+    <div class="row"><span>Delivery charge</span><b id="delCharge">৳80</b></div>
+    <div class="row green"><span>Discount</span><b id="disAmt">−৳0</b></div>
+    <div class="row total"><span>Total Bill</span><span id="grandTotal">৳80</span></div>
+    <button class="checkout" type="submit">Place Order &amp; Get Memo</button>
+  </form>
+</div>
+<script>window.PRODUCTS = <%- JSON.stringify(products) %>; window.SETTINGS = <%- JSON.stringify(settings) %>;</script>
+<%- include('partials/footer') %>

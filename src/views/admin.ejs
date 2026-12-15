@@ -98,6 +98,11 @@
         <option value="ALL">Sob customer</option>
         <% customers.forEach(c=>{ %><option value="<%= c.phone %>"><%= c.name %> (<%= c.phone %>)</option><% }) %>
       </select>
+      <label>Product (card shoho notification jabe)</label>
+      <select name="productId">
+        <option value="">Kono product na</option>
+        <% products.forEach(p=>{ %><option value="<%= p.id %>"><%= p.name %> — ৳<%= p.price %></option><% }) %>
+      </select>
       <label>Title</label><input name="title" placeholder="e.g. Notun Abaya esheche!" required>
       <label>Message</label><textarea name="message" rows="2" placeholder="e.g. Apnar pochonder dress ta abar stock e ache, order korun" required></textarea>
       <button class="main-btn" type="submit">Notification Pathao</button>

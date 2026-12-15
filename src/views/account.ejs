@@ -11,6 +11,7 @@
     <div class="order-card" style="<%= !n.read&&n.phone===user.phone?'border-color:var(--gold);background:#fffaf0':'' %>">
       <b><%= n.title %></b> <small class="muted"><%= n.date %></small>
       <div style="margin-top:5px"><%= n.message %></div>
+      <% if (n.productId) { %><a href="/product/<%= n.productId %>" style="display:inline-block;margin-top:10px;background:var(--gold,#c9a24b);color:#2a0a1e;padding:8px 16px;border-radius:20px;font-weight:700;text-decoration:none">Product ta dekho →</a><% } %>
     </div>
     <% }) %>
     <% if (unread) { %><form method="post" action="/account/notifications/read" style="margin-top:14px"><button class="act b1">Sob pora hoyeche</button></form><% } %>
