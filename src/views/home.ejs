@@ -12,19 +12,25 @@
 <div class="strip">Delivery Charge Advance &nbsp;•&nbsp; Cash on Delivery &nbsp;•&nbsp; Luxury Packaging &nbsp;•&nbsp; Discount Code: <%= settings.promo1Code %></div>
 
 <section class="section" id="categories">
-  <h2 data-aos="fade-up">Categories</h2><p class="sub" data-aos="fade-up">Choose your style</p>
+  <h2 data-aos="fade-up">Women Categories</h2><p class="sub" data-aos="fade-up">Mohilader sob item ek jaygay</p>
   <div class="cats">
-    <% [['Hijab','Premium chiffon & jersey'],['Abaya','Elegant everyday & party'],['Dresses','For every generation'],['Kids','Cute & comfortable'],['Accessories','Pins, caps & more']].forEach((c,i)=>{ %>
-      <div class="cat" data-aos="zoom-in" data-aos-delay="<%= i*80 %>"><%= c[0] %><small><%= c[1] %></small></div>
+    <% [['Hijab','Chiffon, jersey, silk'],['Abaya','Everyday & party'],['Borka','Full coverage'],['Dresses','Maxi, gown, party'],['Saree','Silk, cotton, party'],['Salwar Kameez','3-piece & kurti'],['Tops & Blouse','Casual & formal'],['Skirt & Palazzo','Comfortable fit'],['Nightwear','Soft & cozy'],['Innerwear','Comfort essentials'],['Maternity','Ma der jonno'],['Shoes & Sandal','Heel, flat, sneaker'],['Bags','Handbag & purse'],['Jewellery','Necklace, earring, bangle'],['Watches','Ladies watch'],['Sunglasses','Stylish frame'],['Cosmetics','Makeup & beauty'],['Skincare','Cream, serum, lotion'],['Hair Care','Oil, shampoo, clip'],['Accessories','Pin, cap, belt']].forEach((c,i)=>{ %>
+      <a class="cat" href="/?cat=<%= encodeURIComponent(c[0]) %>#shop" data-aos="zoom-in" data-aos-delay="<%= (i%5)*60 %>"><%= c[0] %><small><%= c[1] %></small></a>
+    <% }) %>
+  </div>
+  <h2 data-aos="fade-up" style="margin-top:44px">Kids Categories</h2><p class="sub" data-aos="fade-up">Bacchader sob item ek jaygay</p>
+  <div class="cats">
+    <% [['Kids Dress','Party & casual'],['Kids Hijab','Choto der hijab'],['Kids Abaya','Modest & cute'],['Baby Clothes','0-24 months'],['Boys Clothing','Shirt, pant, panjabi'],['Girls Clothing','Frock, top, skirt'],['Kids Shoes','Sandal & sneaker'],['Kids Bags','School & party bag'],['Toys','Khelna'],['Baby Care','Lotion, powder, wipes'],['Feeding','Bottle & accessories'],['School Items','Bag, bottle, tiffin']].forEach((c,i)=>{ %>
+      <a class="cat" href="/?cat=<%= encodeURIComponent(c[0]) %>#shop" data-aos="zoom-in" data-aos-delay="<%= (i%5)*60 %>"><%= c[0] %><small><%= c[1] %></small></a>
     <% }) %>
   </div>
 </section>
 
 <section class="section" id="shop">
-  <h2 data-aos="fade-up">Featured Products</h2>
+  <h2 data-aos="fade-up"><%= typeof activeCat!=="undefined"&&activeCat ? activeCat+" Products" : "Featured Products" %></h2><% if (typeof activeCat!=="undefined"&&activeCat) { %><p class="sub"><a href="/#shop">← Sob product dekho</a></p><% } %>
   <p class="sub" data-aos="fade-up">Account kore order koro — auto memo, delivery charge ar discount shoho total bill paba</p>
   <div class="grid">
-    <% products.forEach((p,i)=>{ %>
+    <% if (!products.length) { %><p class="sub">Ei category te ekhono product nai — khub shighroi asche!</p><% } %><% products.forEach((p,i)=>{ %>
     <div class="card" data-aos="fade-up" data-aos-delay="<%= (i%4)*80 %>">
       <a href="/product/<%= p.id %>"><div class="thumb" style="background:linear-gradient(135deg,<%= p.c1 %>,<%= p.c2 %>)"><%= p.cat %></div></a>
       <div class="body">
