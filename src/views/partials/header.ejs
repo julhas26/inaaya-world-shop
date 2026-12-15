@@ -9,8 +9,8 @@
       <a class="login-btn" href="<%= user.role==='admin'?'/admin':'/account' %>"><%= user.role==='admin'?'Admin Dashboard':'My Account ('+user.name.split(' ')[0]+')' %></a>
       <a href="/logout">Logout</a>
     <% } else { %>
-      <a class="login-btn" href="/auth?tab=login">Login</a>
-      <a class="login-btn signup-btn" href="/auth?tab=reg">Sign Up</a>
+      <a href="/auth?tab=login">Login</a>
+      <a href="/auth?tab=reg">Sign Up</a>
     <% } %>
   </nav>
   <button class="cartbtn" onclick="toggleCart()">Cart <span id="cartCount">0</span></button>
