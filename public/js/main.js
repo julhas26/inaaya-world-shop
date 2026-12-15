@@ -10,6 +10,12 @@ let cart = JSON.parse(localStorage.getItem('inaaya_cart') || '{}');
 function saveCart(){ localStorage.setItem('inaaya_cart', JSON.stringify(cart)); }
 function toggleCart(){ document.getElementById('drawer')?.classList.toggle('open'); }
 function addToCart(id){
+  if (!window.LOGGED_IN) {
+    localStorage.setItem('inaaya_pending_product', id);
+    alert('Age Sign Up ba Login koro, tarpor Add to Cart korte parba');
+    location.href = '/auth?tab=reg&next=' + encodeURIComponent('/?cart=open');
+    return;
+  }
   cart[id] = (cart[id] || 0) + 1; saveCart(); renderCart();
   document.getElementById('drawer').classList.add('open');
 }
@@ -44,6 +50,11 @@ function prepareCheckout(){
   return true;
 }
 if (document.getElementById('cartItems')) {
+  const pending = localStorage.getItem('inaaya_pending_product');
+  if (window.LOGGED_IN && pending) {
+    localStorage.removeItem('inaaya_pending_product');
+    cart[pending] = (cart[pending] || 0) + 1; saveCart();
+  }
   renderCart();
   if (new URLSearchParams(location.search).get('cart') === 'open' && Object.keys(cart).length)
     document.getElementById('drawer').classList.add('open');
