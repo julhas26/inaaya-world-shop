@@ -78,5 +78,5 @@
   </form>
 </div>
 
-<script>window.PRODUCTS = <%- JSON.stringify(products) %>; window.SETTINGS = <%- JSON.stringify(settings) %>;</script>
+<script>window.PRODUCTS = <%- JSON.stringify(products) %>; window.SETTINGS = <%- JSON.stringify(settings) %>; window.LOGGED_IN = <%= user ? 'true' : 'false' %>;</script>
 <%- include('partials/footer') %>
