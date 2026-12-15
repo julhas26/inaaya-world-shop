@@ -172,3 +172,4 @@ a.cat{text-decoration:none;color:inherit;display:block}
   .cat-item small{display:none}
   .cat-products .grid{grid-template-columns:1fr}
 }
+.cat-sidebar{max-height:calc(100vh - 110px);overflow-y:auto;scrollbar-width:thin}
