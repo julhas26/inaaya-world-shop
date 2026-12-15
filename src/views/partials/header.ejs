@@ -1,22 +1,17 @@
-<div class="topbar">
-  <span class="socials">
-    <a class="soc-fb" href="<%= settings.facebook %>">Facebook</a><a class="soc-yt" href="<%= settings.youtube %>">YouTube</a><a class="soc-ig" href="<%= settings.instagram %>">Instagram</a><a class="soc-tt" href="<%= settings.tiktok %>">TikTok</a>
-    <a class="soc-wa" href="https://wa.me/88<%= settings.phone %>">WhatsApp</a>
-  </span>
-</div>
 <header class="site-header"><div class="nav">
-  <% if (user) { %>
-    <a class="login-btn" href="<%= user.role==='admin'?'/admin':'/account' %>"><%= user.role==='admin'?'Admin Dashboard':'My Account ('+user.name.split(' ')[0]+')' %></a>
-  <% } else { %>
-    <span class="auth-btns"><a class="login-btn" href="/auth?tab=login">Login</a><a class="login-btn signup-btn" href="/auth?tab=reg">Sign Up</a></span>
-  <% } %>
   <a href="/"><img class="logo" src="/images/logo.png" alt="INAAYA WORLD"></a>
   <nav>
     <a href="/#shop">Shop</a>
     <a href="/#categories">Categories</a>
     <a href="/track">Track Order</a>
     <a href="#contact">Contact</a>
-    <% if (user) { %><a href="/logout">Logout</a><% } %>
+    <% if (user) { %>
+      <a class="login-btn" href="<%= user.role==='admin'?'/admin':'/account' %>"><%= user.role==='admin'?'Admin Dashboard':'My Account ('+user.name.split(' ')[0]+')' %></a>
+      <a href="/logout">Logout</a>
+    <% } else { %>
+      <a class="login-btn" href="/auth?tab=login">Login</a>
+      <a class="login-btn signup-btn" href="/auth?tab=reg">Sign Up</a>
+    <% } %>
   </nav>
   <button class="cartbtn" onclick="toggleCart()">Cart <span id="cartCount">0</span></button>
 </div></header>
