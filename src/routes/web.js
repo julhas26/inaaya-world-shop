@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { home } from '../controllers/shopController.js';
+import { home, productPage } from '../controllers/shopController.js';
 import * as auth from '../controllers/authController.js';
 import * as order from '../controllers/orderController.js';
 import * as admin from '../controllers/adminController.js';
@@ -9,6 +9,7 @@ import { requireLogin, requireAdmin } from '../middleware/auth.js';
 const r = Router();
 // Shop
 r.get('/', home);
+r.get('/product/:id', productPage);
 // Auth + account
 r.get('/auth', auth.showAuth);
 r.post('/auth/register', auth.register);
