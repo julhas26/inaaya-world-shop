@@ -1,0 +1,72 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1 class="gs-reveal">Style for <em>Every Generation</em></h1>
+    <p class="gs-reveal">Premium modest fashion for women and girls — hijab, abaya, dresses and more, delivered with luxury packaging all over Bangladesh.</p>
+    <div class="gs-reveal"><a class="btn" href="#shop">Shop Now</a><a class="btn ghost" href="#categories">Categories</a></div>
+  </div>
+  <div class="logo-card gs-float"><img src="/images/logo.png" alt="INAAYA WORLD logo"></div>
+</section>
+<div class="strip">Cash on Delivery &nbsp;•&nbsp; Luxury Packaging &nbsp;•&nbsp; Discount Code: <%= settings.promo1Code %></div>
+
+<section class="section" id="categories">
+  <h2 data-aos="fade-up">Categories</h2><p class="sub" data-aos="fade-up">Choose your style</p>
+  <div class="cats">
+    <% [['Hijab','Premium chiffon & jersey'],['Abaya','Elegant everyday & party'],['Dresses','For every generation'],['Kids','Cute & comfortable'],['Accessories','Pins, caps & more']].forEach((c,i)=>{ %>
+      <div class="cat" data-aos="zoom-in" data-aos-delay="<%= i*80 %>"><%= c[0] %><small><%= c[1] %></small></div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section" id="shop">
+  <h2 data-aos="fade-up">Featured Products</h2>
+  <p class="sub" data-aos="fade-up">Account kore order koro — auto memo, delivery charge ar discount shoho total bill paba</p>
+  <div class="grid">
+    <% products.forEach((p,i)=>{ %>
+    <div class="card" data-aos="fade-up" data-aos-delay="<%= (i%4)*80 %>">
+      <div class="thumb" style="background:linear-gradient(135deg,<%= p.c1 %>,<%= p.c2 %>)"><%= p.cat %></div>
+      <div class="body">
+        <h3><%= p.name %></h3><div class="catname"><%= p.cat %></div>
+        <div class="price">৳<%= p.price %><s>৳<%= p.old %></s></div>
+        <button class="add" onclick="addToCart(<%= p.id %>)">Add to Cart</button>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="cartbtn" onclick="toggleCart()">Close</button></div>
+  <div class="items" id="cartItems"></div>
+  <form class="foot" method="post" action="/checkout" onsubmit="return prepareCheckout()">
+    <input type="hidden" name="items" id="itemsField">
+    <input name="name" placeholder="Customer name" value="<%= user?user.name:'' %>" required>
+    <input name="phone" placeholder="Phone number" value="<%= user?user.phone:'' %>" required>
+    <textarea name="address" rows="2" placeholder="Delivery address" required><%= user?user.address:'' %></textarea>
+    <select name="zone" id="zone" onchange="renderCart()">
+      <option value="<%= settings.deliveryInside %>">Inside Dhaka — Delivery ৳<%= settings.deliveryInside %></option>
+      <option value="<%= settings.deliveryOutside %>">Outside Dhaka — Delivery ৳<%= settings.deliveryOutside %></option>
+    </select>
+    <input name="promo" id="promo" placeholder="Discount code (INAAYA10)" oninput="renderCart()">
+    <select name="paymentMethod" id="paymentMethod" onchange="document.getElementById('trxBox').style.display=this.value==='Cash on Delivery'?'none':'block'">
+      <option>Cash on Delivery</option>
+      <option>bKash</option>
+      <option>Nagad</option>
+    </select>
+    <div id="trxBox" style="display:none;background:#fdf0f6;border:1px solid #f3c6dd;border-radius:12px;padding:12px;margin:6px 0">
+      <b style="color:#b0005e">bKash/Nagad number: <%= settings.phoneDisplay %></b><br>
+      <small>Total bill ta Send Money kore TrxID ta ekhane daw:</small>
+      <input name="trxId" placeholder="Transaction ID (TrxID)">
+    </div>
+    <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
+    <div class="row"><span>Delivery charge</span><b id="delCharge">৳80</b></div>
+    <div class="row green"><span>Discount</span><b id="disAmt">−৳0</b></div>
+    <div class="row total"><span>Total Bill</span><span id="grandTotal">৳80</span></div>
+    <button class="checkout" type="submit">Place Order &amp; Get Memo</button>
+  </form>
+</div>
+
+<script>window.PRODUCTS = <%- JSON.stringify(products) %>; window.SETTINGS = <%- JSON.stringify(settings) %>;</script>
+<%- include('partials/footer') %>

@@ -1,0 +1,51 @@
+<%- include('partials/head',{title:'My Account — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="wrap">
+  <div class="page-head"><img src="/images/logo.png" alt=""><div>
+    <h1>My Account</h1><p class="muted"><%= user.name %> • <%= user.phone %> • <%= user.email %></p>
+  </div></div>
+  <div class="panel" data-aos="fade-up">
+    <h2>Notifications <% const unread=notifications.filter(n=>!n.read&&n.phone===user.phone).length; if(unread){ %><span class="badge st-Dispatched"><%= unread %> notun</span><% } %></h2>
+    <% if (!notifications.length) { %><p class="muted">Kono notification nai</p><% } %>
+    <% notifications.forEach(n=>{ %>
+    <div class="order-card" style="<%= !n.read&&n.phone===user.phone?'border-color:var(--gold);background:#fffaf0':'' %>">
+      <b><%= n.title %></b> <small class="muted"><%= n.date %></small>
+      <div style="margin-top:5px"><%= n.message %></div>
+    </div>
+    <% }) %>
+    <% if (unread) { %><form method="post" action="/account/notifications/read" style="margin-top:14px"><button class="act b1">Sob pora hoyeche</button></form><% } %>
+  </div>
+
+  <div class="panel" data-aos="fade-up">
+    <h2>Amar Profile / Delivery Address</h2>
+    <form method="post" action="/account/profile">
+      <label>Naam</label><input name="name" value="<%= user.name %>">
+      <label>Phone</label><input name="phone" value="<%= user.phone %>">
+      <label>Delivery Address</label><textarea name="address" rows="2"><%= user.address||'' %></textarea>
+      <button class="main-btn" type="submit">Profile Save Koro</button>
+    </form>
+  </div>
+
+  <div class="panel" data-aos="fade-up">
+    <h2>Delivery Baki Order — Tracking</h2>
+    <p class="muted">Sudhu jegula ekhono delivery pao nai, segulai ekhane dekhabe.</p>
+    <% if (!orders.length) { %>
+      <p style="margin-top:16px" class="muted">Delivery baki kono order nai. Shop theke order korle ekhane tracking dekhabe!</p>
+    <% } %>
+    <% orders.forEach(o=>{ const idx={'Pending':0,'Confirmed':1,'Dispatched':2}[o.status]??0; %>
+    <div class="order-card">
+      <b><%= o.billNo %></b> • <%= o.date %> &nbsp;<span class="badge"><%= o.status %></span>
+      <div style="margin:8px 0"><%- o.items.map(i=>i.name+' ×'+i.qty).join('<br>') %></div>
+      <b>Total Bill: ৳<%= o.total %></b> &nbsp; <a href="/memo/<%= o.billNo %>">Memo dekho / Download</a>
+      <div class="trackbar">
+        <% ['Order Placed','Confirmed','On the Way','Delivered'].forEach((st,i)=>{ %>
+        <div class="tstep"><div class="tline <%= i<=idx?'done':'' %>"></div>
+        <small class="<%= i<=idx?'done':'' %>"><%= st %></small></div>
+        <% }) %>
+      </div>
+    </div>
+    <% }) %>
+    <p style="margin-top:22px"><a href="/">← Shop e jao</a> • <a href="/track">Order Track</a> • <a href="/logout">Logout</a></p>
+  </div>
+</div>
+<%- include('partials/footer') %>

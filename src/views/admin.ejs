@@ -1,0 +1,143 @@
+<%- include('partials/head',{title:'Admin Dashboard — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="wrap wide">
+  <div class="page-head"><img src="/images/logo.png" alt=""><div>
+    <h1>Admin Dashboard</h1><p class="muted">INAAYA WORLD — Orders, Sales &amp; Products</p>
+  </div></div>
+
+  <p style="margin-top:14px"><a class="dark-btn" href="/admin/backup">⬇ Sob Data Backup Download Koro</a></p>
+  <div class="stat-cards">
+    <div class="stat gold" data-aos="zoom-in"><small>MAIN BALANCE (taka paowa geche)</small><div class="big">৳<%= stats.mainBalance %></div></div>
+    <div class="stat" data-aos="zoom-in" data-aos-delay="80"><small>TOTAL SELL (shuru theke)</small><div class="big">৳<%= stats.totalSell %></div></div>
+    <div class="stat" data-aos="zoom-in" data-aos-delay="160"><small>PENDING TAKA (ekhono pai nai)</small><div class="big">৳<%= stats.pendingAmt %></div></div>
+    <div class="stat" data-aos="zoom-in" data-aos-delay="240"><small>TOTAL ORDERS</small><div class="big"><%= stats.totalOrders %></div></div>
+  </div>
+
+  <form class="filters" method="get" action="/admin">
+    <b class="purple">Sell dekho:</b>
+    <button name="range" value="today" class="<%= range==='today'?'on':'' %>">Ajke (1 din)</button>
+    <button name="range" value="7" class="<%= range==='7'?'on':'' %>">Last 7 din</button>
+    <button name="range" value="30" class="<%= range==='30'?'on':'' %>">Last 30 din</button>
+    <button name="range" value="all" class="<%= range==='all'?'on':'' %>">Sob somoy</button>
+    <span>Ba date:</span>
+    <input type="date" name="from" value="<%= from %>"><input type="date" name="to" value="<%= to %>">
+    <button name="range" value="custom" class="<%= range==='custom'?'on':'' %>">Dekhao</button>
+    <b class="purple">Sell: ৳<%= stats.rangeSell %> (<%= stats.rangeCount %> orders) • Paowa: ৳<%= stats.rangePaid %></b>
+  </form>
+
+  <div class="panel" data-aos="fade-up">
+    <h2>Orders</h2>
+    <div style="overflow:auto"><table class="admin-table">
+      <thead><tr><th>Bill No / Date</th><th>Customer</th><th>Items</th><th>Total Bill</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+      <% if (!orders.length) { %><tr><td colspan="6" style="text-align:center;padding:28px">Ei somoye kono order nai</td></tr><% } %>
+      <% orders.forEach(o=>{ %>
+      <tr>
+        <td><b><%= o.billNo %></b><br><%= o.date %><br><a href="/memo/<%= o.billNo %>">Memo</a></td>
+        <td><b><%= o.customer %></b><br><%= o.phone %><br><small><%= o.address %></small></td>
+        <td><%- o.items.map(i=>i.name+' ×'+i.qty).join('<br>') %><br><small>Delivery ৳<%= o.delivery %><% if(o.discount){ %> • Discount −৳<%= o.discount %><% } %></small></td>
+        <td><b>৳<%= o.total %></b><br><small><%= o.paymentMethod||'Cash on Delivery' %><% if(o.trxId){ %><br>TrxID: <%= o.trxId %><% } %><br><%= o.paymentStatus||'' %></small>
+          <% if (o.paymentStatus==='Payment Pending Verification') { %>
+            <form method="post" action="/admin/order/<%= o.billNo %>/verify-payment"><button class="act b3">Payment Verify ✓</button></form>
+          <% } %></td>
+        <td><span class="badge st-<%= o.status.split(' ')[0] %>"><%= o.status %></span></td>
+        <td>
+          <% if (o.status==='Pending') { %>
+            <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Confirmed"><button class="act b1">Confirm</button></form>
+          <% } else if (o.status==='Confirmed') { %>
+            <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Dispatched"><button class="act b2">Delivery te gese</button></form>
+          <% } else if (o.status==='Dispatched') { %>
+            <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Delivered & Paid"><button class="act b3">Taka peyechi ✓</button></form>
+          <% } %>
+          <form method="post" action="/admin/order/<%= o.billNo %>/delete" onsubmit="return confirm('Order delete korba?')"><button class="act b4">Delete</button></form>
+        </td>
+      </tr>
+      <% }) %>
+      </tbody>
+    </table></div>
+    <p class="muted" style="margin-top:14px">Status flow: Pending → Confirm → <b>Delivery te gese</b> → Customer receive kore taka dile <b>Taka peyechi</b>, taka main balance e jog hobe.</p>
+  </div>
+
+  <div class="two-col">
+    <div class="panel" id="products" data-aos="fade-up">
+      <h2>Products (<%= products.length %>)</h2>
+      <% products.forEach(p=>{ %>
+      <form method="post" action="/admin/product/<%= p.id %>/edit" class="mini-row" style="flex-wrap:wrap">
+        <input name="name" value="<%= p.name %>" style="flex:2;min-width:160px">
+        <input name="cat" value="<%= p.cat %>" style="flex:1;min-width:90px">
+        <input name="price" type="number" value="<%= p.price %>" style="width:90px">
+        <input name="old" type="number" value="<%= p.old %>" style="width:90px">
+        <button class="act b1">Save</button>
+      </form>
+      <form method="post" action="/admin/product/<%= p.id %>/delete" onsubmit="return confirm('Product delete korba?')" style="text-align:right">
+        <button class="act b4">Delete</button>
+      </form>
+      <% }) %>
+      <form method="post" action="/admin/product" class="add-product">
+        <input name="name" placeholder="Product name" required>
+        <input name="cat" placeholder="Category">
+        <input name="price" type="number" placeholder="Price (৳)" required>
+        <input name="old" type="number" placeholder="Old price (৳)">
+        <button class="main-btn" type="submit">+ Product Add Koro</button>
+      </form>
+    </div>
+    <div class="panel" data-aos="fade-up">
+      <h2>Customers (<%= customers.length %>)</h2>
+      <% if (!customers.length) { %><p class="muted">Ekhono kono customer account nai</p><% } %>
+      <% customers.forEach(c=>{ %>
+      <div class="mini-row"><span><b><%= c.name %></b><br><small><%= c.phone %> • <%= c.email %></small></span></div>
+      <% }) %>
+    </div>
+  </div>
+  <div class="panel" id="notify" data-aos="fade-up">
+    <h2>Customer ke Notification Pathao</h2>
+    <p class="muted">Notun product, offer ba stock ashle customer er account e notification jabe.</p>
+    <form method="post" action="/admin/notify">
+      <label>Kar kache pathaba</label>
+      <select name="phone">
+        <option value="ALL">Sob customer</option>
+        <% customers.forEach(c=>{ %><option value="<%= c.phone %>"><%= c.name %> (<%= c.phone %>)</option><% }) %>
+      </select>
+      <label>Title</label><input name="title" placeholder="e.g. Notun Abaya esheche!" required>
+      <label>Message</label><textarea name="message" rows="2" placeholder="e.g. Apnar pochonder dress ta abar stock e ache, order korun" required></textarea>
+      <button class="main-btn" type="submit">Notification Pathao</button>
+    </form>
+  </div>
+
+  <div class="panel" id="settings" data-aos="fade-up">
+    <h2>Shop Settings — nijei change koro</h2>
+    <p class="muted">Ekhan theke change korlei website e sathe sathe bodle jabe, code lagbe na.</p>
+    <form method="post" action="/admin/settings">
+      <div class="two-col">
+        <div>
+          <label>Shop name</label><input name="shopName" value="<%= settings.shopName %>">
+          <label>Tagline</label><input name="tagline" value="<%= settings.tagline %>">
+          <label>Phone (WhatsApp)</label><input name="phone" value="<%= settings.phone %>">
+          <label>Phone display</label><input name="phoneDisplay" value="<%= settings.phoneDisplay %>">
+          <label>Address</label><input name="address" value="<%= settings.address %>">
+          <label>Facebook link</label><input name="facebook" value="<%= settings.facebook %>">
+          <label>YouTube link</label><input name="youtube" value="<%= settings.youtube %>">
+          <label>Instagram link</label><input name="instagram" value="<%= settings.instagram %>">
+          <label>TikTok link</label><input name="tiktok" value="<%= settings.tiktok %>">
+          <label>Facebook Pixel ID (ads er jonno)</label><input name="metaPixelId" value="<%= settings.metaPixelId||'' %>">
+          <label>Google Analytics ID</label><input name="gaId" value="<%= settings.gaId||'' %>">
+        </div>
+        <div>
+          <label>Delivery charge — Inside Dhaka (৳)</label><input name="deliveryInside" type="number" value="<%= settings.deliveryInside %>">
+          <label>Delivery charge — Outside Dhaka (৳)</label><input name="deliveryOutside" type="number" value="<%= settings.deliveryOutside %>">
+          <label>Discount code 1</label><input name="promo1Code" value="<%= settings.promo1Code %>">
+          <label>Code 1 discount (%)</label><input name="promo1Percent" type="number" value="<%= settings.promo1Percent %>">
+          <label>Discount code 2</label><input name="promo2Code" value="<%= settings.promo2Code %>">
+          <label>Code 2 discount (৳)</label><input name="promo2Amount" type="number" value="<%= settings.promo2Amount %>">
+        </div>
+      </div>
+      <button class="main-btn" type="submit">Settings Save Koro</button>
+    </form>
+    <form method="post" action="/admin/change-password" style="margin-top:22px">
+      <label><b>Admin password change</b></label>
+      <input name="newPassword" type="password" placeholder="Notun password (kompokkhe 6 character)">
+      <button class="main-btn" type="submit">Password Change Koro</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('partials/head',{title:'Login / Register — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="auth-box" data-aos="zoom-in">
+  <img src="/images/logo.png" alt="INAAYA WORLD">
+  <h1>Welcome</h1><p class="muted">Account kore order koro — order tracking ar memo sob ek jaygay paba</p>
+  <div class="tabs">
+    <button id="tabLogin" class="<%= tab==='login'?'on':'' %>" onclick="showTab('login')">Login</button>
+    <button id="tabReg" class="<%= tab==='reg'?'on':'' %>" onclick="showTab('reg')">Register</button>
+  </div>
+  <% if (error) { %><div class="err"><%= error %></div><% } %>
+  <form id="loginForm" method="post" action="/auth/login" style="display:<%= tab==='login'?'block':'none' %>">
+    <input type="hidden" name="next" value="<%= next %>">
+    <input name="loginId" placeholder="Phone number or Gmail" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button class="main-btn" type="submit">Login &amp; Continue</button>
+  </form>
+  <form id="regForm" method="post" action="/auth/register" style="display:<%= tab==='reg'?'block':'none' %>">
+    <input type="hidden" name="next" value="<%= next %>">
+    <input name="name" placeholder="Full name" required>
+    <input name="phone" placeholder="Phone number (01XXXXXXXXX)" required>
+    <input name="email" placeholder="Gmail address" required>
+    <input name="address" placeholder="Delivery address">
+    <input name="password" type="password" placeholder="Create password" required>
+    <button class="main-btn" type="submit">Create Account</button>
+  </form>
+  <a href="/auth/google" style="display:block;text-align:center" class="google-btn">
+    <b class="g1">G</b><b class="g2">o</b><b class="g3">o</b><b class="g1">g</b><b class="g4">l</b><b class="g2">e</b> diye Login koro
+  </a>
+  <p style="margin-top:16px"><a href="/">← Back to Shop</a></p>
+</div>
+<script>
+function showTab(t){
+  document.getElementById('loginForm').style.display=t==='login'?'block':'none';
+  document.getElementById('regForm').style.display=t==='reg'?'block':'none';
+  document.getElementById('tabLogin').classList.toggle('on',t==='login');
+  document.getElementById('tabReg').classList.toggle('on',t==='reg');
+}
+</script>
+<%- include('partials/footer') %>

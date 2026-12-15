@@ -1,0 +1,41 @@
+<%- include('partials/head',{title:'Cash Memo '+order.billNo+' — INAAYA WORLD'}) %>
+<div class="memo-toolbar">
+  <button class="gold-btn" onclick="window.print()">Download Memo (PDF)</button>
+  <a class="dark-btn" href="/track">Track Order</a>
+  <a class="dark-btn" href="/">← Back to Shop</a>
+</div>
+<div class="memo">
+  <div class="memo-head">
+    <img src="/images/logo.png" alt="INAAYA WORLD">
+    <h1>CASH MEMO</h1><div class="goldline"></div>
+    <p class="muted">Phone / WhatsApp: <b>01729-860253</b> • Facebook: INAAYA WORLD • YouTube: INAAYA WORLD • Instagram • TikTok</p>
+  </div>
+  <div class="memo-meta">
+    <div><b>Bill No.:</b> <span><%= order.billNo %></span></div>
+    <div><b>Date:</b> <span><%= order.date %></span></div>
+    <div><b>Customer:</b> <span><%= order.customer %></span></div>
+    <div><b>Phone:</b> <span><%= order.phone %></span></div>
+    <div><b>Payment:</b> <span><%= order.paymentMethod||'Cash on Delivery' %><% if(order.trxId){ %> (TrxID: <%= order.trxId %>)<% } %></span></div>
+    <div><b>Payment Status:</b> <span><%= order.paymentStatus||'Cash on Delivery' %></span></div>
+    <div style="grid-column:1/3"><b>Address:</b> <span style="min-width:480px"><%= order.address %></span></div>
+  </div>
+  <table class="memo-table">
+    <thead><tr><th>SL</th><th>Description</th><th class="r">Qty</th><th class="r">Rate (৳)</th><th class="r">Amount (৳)</th></tr></thead>
+    <tbody>
+    <% order.items.forEach((i,n)=>{ %>
+      <tr><td><%= n+1 %></td><td><%= i.name %></td><td class="r"><%= i.qty %></td><td class="r"><%= i.rate %></td><td class="r"><%= i.qty*i.rate %></td></tr>
+    <% }) %>
+    </tbody>
+  </table>
+  <div class="memo-foot">
+    <div class="sig">Signature / Authorized Signatory</div>
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><b>৳<%= order.subtotal %></b></div>
+      <div class="row"><span>Delivery Charge</span><b>৳<%= order.delivery %></b></div>
+      <div class="row"><span>Discount</span><b>−৳<%= order.discount %></b></div>
+      <div class="row grand"><span>TOTAL</span><span>৳<%= order.total %></span></div>
+    </div>
+  </div>
+  <div class="thanks"><b>Thank you for shopping with INAAYA WORLD</b><br><i>Style for Every Generation ♡</i></div>
+</div>
+</body></html>
