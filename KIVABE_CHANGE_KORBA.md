@@ -21,4 +21,4 @@ pnpm install
 pnpm start
 ```
 ব্রাউজারে: http://localhost:3000
-Admin: http://localhost:3000/admin (ফোন 01729860253, পাসওয়ার্ড inaaya123)
+Admin: http://localhost:3000/admin (ফোন 01729860253, পাসওয়ার্ড = হোস্টিংয়ে সেট করা ADMIN_PASSWORD)

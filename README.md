@@ -11,7 +11,7 @@ pnpm dev          # watch mode
 
 ## Admin
 - URL: `/admin`
-- Login: phone `01729860253` or `admin@inaaya.world`, password `inaaya123`
+- Login: phone `01729860253` or `admin@inaaya.world`, password = the `ADMIN_PASSWORD` you set in hosting environment variables (never commit it)
 - Dashboard: main balance, total sell, pending taka, today / last 7 / 30 days / custom date sell,
   order status flow (Pending → Confirmed → Delivery te gese → Taka peyechi), product add/delete, customers.
 
@@ -42,7 +42,7 @@ UI: Playfair Display + Poppins + Hind Siliguri fonts, AOS scroll animation, GSAP
 ## Notes
 - Data is stored in `data/db.json` — back it up. For production, move to a real
   database (PostgreSQL/MongoDB) and set `SESSION_SECRET` + `PORT` env vars.
-- Change the admin password in `src/config/db.js` seed before first run (or edit db.json hash).
+- Set `ADMIN_PASSWORD` in hosting environment variables before first run; change it later from Admin > Shop Settings.
 - Google login button is a placeholder until Google OAuth is set up on hosting.
 
 ## Database
