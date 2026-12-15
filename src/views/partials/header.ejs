@@ -1,0 +1,23 @@
+<div class="topbar">
+  <span>Order Hotline / WhatsApp: <a href="tel:+88<%= settings.phone %>"><b><%= settings.phoneDisplay %></b></a></span>
+  <span class="socials">
+    <a href="<%= settings.facebook %>">Facebook</a><a href="<%= settings.youtube %>">YouTube</a><a href="<%= settings.instagram %>">Instagram</a><a href="<%= settings.tiktok %>">TikTok</a>
+    <a href="https://wa.me/88<%= settings.phone %>">WhatsApp</a>
+  </span>
+</div>
+<header class="site-header"><div class="nav">
+  <% if (user) { %>
+    <a class="login-btn" href="<%= user.role==='admin'?'/admin':'/account' %>"><%= user.role==='admin'?'Admin Dashboard':'My Account ('+user.name.split(' ')[0]+')' %></a>
+  <% } else { %>
+    <a class="login-btn" href="/auth">Login / Register</a>
+  <% } %>
+  <a href="/"><img class="logo" src="/images/logo.png" alt="INAAYA WORLD"></a>
+  <nav>
+    <a href="/#shop">Shop</a>
+    <a href="/#categories">Categories</a>
+    <a href="/track">Track Order</a>
+    <a href="#contact">Contact</a>
+    <% if (user) { %><a href="/logout">Logout</a><% } else { %><a href="/auth">Reg / Login</a><% } %>
+  </nav>
+  <button class="cartbtn" onclick="toggleCart()">Cart <span id="cartCount">0</span></button>
+</div></header>
