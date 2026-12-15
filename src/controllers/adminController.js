@@ -80,12 +80,12 @@ export const changePassword = (req, res) => {
 };
 
 export const sendNotification = (req, res) => {
-  const { phone, title, message } = req.body;
+  const { phone, title, message, productId } = req.body;
   if (title && message) {
     const db = getDB();
     db.notifications = db.notifications || [];
     db.notifications.push({ id: Date.now(), phone: phone || 'ALL', title: title.trim(),
-      message: message.trim(), date: new Date().toLocaleDateString('en-GB'), read: false });
+      message: message.trim(), productId: productId || null, date: new Date().toLocaleDateString('en-GB'), read: false });
     saveDB();
   }
   res.redirect('/admin#notify');
