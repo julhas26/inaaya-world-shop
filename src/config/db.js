@@ -16,7 +16,7 @@ const seed = () => ({
   users: [{
     id: 1, name: 'Admin', phone: '01729860253', email: 'admin@inaaya.world',
     address: 'Dhaka, Bangladesh', role: 'admin',
-    passHash: bcrypt.hashSync('inaaya123', 10)
+    passHash: bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'change-me-now', 10) // set ADMIN_PASSWORD in hosting env before first run
   }],
   products: [
     {id:1,name:'Premium Chiffon Hijab — Deep Purple',cat:'Hijab',price:450,old:650,c1:'#6d144f',c2:'#4a0e3a'},
