@@ -12,7 +12,6 @@ function toggleCart(){ document.getElementById('drawer')?.classList.toggle('open
 function addToCart(id){
   if (!window.LOGGED_IN) {
     localStorage.setItem('inaaya_pending_product', id);
-    alert('Age Sign Up ba Login koro, tarpor Add to Cart korte parba');
     location.href = '/auth?tab=reg&next=' + encodeURIComponent('/?cart=open');
     return;
   }
