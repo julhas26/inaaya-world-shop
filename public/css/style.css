@@ -151,3 +151,8 @@ a.cat{text-decoration:none;color:inherit;display:block}
   .section{padding:36px 16px}
   .drawer{width:100%;max-width:100%}
 }
+.dropdown{position:relative}
+.dropdown-menu{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid #eee;border-radius:14px;box-shadow:0 16px 40px rgba(42,10,30,.18);padding:10px;min-width:210px;max-height:70vh;overflow:auto;z-index:200}
+.dropdown-menu a{display:block;padding:8px 12px;border-radius:8px;font-size:14px}
+.dropdown-menu a:hover{background:#fdf0f6}
+.dropdown:hover .dropdown-menu,.dropdown:focus-within .dropdown-menu{display:block}
