@@ -1,0 +1,23 @@
+{
+  "name": "inaaya-world-shop",
+  "version": "1.0.0",
+  "description": "INAAYA WORLD online shop — Node.js MVC",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "helmet": "^9.0.0",
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: inaaya-world-shop
+    runtime: node
+    buildCommand: corepack enable && pnpm install --prod
+    startCommand: node src/server.js
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: BASE_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false  # Neon.tech free PostgreSQL connection string
