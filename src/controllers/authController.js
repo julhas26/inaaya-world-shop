@@ -10,6 +10,7 @@ export const showAuth = (req, res) =>
 export const register = (req, res) => {
   const { name, phone, email, address, password, next } = req.body;
   const em = String(email || '').trim().toLowerCase();
+  if (!req.body.agree) return res.render('auth', { next, error: 'Please accept the Terms & Conditions and Privacy Policy', tab: 'reg' });
   if (!name || !phone || !em || !password)
     return res.render('auth', { next, error: 'Please fill in all fields', tab: 'reg' });
   if (User.exists(phone.trim(), em))
