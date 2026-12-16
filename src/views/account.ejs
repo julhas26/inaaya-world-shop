@@ -1,6 +1,6 @@
 <%- include('partials/head',{title:'My Account — INAAYA WORLD'}) %>
 <%- include('partials/header') %>
-<div class="wrap">
+<div class="wrap account-wrap">
   <div class="page-head"><img src="/images/logo.png" alt=""><div>
     <h1>My Account</h1><p class="muted"><%= user.name %> • <%= user.phone %> • <%= user.email %></p>
   </div></div>
@@ -40,7 +40,7 @@
   </div>
 
   <div class="panel" data-aos="fade-up">
-    <h2>My Wishlist (<%= wishlist.length %>)</h2>
+    <h2 data-panel="wishlist">My Wishlist (<%= wishlist.length %>)</h2>
     <% if (!wishlist.length) { %>
       <p class="muted">Your wishlist is empty. Tap the ♡ on any product to save it here — it stays in your account on any device.</p>
       <p style="margin-top:12px"><a href="/shop">Browse Products →</a></p>
@@ -60,7 +60,7 @@
   </div>
 
   <div class="panel" data-aos="fade-up">
-    <h2>Delivered Orders — Write a Review ⭐</h2>
+    <h2 data-panel="review">Delivered Orders — Write a Review ⭐</h2>
     <% if (!delivered.length) { %><p class="muted">After your product is delivered, review option will appear here.</p><% } %>
     <% delivered.forEach(o=>{ %>
     <div class="order-card"><b>Order <%= o.billNo %></b> • <%= o.date %> <span class="badge">Delivered</span>
@@ -78,7 +78,7 @@
   </div>
 
   <div class="panel" data-aos="fade-up">
-    <h2>Pending Delivery Orders — Tracking</h2>
+    <h2 data-panel="tracking">Pending Delivery Orders — Tracking</h2>
     <p class="muted">Only orders that have not been delivered yet are shown here.</p>
     <% if (!orders.length) { %>
       <p style="margin-top:16px" class="muted">No pending delivery orders. When you order from the shop, tracking will appear here!</p>
@@ -101,3 +101,17 @@
 </div>
 <%- include('partials/cart-drawer') %>
 <%- include('partials/footer') %>
+<script>
+(function(){
+  var wrap=document.querySelector('.account-wrap'); if(!wrap) return;
+  var panels={};
+  wrap.querySelectorAll('.panel').forEach(function(p){
+    var h=p.querySelector('h2[data-panel]');
+    if(h) panels[h.dataset.panel]=p;
+  });
+  var hasTracking = <%= orders.length %> > 0;
+  var hasReview = <%= delivered.length %> > 0;
+  var first = hasTracking ? panels.tracking : (hasReview ? panels.review : panels.wishlist);
+  if(first) wrap.insertBefore(first, wrap.children[1]);
+})();
+</script>
