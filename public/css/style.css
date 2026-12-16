@@ -348,3 +348,7 @@ body{overflow-x:hidden}
 .panel .card .thumb,.panel .card .thumb-img{height:110px}
 
 .panel .mini-row{background:#fff7fa;border:1px solid #f3d9e4;border-radius:18px;padding:12px;box-shadow:0 6px 18px rgba(109,20,79,.08)}
+
+.item{align-items:center;flex-wrap:wrap}
+.qty{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.remove-item{width:28px;height:28px;border-radius:50%;border:1px solid #f3d9e4;background:#fff;color:#b00020;font-weight:800;cursor:pointer}
