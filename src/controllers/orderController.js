@@ -10,7 +10,11 @@ export const checkout = (req, res) => {
   // Delivery charge is paid in advance by bKash/Nagad Send Money (01729860253):
   // TrxID is required; product price is paid on delivery or in full advance.
   if (!req.body.agree) return res.redirect('/?cart=open&error=terms');
-  if (!String(trxId || '').trim()) return res.redirect('/?cart=open&error=trxid');
+  if (!String(trxId || '').trim() || String(trxId).trim().length < 6) return res.redirect('/?cart=open&error=trxid');
+  if (!/^01[3-9]\d{8}$/.test(String(phone||'').trim())) return res.redirect('/?cart=open&error=phone');
+  if (!String(address||'').trim() || String(address).trim().length < 10) return res.redirect('/?cart=open&error=address');
+  const dup = getDB().orders.find(o => o.trxId === String(trxId).trim());
+  if (dup) return res.redirect('/memo/' + dup.billNo);
   const lines = [];
   for (const line of cart) {
     const p = Product.findById(line.id);
@@ -26,7 +30,7 @@ export const checkout = (req, res) => {
   if (!lines.length) return res.redirect('/shop');
   const subtotal = lines.reduce((s, i) => s + i.qty * i.rate, 0);
   const st = getDB().settings;
-  const delivery = Number(zone) === st.deliveryOutside ? st.deliveryOutside : st.deliveryInside;
+  const delivery = st.deliveryInside; // centralized flat delivery charge
   const code = String(promo || '').trim().toUpperCase();
   const discount = code === st.promo1Code ? Math.round(subtotal * st.promo1Percent / 100)
                  : code === st.promo2Code ? Math.min(st.promo2Amount, subtotal)
