@@ -32,7 +32,7 @@
       <script>function pickPhoto(inp){var f=inp.files[0];if(!f)return;var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');var s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);var d=c.toDataURL('image/jpeg',0.82);document.getElementById('photoField').value=d;var ap=document.getElementById('avatarPreview');if(ap.tagName==='IMG')ap.src=d;else{var im=document.createElement('img');im.id='avatarPreview';im.src=d;im.style.cssText='width:96px;height:96px;border-radius:50%;object-fit:cover;display:block';ap.replaceWith(im)}};img.src=URL.createObjectURL(f)}</script>
       <label>Name</label><input name="name" value="<%= user.name %>">
       <label>Phone</label><input name="phone" value="<%= user.phone %>">
-      <label>Gmail / Email</label><input name="email" value="<%= user.email||'' %>">
+      <label>Email Address</label><input name="email" type="email" placeholder="you@example.com" value="<%= user.email||'' %>" style="width:100%;padding:12px 14px;border:1px solid #e8d5df;border-radius:14px;background:#fffafc">
       <label>New Password (only if you want to change)</label><input name="newPassword" type="password" placeholder="Leave blank to keep current password">
       <label>Delivery Address</label><textarea name="address" rows="2"><%= user.address||'' %></textarea>
       <button class="main-btn" type="submit">Save Profile</button>
