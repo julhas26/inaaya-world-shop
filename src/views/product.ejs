@@ -6,13 +6,11 @@
     <div class="gallery" data-aos="fade-up">
       <% if (product.images.length) { %>
         <img id="galleryMain" class="gallery-main" src="<%= product.images[0] %>" alt="<%= product.name %>">
-        <% if (product.images.length > 1) { %>
         <div class="gallery-thumbs">
           <% product.images.forEach((src,i)=>{ %>
           <img src="<%= src %>" alt="<%= product.name %> photo <%= i+1 %>" loading="lazy" onclick="document.getElementById('galleryMain').src=this.src">
           <% }) %>
         </div>
-        <% } %>
       <% } else { %>
         <% const views=[['Front View',product.c1,product.c2],['Detail View',product.c2,product.c1],['Colour View','#f3d9c8',product.c1],['Fabric View',product.c1,'#2a0a1e']]; %>
         <div id="galleryMain" class="gallery-main gallery-fallback" style="background:linear-gradient(135deg,<%= views[0][1] %>,<%= views[0][2] %>)"><span id="galleryLabel"><%= product.name %><small><%= views[0][0] %></small></span></div>
