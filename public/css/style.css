@@ -342,3 +342,7 @@ body{overflow-x:hidden}
 @media(max-width:560px){.panel .grid{grid-template-columns:repeat(2,1fr)}}
 
 .account-wrap{display:flex;flex-direction:column}
+
+.panel .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.panel .card h3{font-size:13px}
+.panel .card .thumb,.panel .card .thumb-img{height:110px}
