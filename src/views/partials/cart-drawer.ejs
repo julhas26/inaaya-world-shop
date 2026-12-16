@@ -1,8 +1,8 @@
 <div class="drawer" id="drawer" aria-label="Shopping cart">
   <div class="drawer-head"><h3>Your Cart</h3><button class="cartbtn" onclick="toggleCart()">Close</button></div>
   <div class="items" id="cartItems"></div>
-  <button class="checkout" id="goCheckout" type="button" onclick="document.getElementById('checkoutForm').hidden=false;this.hidden=true;document.getElementById('backCart').hidden=false">Checkout →</button>
-  <button class="checkout" id="backCart" type="button" hidden onclick="document.getElementById('checkoutForm').hidden=true;this.hidden=true;document.getElementById('goCheckout').hidden=false">← Back to Cart</button>
+  <button class="checkout" id="goCheckout" type="button" onclick="document.getElementById('checkoutForm').hidden=false;this.hidden=true;document.getElementById('backCart').hidden=false;document.getElementById('cartItems').hidden=true">Checkout →</button>
+  <button class="checkout" id="backCart" type="button" hidden onclick="document.getElementById('checkoutForm').hidden=true;this.hidden=true;document.getElementById('goCheckout').hidden=false;document.getElementById('cartItems').hidden=false">← Back to Cart</button>
   <form class="foot" id="checkoutForm" hidden method="post" action="/checkout" onsubmit="return prepareCheckout()">
     <input type="hidden" name="items" id="itemsField">
     <input name="name" placeholder="Customer name" value="<%= user?user.name:'' %>" required>
