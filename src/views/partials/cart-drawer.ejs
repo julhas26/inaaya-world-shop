@@ -13,7 +13,7 @@
     <input name="promo" id="promo" placeholder="Coupon / discount code (<%= settings.promo1Code %>)" oninput="renderCart()">
     <div class="advance-note">
       <b>⚠ Delivery charge must be paid in advance</b><br>
-      <small>To confirm your order, please send the delivery charge in advance by bKash/Nagad Send Money. You can pay the product price in cash on delivery, or pay the full bill in advance.</small>
+      <small>To confirm your order, please send the delivery charge in advance by bKash/Nagad/Rocket Send Money. You can pay the product price in cash on delivery, or pay the full bill in advance.</small>
     </div>
     <select name="paymentMethod" id="paymentMethod">
       <option>Delivery Charge Advance + Cash on Delivery</option>
@@ -21,7 +21,7 @@
       <option>Full Payment — Nagad</option>
     </select>
     <div id="trxBox" class="trx-box">
-      <b>bKash/Nagad Send Money: <%= settings.phoneDisplay %></b><br>
+      <b>bKash/Nagad/Rocket Send Money: <%= settings.phoneDisplay %></b><br>
       <small>After sending the delivery charge (or full bill) by Send Money, enter the TrxID here:</small>
       <input name="trxId" placeholder="Transaction ID (TrxID)" required>
     </div>
