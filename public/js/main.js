@@ -94,7 +94,9 @@ function renderCart() {
   else if (code && code === (st.promo3Code || 'INAAYAWORLD26')) discount = Math.round(sub * (st.promo3Percent || 5) / 100);
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   set('subTotal', '৳' + sub); set('delCharge', '৳' + delivery);
-  set('disAmt', '−৳' + discount); set('grandTotal', '৳' + (sub + delivery - discount));
+  set('disAmt', '−৳' + discount); var total=sub+delivery-discount; set('grandTotal', '৳' + total);
+  var pm=document.getElementById('paymentMethod')?.value||''; var full=pm.startsWith('Full Payment');
+  set('payNow','৳'+(full?total:delivery)); set('payLater','৳'+(full?0:total-delivery));
 }
 function prepareCheckout() {
   if (!cart.length) { alert('Cart is empty'); return false; }
