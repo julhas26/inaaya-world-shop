@@ -15,7 +15,7 @@
     <div class="catname"><%= p.cat %><% if (p.fabric) { %> • <%= p.fabric %><% } %></div>
     <div class="price">৳<%= p.price %><% if (p.old > p.price) { %><s>৳<%= p.old %></s><% } %></div>
     <% if (p.demo) { %>
-      <button class="add" onclick="showToast('Coming Soon — real collection শীঘ্রই আসছে!')">Add to Cart</button>
+      <button class="add" onclick="showToast('Coming Soon — real collection is on its way!')">Add to Cart</button>
     <% } else if (p.stock !== null && p.stock <= 0) { %>
       <button class="add" disabled>Out of Stock</button>
     <% } else { %>
