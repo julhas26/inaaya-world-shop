@@ -14,7 +14,14 @@
         </div>
         <% } %>
       <% } else { %>
-        <div class="gallery-main gallery-fallback" style="background:linear-gradient(135deg,<%= product.c1 %>,<%= product.c2 %>)"><span><%= product.cat %></span></div>
+        <% const views=[['Front View',product.c1,product.c2],['Detail View',product.c2,product.c1],['Colour View','#f3d9c8',product.c1],['Fabric View',product.c1,'#2a0a1e']]; %>
+        <div id="galleryMain" class="gallery-main gallery-fallback" style="background:linear-gradient(135deg,<%= views[0][1] %>,<%= views[0][2] %>)"><span id="galleryLabel"><%= product.name %><small><%= views[0][0] %></small></span></div>
+        <div class="gallery-thumbs">
+          <% views.forEach((v,i)=>{ %>
+          <button type="button" class="gallery-thumb <%= i===0?'on':'' %>" style="background:linear-gradient(135deg,<%= v[1] %>,<%= v[2] %>)" onclick="pickView(this,'<%= v[1] %>','<%= v[2] %>','<%= v[0] %>')" aria-label="<%= v[0] %>"><span><%= v[0].split(' ')[0] %></span></button>
+          <% }) %>
+        </div>
+        <script>function pickView(el,a,b,label){var m=document.getElementById('galleryMain');m.style.background='linear-gradient(135deg,'+a+','+b+')';document.querySelector('#galleryLabel small').textContent=label;document.querySelectorAll('.gallery-thumb').forEach(function(x){x.classList.remove('on')});el.classList.add('on')}</script>
       <% } %>
     </div>
     <div class="product-info" data-aos="fade-up">
@@ -65,6 +72,19 @@
     </div>
   </div>
 
+  <section class="section product-section"><h2>Product Details</h2>
+    <dl class="spec-list details-list">
+      <div><dt>Name</dt><dd><%= product.name %></dd></div>
+      <div><dt>Category</dt><dd><%= product.cat %></dd></div>
+      <% if (product.colours.length) { %><div><dt>Colour</dt><dd><%= product.colours.join(', ') %></dd></div><% } %>
+      <% if (product.sizes.length) { %><div><dt>Size</dt><dd><%= product.sizes.join(', ') %></dd></div><% } %>
+      <% if (product.ages.length) { %><div><dt>Age</dt><dd><%= product.ages.join(', ') %></dd></div><% } %>
+      <% if (product.fabric) { %><div><dt>Fabric / Material</dt><dd><%= product.fabric %></dd></div><% } %>
+      <div><dt>Price</dt><dd>৳<%= product.price %><% if (product.old>product.price) { %> (was ৳<%= product.old %>)<% } %></dd></div>
+      <div><dt>SKU</dt><dd><%= product.sku %></dd></div>
+    </dl>
+    <% if (product.description) { %><p class="product-desc"><%= product.description %></p><% } else if (product.demo) { %><p class="product-desc">Premium <%= product.cat.toLowerCase() %> from INAAYA WORLD — soft, comfortable and made for every generation. Real photos and full details coming soon with the real collection.</p><% } %>
+  </section>
   <section class="section product-section" id="reviews">
     <h2>Customer Reviews</h2>
     <% if (!reviews.length) { %>
