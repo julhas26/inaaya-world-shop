@@ -365,3 +365,8 @@ body{overflow-x:hidden}
 .drawer{background:#fff}
 .item{background:#fff;border:0;border-bottom:1px solid #eee;border-radius:0}
 .checkout{background:#f85606;border-radius:8px}
+
+.drawer{border-radius:22px 0 0 22px;box-shadow:-18px 0 50px rgba(42,10,30,.25)}
+.drawer-head{background:linear-gradient(135deg,#3d0a2e,#6d144f);color:#fff;padding:18px 20px}
+.item{background:#fff7fa;border:1px solid #f3d9e4;border-radius:18px;margin:10px 0;padding:12px 40px 12px 12px}
+.checkout{background:linear-gradient(135deg,#6d144f,#a34a7d);border-radius:16px;padding:15px;font-weight:800}
