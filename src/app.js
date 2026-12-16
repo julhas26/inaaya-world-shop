@@ -22,7 +22,13 @@ app.use(session({
   resave: false, saveUninitialized: false,
   cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }
 }));
-app.use((req, res, next) => { res.locals.user = req.session.user || null; res.locals.settings = getDB().settings; next(); });
+app.use((req, res, next) => {
+  res.locals.user = req.session.user || null;
+  res.locals.settings = getDB().settings;
+  const me = req.session.user ? getDB().users.find(u => u.id === req.session.user.id) : null;
+  res.locals.wishlistIds = Array.isArray(me?.wishlist) ? me.wishlist : [];
+  next();
+});
 app.use('/', webRoutes);
 app.use((req, res) => res.status(404).send('Page not found — <a href="/">Go to Shop</a>'));
 export default app;
