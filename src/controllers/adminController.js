@@ -3,6 +3,7 @@ import { isDemo } from '../models/Product.js';
 import { ALL_CATS } from '../config/catalog.js';
 import { Product } from '../models/Product.js';
 import { User } from '../models/User.js';
+import * as dbTools from '../config/db.js';
 
 function inRange(o, range, from, to) {
   const d = new Date(o.ts), now = new Date();
@@ -133,4 +134,13 @@ export const backup = (req, res) => {
     products: db.products, orders: db.orders,
     notifications: db.notifications, reviews: db.reviews || [],
     newsletter: db.newsletter || [], settings: db.settings });
+};
+
+export const deleteCustomer = (req, res) => {
+  const { getDB, saveDB } = dbTools;
+  const id = Number(req.params.id);
+  const db = getDB();
+  const c = db.users.find(u => u.id === id);
+  if (c && c.role !== 'admin') { db.users = db.users.filter(u => u.id !== id); saveDB(); }
+  res.redirect('/admin');
 };
