@@ -36,10 +36,15 @@ export const BABY_CATS = [
   ['Feeding Products','Bottles & accessories'],['Toys','Soft & safe toys'],
   ['Baby Clothes','0-24 months'],['Feeding','Bottles & accessories']
 ];
+export const BEAUTY_CATS = [
+  ['Cosmetics','Makeup & beauty'],['Skincare','Cream, serum, lotion'],
+  ['Hair Care','Oil, shampoo, clips'],['Fragrance','Perfume & attar']
+];
 export const DEPARTMENTS = [
   { key: 'women', title: 'Women', path: '/women', cats: WOMEN_CATS, blurb: 'Saree, three piece, kurti, abaya & hijab' },
   { key: 'men', title: 'Men', path: '/men', cats: MEN_CATS, blurb: 'Panjabi, shirts & everyday essentials' },
   { key: 'kids', title: 'Kids', path: '/kids', cats: KIDS_CATS, blurb: 'Clothing, shoes, toys & school items' },
-  { key: 'baby', title: 'Baby', path: '/baby', cats: BABY_CATS, blurb: 'Baby clothing, care & feeding' }
+  { key: 'baby', title: 'Baby', path: '/baby', cats: BABY_CATS, blurb: 'Baby clothing, care & feeding' },
+  { key: 'beauty', title: 'Beauty', path: '/beauty', cats: BEAUTY_CATS, blurb: 'Cosmetics, skincare, hair care & fragrance' }
 ];
 export const ALL_CATS = [...new Set(DEPARTMENTS.flatMap(d => d.cats.map(c => c[0])))];

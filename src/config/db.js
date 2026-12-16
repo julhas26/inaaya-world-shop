@@ -95,6 +95,17 @@ function ensureCollections() {
   }
   db.settings.deliveryInside=150; db.settings.deliveryOutside=150;
   db.settings.promo3Code='INAAYAWORLD26'; db.settings.promo3Percent=5;
+  if (!db.settings.beautySeededV1) {
+    const have = new Set(db.products.map(p => p.id));
+    const beauty = [
+      {id:9030,name:'Matte Lipstick — Rose',cat:'Cosmetics',price:450,old:650,fabric:'Matte',colours:['Rose','Red'],isNew:true,c1:'#c94f7c',c2:'#7b1e3f'},
+      {id:9031,name:'Vitamin C Serum',cat:'Skincare',price:850,old:1100,fabric:'30ml',colours:['Clear'],trending:true,c1:'#f2b880',c2:'#b85c1e'},
+      {id:9032,name:'Argan Hair Oil',cat:'Hair Care',price:650,old:850,fabric:'100ml',colours:['Golden'],bestSeller:true,c1:'#d9a441',c2:'#8a5a12'},
+      {id:9033,name:'Oud Attar — Royal',cat:'Fragrance',price:950,old:1250,fabric:'12ml',colours:['Oud'],isNew:true,c1:'#6d4c2f',c2:'#2a1a0e'}
+    ].map((x,i)=>({ ...x, demo:true, stock:null, createdAt:9100+i, sizes:[], ages:[], images:[], description:'' }));
+    for (const x of beauty) if (!have.has(x.id)) db.products.push(x);
+    db.settings.beautySeededV1 = true;
+  }
   if (!db.settings.demoSeededV1) {
     const have = new Set(db.products.map(p => p.id));
     for (const p of DEMO_PRODUCTS) if (!have.has(p.id)) db.products.push(p);
