@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import { Order } from '../models/Order.js';
 import { Product } from '../models/Product.js';
 
-const sessionUser = (u) => ({ id: u.id, name: u.name, phone: u.phone, email: u.email, address: u.address, role: u.role });
+const sessionUser = (u) => ({ id: u.id, name: u.name, phone: u.phone, email: u.email, address: u.address, role: u.role, photo: u.photo || '' });
 
 export const showAuth = (req, res) =>
   res.render('auth', { next: req.query.next || '/account', error: null, tab: req.query.tab === 'reg' ? 'reg' : 'login' });
@@ -75,8 +75,9 @@ export const updateProfile = (req, res) => {
     if (req.body.name) me.name = req.body.name.trim();
     if (req.body.phone) me.phone = req.body.phone.trim();
     if (req.body.address !== undefined) me.address = req.body.address.trim();
+    if (req.body.photo && String(req.body.photo).startsWith('data:image/') && req.body.photo.length < 300000) me.photo = req.body.photo;
     saveDB();
-    req.session.user = { id: me.id, name: me.name, phone: me.phone, email: me.email, address: me.address, role: me.role };
+    req.session.user = sessionUser(me);
   }
   res.redirect('/account?saved=1');
 };
