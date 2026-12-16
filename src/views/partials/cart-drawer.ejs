@@ -7,7 +7,7 @@
     <input type="hidden" name="items" id="itemsField">
     <input name="name" placeholder="Customer name" value="<%= user?user.name:'' %>" required>
     <input name="phone" placeholder="Phone number" value="<%= user?user.phone:'' %>" required>
-    <textarea name="address" rows="2" placeholder="Delivery address" required><%= user?user.address:'' %></textarea>
+    <input name="district" placeholder="District" required><input name="upazila" placeholder="Upazila / Thana" required><textarea name="address" rows="2" placeholder="Complete delivery address" required><%= user?user.address:'' %></textarea>
     <textarea name="note" rows="2" placeholder="Order note (optional)"></textarea>
     <input type="hidden" name="zone" id="zone" value="<%= settings.deliveryInside %>">
     <p class="muted"><b>All over Bangladesh — Delivery ৳<%= settings.deliveryInside %></b></p>
