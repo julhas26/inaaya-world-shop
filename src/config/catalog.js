@@ -38,7 +38,7 @@ export const BABY_CATS = [
 ];
 export const BEAUTY_CATS = [
   ['Cosmetics','Makeup & beauty'],['Skincare','Cream, serum, lotion'],
-  ['Hair Care','Oil, shampoo, clips'],['Fragrance','Perfume & attar']
+  ['Hair Care','Oil, shampoo, clips'],['Fragrance','Perfume & attar'],['Personal Care','Sanitary pad & hygiene']
 ];
 export const DEPARTMENTS = [
   { key: 'women', title: 'Women', path: '/women', cats: WOMEN_CATS, blurb: 'Saree, three piece, kurti, abaya & hijab' },

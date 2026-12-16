@@ -106,6 +106,13 @@ function ensureCollections() {
     for (const x of beauty) if (!have.has(x.id)) db.products.push(x);
     db.settings.beautySeededV1 = true;
   }
+  if (!db.settings.personalCareSeededV1) {
+    const have2 = new Set(db.products.map(p => p.id));
+    const pc = [{id:9034,name:'Sanitary Pad — Comfort (10 pcs)',cat:'Personal Care',price:220,old:280,fabric:'Cotton Soft',colours:['White'],isNew:true,c1:'#f3c6d3',c2:'#b85c7e'}]
+      .map((x,i)=>({ ...x, demo:true, stock:null, createdAt:9200+i, sizes:[], ages:[], images:[], description:'' }));
+    for (const x of pc) if (!have2.has(x.id)) db.products.push(x);
+    db.settings.personalCareSeededV1 = true;
+  }
   if (!db.settings.demoSeededV1) {
     const have = new Set(db.products.map(p => p.id));
     for (const p of DEMO_PRODUCTS) if (!have.has(p.id)) db.products.push(p);
