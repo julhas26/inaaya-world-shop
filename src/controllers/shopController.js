@@ -42,7 +42,7 @@ export function filterProducts(list, q = {}) {
   return sortProducts(out, q.sort || 'newest');
 }
 const filterOptions = (list) => ({
-  sizes: [...new Set(list.flatMap(p => p.sizes))].sort(),
+  sizes: [...new Set(['XS','S','M','L','XL','XXL','XXXL', ...list.flatMap(p => p.sizes)])],
   colours: [...new Set(list.flatMap(p => p.colours))].sort(),
   cats: ALL_CATS
 });
