@@ -30,7 +30,7 @@ export const checkout = (req, res) => {
   const code = String(promo || '').trim().toUpperCase();
   const discount = code === st.promo1Code ? Math.round(subtotal * st.promo1Percent / 100)
                  : code === st.promo2Code ? Math.min(st.promo2Amount, subtotal)
-                 : code === (st.promo3Code||'ONLINE5') ? Math.round(subtotal * (st.promo3Percent||5) / 100) : 0;
+                 : code === (st.promo3Code||'INAAYAWORLD26') ? Math.round(subtotal * (st.promo3Percent||5) / 100) : 0;
   const order = Order.create({
     billNo: 'IW-' + Date.now().toString().slice(-6), // shown to customers as Order ID
     date: new Date().toLocaleDateString('en-GB'), ts: Date.now(),
