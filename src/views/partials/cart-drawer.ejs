@@ -9,9 +9,8 @@
     <input name="phone" placeholder="Phone number" value="<%= user?user.phone:'' %>" required>
     <textarea name="address" rows="2" placeholder="Delivery address" required><%= user?user.address:'' %></textarea>
     <textarea name="note" rows="2" placeholder="Order note (optional)"></textarea>
-    <select name="zone" id="zone" onchange="renderCart()">
-      <option value="<%= settings.deliveryInside %>">All over Bangladesh — Delivery ৳<%= settings.deliveryInside %></option>
-    </select>
+    <input type="hidden" name="zone" id="zone" value="<%= settings.deliveryInside %>">
+    <p class="muted"><b>All over Bangladesh — Delivery ৳<%= settings.deliveryInside %></b></p>
     <p class="muted">Use code <b>INAAYAWORLD26</b> for 5% discount. No discount without the code.</p><input name="promo" id="promo" placeholder="Discount code — INAAYAWORLD26 for 5% off" oninput="renderCart()">
     <div class="advance-note">
       <b>⚠ Delivery charge must be paid in advance</b><br>
