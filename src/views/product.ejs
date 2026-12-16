@@ -64,7 +64,7 @@
       <div class="buy-row">
         <button class="main-btn" <%= out?'disabled':'' %> onclick="addPicked(<%= product.id %>)"><%= product.demo?'Demo — Coming Soon':(out?'Out of Stock':'Add to Cart') %></button>
         <button class="btn gold-buy" <%= out?'disabled':'' %> onclick="buyNow(<%= product.id %>)">Buy Now</button>
-        <button class="wish-btn inline" onclick="toggleWish(<%= product.id %>,this)" aria-label="Add to wishlist">♡</button>
+        <button class="wish-btn inline" onclick="toggleWish(<%= product.id %>,this)" aria-label="Add to wishlist">♡ Wishlist</button>
       </div>
       <p class="muted delivery-note">Delivery charge advance by bKash/Nagad/Rocket Send Money (<%= settings.phoneDisplay %>) with TrxID. Product price on delivery, or full advance. Inside Dhaka ৳<%= settings.deliveryInside %> • Outside Dhaka ৳<%= settings.deliveryOutside %>.</p>
     </div>
