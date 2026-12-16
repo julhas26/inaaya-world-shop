@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.from('.gs-reveal', { y: 44, opacity: 0, duration: 1, stagger: 0.16, ease: 'power3.out' });
     gsap.to('.gs-float', { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
   }
-  initCart(); renderWishState(); renderWishlist();
+  initCart(); initWishlist();
 });
 
 // Cart lines: [{id, qty, size, colour, age}] (migrates the old {id:qty} format)
@@ -111,12 +111,43 @@ function initCart() {
     document.getElementById('drawer')?.classList.add('open');
 }
 
-// Wishlist (localStorage)
-const getWish = () => { try { return JSON.parse(localStorage.getItem('inaaya_wishlist') || '[]'); } catch { return []; } };
-function toggleWish(id, btn) {
-  let wish = getWish();
-  wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
-  localStorage.setItem('inaaya_wishlist', JSON.stringify(wish));
+// Wishlist: account-based when logged in (stored on the user record, shown on
+// the profile page and any device). Guests keep a local list; tapping ♡ while
+// logged out goes straight to Sign Up (no popup) and the product is saved to
+// the account after login. Any guest list is merged into the account on login.
+let serverWish = Array.isArray(window.WISHLIST) ? [...window.WISHLIST] : [];
+const getLocalWish = () => { try { return JSON.parse(localStorage.getItem('inaaya_wishlist') || '[]'); } catch { return []; } };
+const getWish = () => window.LOGGED_IN ? serverWish : getLocalWish();
+async function postWish(body) {
+  const r = await fetch('/wishlist/toggle', { method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(body) });
+  if (!r.ok) throw new Error('wishlist failed');
+  return (await r.json()).wishlist || [];
+}
+async function toggleWish(id, btn) {
+  id = Number(id);
+  if (!window.LOGGED_IN) {
+    localStorage.setItem('inaaya_pending_wish', String(id));
+    location.href = '/auth?tab=reg&next=' + encodeURIComponent(location.pathname + location.search);
+    return;
+  }
+  try {
+    serverWish = await postWish({ id });
+    renderWishState(); renderWishlist();
+  } catch { /* keep current state on failure */ }
+}
+async function initWishlist() {
+  if (window.LOGGED_IN) {
+    const pending = localStorage.getItem('inaaya_pending_wish');
+    const local = getLocalWish();
+    const merge = [...local, ...(pending ? [Number(pending)] : [])];
+    if (merge.length) {
+      localStorage.removeItem('inaaya_pending_wish');
+      localStorage.removeItem('inaaya_wishlist');
+      try { serverWish = await postWish({ merge }); } catch {}
+    }
+  }
   renderWishState(); renderWishlist();
 }
 function renderWishState() {
