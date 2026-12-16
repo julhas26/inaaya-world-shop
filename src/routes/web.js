@@ -57,6 +57,7 @@ r.post('/admin/order/:billNo/delete', requireAdmin, admin.deleteOrder);
 r.post('/admin/order/:billNo/verify-payment', requireAdmin, admin.verifyPayment);
 r.post('/admin/product', requireAdmin, admin.addProduct);
 r.post('/admin/product/:id/delete', requireAdmin, admin.deleteProduct);
+r.post('/admin/customer/:id/delete', requireAdmin, admin.deleteCustomer);
 r.post('/admin/product/:id/edit', requireAdmin, admin.editProduct);
 r.post('/admin/settings', requireAdmin, admin.saveSettings);
 r.post('/admin/change-password', requireAdmin, admin.changePassword);
