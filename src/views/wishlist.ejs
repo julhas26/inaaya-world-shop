@@ -1,0 +1,15 @@
+<%- include('partials/head',{title:'Wishlist — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<section class="section">
+  <p class="eyebrow center">Your Favourites</p>
+  <h2>Wishlist</h2>
+  <p class="sub">Products you saved with the ♡ button</p>
+  <div class="grid" id="wishlistGrid"></div>
+  <div class="empty-state" id="wishlistEmpty" hidden>
+    <p class="empty-title">Your wishlist is empty</p>
+    <p>Tap the ♡ on any product to save it here.</p>
+    <a class="btn ghost" href="/shop">Browse Products</a>
+  </div>
+</section>
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

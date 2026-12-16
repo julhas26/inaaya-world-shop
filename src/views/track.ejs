@@ -2,15 +2,15 @@
 <%- include('partials/header') %>
 <div class="auth-box" data-aos="zoom-in">
   <img src="/images/logo.png" alt="INAAYA WORLD">
-  <h1>Track Your Order</h1><p class="muted">Bill No. ba Phone Number daw</p>
+  <h1>Track Your Order</h1><p class="muted">Order ID ba Phone Number daw</p>
   <form method="post" action="/track">
-    <input name="q" placeholder="e.g. IW-123456 or 017XXXXXXXX" required style="text-align:center">
+    <input name="q" placeholder="Order ID e.g. IW-123456 or phone 017XXXXXXXX" required style="text-align:center">
     <button class="main-btn" type="submit">Track Order</button>
   </form>
   <% if (error) { %><div class="err"><%= error %></div><% } %>
   <% if (order) { const idx={'Pending':0,'Confirmed':1,'Dispatched':2,'Delivered & Paid':3}[order.status]??0; %>
   <div class="steps">
-    <p style="text-align:center"><b class="purple"><%= order.billNo %></b> • Total Bill: <b>৳<%= order.total %></b></p>
+    <p style="text-align:center">Order ID: <b class="purple"><%= order.billNo %></b> • Total Bill: <b>৳<%= order.total %></b></p>
     <% [['Order Placed','We have received your order'],['Confirmed','Your order is confirmed'],['On the Way','Your parcel has left our store for delivery'],['Delivered','You have received your parcel']].forEach((s,i)=>{ %>
     <div class="step <%= i<=idx?'done':'' %>"><div class="dot"><%= i<=idx?'✓':i+1 %></div>
       <div><b><%= s[0] %></b><small><%= s[1] %></small></div></div>
@@ -19,4 +19,5 @@
   <% } %>
   <p style="margin-top:22px"><a href="/">← Back to Shop</a> • Help: 01729-860253</p>
 </div>
+<%- include('partials/cart-drawer') %>
 <%- include('partials/footer') %>

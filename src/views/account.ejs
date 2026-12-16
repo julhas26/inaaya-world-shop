@@ -35,8 +35,8 @@
     <% } %>
     <% orders.forEach(o=>{ const idx={'Pending':0,'Confirmed':1,'Dispatched':2}[o.status]??0; %>
     <div class="order-card">
-      <b><%= o.billNo %></b> • <%= o.date %> &nbsp;<span class="badge"><%= o.status %></span>
-      <div style="margin:8px 0"><%- o.items.map(i=>i.name+' ×'+i.qty).join('<br>') %></div>
+      Order ID: <b><%= o.billNo %></b> • <%= o.date %> &nbsp;<span class="badge"><%= o.status %></span>
+      <div style="margin:8px 0"><%- o.items.map(i=>i.name+(i.variant?' ('+i.variant+')':'')+' ×'+i.qty).join('<br>') %></div>
       <b>Total Bill: ৳<%= o.total %></b> &nbsp; <a href="/memo/<%= o.billNo %>">Memo dekho / Download</a>
       <div class="trackbar">
         <% ['Order Placed','Confirmed','On the Way','Delivered'].forEach((st,i)=>{ %>
@@ -49,4 +49,5 @@
     <p style="margin-top:22px"><a href="/">← Shop e jao</a> • <a href="/track">Order Track</a> • <a href="/logout">Logout</a></p>
   </div>
 </div>
+<%- include('partials/cart-drawer') %>
 <%- include('partials/footer') %>
