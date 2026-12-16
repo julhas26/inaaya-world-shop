@@ -37,7 +37,14 @@ export const detectDept = (text) => (INTENTS.find(([, re]) => re.test(text || ''
 
 export const replyText = (text) => {
   const key = detectDept(text);
-  if (!key) return null;
+  if (!key) {
+    if (/sell|product|কি কি|ki ki|collection|কিনতে/i.test(text || '')) {
+      return ['আসসালামু আলাইকুম! INAAYA WORLD-এ পাবেন Women, Men, Kids ও Baby collection।',
+        'Women: ' + base() + '/women\nMen: ' + base() + '/men\nKids: ' + base() + '/kids\nBaby: ' + base() + '/baby',
+        'ওয়েবসাইটে অর্ডারে INAAYAWORLD26 কোডে 5% discount। Delivery flat ৳150 (advance)। WhatsApp: 01729860253'].join('\n\n');
+    }
+    return null;
+  }
   const { dept, products } = deptProducts(key);
   const lines = products.slice(0, 5).map(p => `• ${p.name} — ৳${p.price}\n  ${base()}/product/${p.id}`);
   return [
