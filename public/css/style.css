@@ -370,3 +370,6 @@ body{overflow-x:hidden}
 .drawer-head{background:linear-gradient(135deg,#3d0a2e,#6d144f);color:#fff;padding:18px 20px}
 .item{background:#fff7fa;border:1px solid #f3d9e4;border-radius:18px;margin:10px 0;padding:12px 40px 12px 12px}
 .checkout{background:linear-gradient(135deg,#6d144f,#a34a7d);border-radius:16px;padding:15px;font-weight:800}
+
+.card{border-radius:22px;overflow:hidden;box-shadow:0 14px 36px rgba(42,10,30,.13);border:1px solid #f3d9e4;background:#fff}
+.card:hover{transform:translateY(-5px)}
