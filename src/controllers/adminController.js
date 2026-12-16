@@ -1,4 +1,6 @@
 import { Order } from '../models/Order.js';
+import { isDemo } from '../models/Product.js';
+import { ALL_CATS } from '../config/catalog.js';
 import { Product } from '../models/Product.js';
 import { User } from '../models/User.js';
 
@@ -31,17 +33,34 @@ export const dashboard = (req, res) => {
       rangeCount: sel.length
     },
     orders: sel.slice().reverse(),
-    products: Product.all(),
+    products: Product.all().map(p => ({ ...p, demo: isDemo(p) })),
+    allCats: ALL_CATS,
+    reviews: (getDB().reviews || []).slice().reverse()
+      .map(r => ({ ...r, productName: (Product.findById(r.productId) || {}).name || '(deleted product)' })),
+    newsletter: (getDB().newsletter || []).slice().reverse(),
     customers: User.all().filter(u => u.role !== 'admin')
   });
 };
 
 export const setStatus = (req, res) => { Order.setStatus(req.params.billNo, req.body.status); res.redirect('/admin'); };
 export const deleteOrder = (req, res) => { Order.remove(req.params.billNo); res.redirect('/admin'); };
+const listField = (v) => String(v || '').split(/[\n,]/).map(x => x.trim()).filter(Boolean);
+// Admin product fields: gallery image URLs (one per line), description, sizes,
+// colours, kids ages, fabric, stock, SKU, regular (old) + sale (price) price, flags.
+export const productInput = (b) => ({
+  name: String(b.name || '').trim(), cat: String(b.cat || 'Fashion').trim(),
+  price: Number(b.price) || 0, old: Number(b.old) || Number(b.price) || 0,
+  images: listField(b.images), description: String(b.description || '').trim(),
+  sizes: listField(b.sizes), colours: listField(b.colours), ages: listField(b.ages),
+  fabric: String(b.fabric || '').trim(),
+  stock: b.stock === '' || b.stock === undefined ? null : Number(b.stock),
+  sku: String(b.sku || '').trim(),
+  isNew: b.isNew === 'on', trending: b.trending === 'on', bestSeller: b.bestSeller === 'on'
+});
 export const addProduct = (req, res) => {
-  const { name, cat, price, old } = req.body;
-  if (name && price) Product.create({ name, cat: cat || 'Fashion', price: Number(price), old: Number(old) || Number(price) });
-  res.redirect('/admin');
+  const data = productInput(req.body);
+  if (data.name && data.price) Product.create(data);
+  res.redirect('/admin#products');
 };
 export const deleteProduct = (req, res) => { Product.remove(req.params.id); res.redirect('/admin'); };
 export const verifyPayment = (req, res) => { Order.verifyPayment(req.params.billNo); res.redirect('/admin'); };
@@ -60,15 +79,19 @@ export const saveSettings = (req, res) => {
 };
 
 export const editProduct = (req, res) => {
-  const p = Product.findById(req.params.id);
+  const p = Product.rawById(req.params.id);
   if (p) {
-    if (req.body.name) p.name = req.body.name.trim();
-    if (req.body.cat) p.cat = req.body.cat.trim();
-    if (req.body.price) p.price = Number(req.body.price);
-    if (req.body.old) p.old = Number(req.body.old);
+    const data = productInput(req.body);
+    Object.assign(p, data);
+    if (req.body.demo !== undefined) p.demo = req.body.demo === 'on';
     saveDB();
   }
   res.redirect('/admin#products');
+};
+export const deleteReview = (req, res) => {
+  const db = getDB();
+  db.reviews = (db.reviews || []).filter(r => r.id !== Number(req.params.id));
+  saveDB(); res.redirect('/admin#reviews');
 };
 
 export const changePassword = (req, res) => {
@@ -98,5 +121,6 @@ export const backup = (req, res) => {
   res.json({ exportedAt: new Date().toISOString(),
     users: db.users.map(({ passHash, ...u }) => u),
     products: db.products, orders: db.orders,
-    notifications: db.notifications, settings: db.settings });
+    notifications: db.notifications, reviews: db.reviews || [],
+    newsletter: db.newsletter || [], settings: db.settings });
 };
