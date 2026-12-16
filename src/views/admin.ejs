@@ -78,13 +78,15 @@
         </div>
         <label style="font-size:12px;font-weight:700;color:#97798a">Gallery image URLs (one link per line)</label>
         <textarea name="images" rows="3" placeholder="https://…/photo1.jpg"><%= (p.images||[]).join('\n') %></textarea>
+        <input type="file" accept="image/*" multiple onchange="uploadImgs(this)">
+        <small class="muted">Phone gallery theke photo select koro — auto upload hobe</small>
         <label style="font-size:12px;font-weight:700;color:#97798a">Description</label>
         <textarea name="description" rows="3"><%= p.description||'' %></textarea>
         <div class="check-row">
           <label><input type="checkbox" name="isNew" <%= p.isNew?'checked':'' %>> New Arrival</label>
           <label><input type="checkbox" name="trending" <%= p.trending?'checked':'' %>> Trending</label>
           <label><input type="checkbox" name="bestSeller" <%= p.bestSeller?'checked':'' %>> Best Seller</label>
-          <% if (p.id) { %><label><input type="checkbox" name="demo" <%= p.demo?'checked':'' %>> Demo (shown badged, not orderable)</label><% } %>
+          <% if (p.id) { %><label><input type="checkbox" name="demo" <%= p.demo?'checked':'' %>> Demo (shown badged, not orderable)</label> <label><input type="checkbox" name="hidden" <%= p.hidden?'checked':'' %>> Hide from website</label><% } %>
         </div>
       <% } %>
       <% products.forEach(p=>{ %>
@@ -98,7 +100,7 @@
           <button class="act b1">Save Changes</button>
         </form>
         <form method="post" action="/admin/product/<%= p.id %>/delete" onsubmit="return confirm('Delete this product?')" style="text-align:right">
-          <button class="act b4">Delete Product</button>
+          <button class="act b4">🗑 Delete Product</button>
         </form>
       </details>
       <% }) %>
