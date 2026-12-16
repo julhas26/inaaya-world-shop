@@ -7,9 +7,9 @@ a{text-decoration:none;color:inherit}
 .topbar{background:var(--purple);color:#f3e2b8;padding:8px 20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px}
 .topbar a{color:#f3e2b8}.socials a{margin-left:14px}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(253,247,240,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px}
+.nav{max-width:1400px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 20px}
 .nav .logo{height:58px;transition:transform .35s}.nav .logo:hover{transform:scale(1.05) rotate(-1deg)}
-.nav nav{display:flex;gap:24px;font-weight:600;color:var(--purple)}
+.nav nav{display:flex;gap:18px;white-space:nowrap;font-size:15px;font-weight:600;color:var(--purple)}
 .nav nav a{position:relative}.nav nav a:after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:width .3s}
 .nav nav a:hover:after{width:100%}
 .login-btn{background:linear-gradient(135deg,var(--purple2),var(--purple));color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px rgba(74,14,58,.25);transition:transform .25s}
@@ -185,7 +185,7 @@ body{background:linear-gradient(180deg,var(--cream),#fff 480px)}
 .hero-points span{border:1px solid var(--line);background:rgba(255,255,255,.8);padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--plum2)}
 .nav-actions{display:flex;align-items:center;gap:10px}
 .nav-search{display:flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px}
-.nav-search input{border:none;margin:0;padding:8px 4px;width:170px;background:transparent}
+.nav-search input{border:none;margin:0;padding:8px 4px;width:140px;background:transparent}
 .nav-search input:focus{outline:none}
 .nav-search button{border:none;background:var(--plum);color:var(--gold2);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:17px}
 .icon-btn{position:relative;font-size:24px;color:var(--plum2);line-height:1}
@@ -288,7 +288,9 @@ body{background:linear-gradient(180deg,var(--cream),#fff 480px)}
   .product-layout{grid-template-columns:1fr;gap:24px}
   .gallery-main{height:360px}
   .product-info h1{font-size:30px}
-  .nav-search{display:none}
+  .nav-actions{order:4;width:100%;justify-content:center}
+  .nav-search{flex:1;max-width:420px}
+  .nav-search input{width:100%}
   .newsletter-form{flex-direction:column}
   .spec-list{grid-template-columns:1fr 1fr}
   .buy-row{flex-wrap:wrap}
