@@ -377,3 +377,7 @@ body{overflow-x:hidden}
 body{background:linear-gradient(180deg,#fff7fa,#fff)}
 .site-header{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(42,10,30,.08)}
 .panel{border-radius:24px;border:1px solid #f3d9e4;box-shadow:0 14px 36px rgba(42,10,30,.08)}
+
+.drawer{background:linear-gradient(180deg,#fff7fa,#ffffff)}
+.drawer-head{background:linear-gradient(135deg,#2a0a1e,#6d144f)}
+.checkout{background:linear-gradient(135deg,#c9a24b,#e8c87a);color:#2a0a1e}
