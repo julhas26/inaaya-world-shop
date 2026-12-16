@@ -13,7 +13,7 @@ export const Order = {
   create(order) { getDB().orders.push(order); saveDB(); return order; },
   setStatus(billNo, status) {
     const o = this.findByBill(billNo);
-    if (o && STATUSES.includes(status)) { o.status = status; saveDB(); }
+    if (o && STATUSES.includes(status)) { o.status = status; if (status==='Delivered & Paid' && !o.deliveredAt) o.deliveredAt=Date.now(); saveDB(); }
     return o;
   },
   remove(billNo) {
