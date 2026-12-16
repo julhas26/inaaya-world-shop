@@ -64,7 +64,7 @@ export const account = (req, res) => {
   const ids = Array.isArray(me?.wishlist) ? me.wishlist : [];
   const visible = Product.visible();
   const wishlist = ids.map(id => visible.find(p => p.id === id)).filter(Boolean);
-  res.render('account', { orders: mine, delivered, reviewedIds, notifications: myNotifications(req), wishlist, allProducts: visible });
+  res.render('account', { saved: req.query.saved === '1', orders: mine, delivered, reviewedIds, notifications: myNotifications(req), wishlist, allProducts: visible });
 };
 
 import { getDB, saveDB } from '../config/db.js';
@@ -78,7 +78,7 @@ export const updateProfile = (req, res) => {
     saveDB();
     req.session.user = { id: me.id, name: me.name, phone: me.phone, email: me.email, address: me.address, role: me.role };
   }
-  res.redirect('/account');
+  res.redirect('/account?saved=1');
 };
 
 export const myNotifications = (req) =>
