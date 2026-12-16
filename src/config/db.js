@@ -43,6 +43,43 @@ const seed = () => ({
   }
 });
 
+// Demo showcase products (16 Dec 2026, at owner's request): shown badged
+// "Demo — Coming Soon" and never orderable, so every department looks full
+// until real products/photos arrive. Seeded once (settings.demoSeededV1);
+// deleting one in admin will not bring it back.
+const DEMO_PRODUCTS = [
+  // Women
+  {id:9001,name:'Royal Silk Saree — Deep Plum Gold',cat:'Saree',price:3450,old:4500,fabric:'Silk',colours:['Deep Plum','Maroon'],sizes:['Free Size'],isNew:true,trending:true,bestSeller:true,c1:'#6d144f',c2:'#3d0a2e'},
+  {id:9002,name:'Cotton Jamdani Saree — Cream Rose',cat:'Saree',price:2650,old:3400,fabric:'Cotton Jamdani',colours:['Cream','Rose Pink'],sizes:['Free Size'],isNew:true,c1:'#d98bb4',c2:'#a34a7d'},
+  {id:9003,name:'Festive Three Piece — Emerald Gold',cat:'Three Piece',price:2850,old:3650,fabric:'Georgette',colours:['Emerald','Deep Plum'],sizes:['S','M','L','XL'],trending:true,c1:'#14532d',c2:'#6d144f'},
+  {id:9004,name:'Everyday Kurti — Soft Pink',cat:'Kurti',price:1450,old:1850,fabric:'Cotton',colours:['Soft Pink','Cream'],sizes:['S','M','L','XL'],isNew:true,bestSeller:true,c1:'#e8a7bf',c2:'#a34a7d'},
+  {id:9005,name:'Premium Abaya — Royal Plum',cat:'Abaya',price:2650,old:3400,fabric:'Nida',colours:['Royal Plum','Black'],sizes:['52','54','56'],trending:true,c1:'#4a0e3a',c2:'#150a14'},
+  {id:9006,name:'Chiffon Hijab — Champagne Gold',cat:'Hijab',price:550,old:750,fabric:'Chiffon',colours:['Champagne','Cream'],sizes:['Free Size'],bestSeller:true,c1:'#c9a24b',c2:'#8a6a24'},
+  // Men
+  {id:9007,name:'Festive Panjabi — Ivory Gold',cat:'Panjabi',price:2250,old:2850,fabric:'Cotton Silk',colours:['Ivory','Deep Plum'],sizes:['M','L','XL','XXL'],isNew:true,trending:true,bestSeller:true,c1:'#c9a24b',c2:'#6d144f'},
+  {id:9008,name:'Classic Panjabi — Deep Navy',cat:'Panjabi',price:1850,old:2350,fabric:'Cotton',colours:['Navy','Black'],sizes:['M','L','XL'],isNew:true,c1:'#1e3a5f',c2:'#0f1e33'},
+  {id:9009,name:'Formal Shirt — White Premium',cat:'Shirt',price:1450,old:1850,fabric:'Cotton',colours:['White','Sky Blue'],sizes:['M','L','XL'],bestSeller:true,c1:'#7fb3d5',c2:'#2e5a7b'},
+  {id:9010,name:'Premium Cotton T-Shirt — Olive',cat:'T-Shirt',price:750,old:950,fabric:'Cotton',colours:['Olive','Black'],sizes:['M','L','XL'],trending:true,c1:'#5b6b3a',c2:'#333d1f'},
+  {id:9011,name:'Comfort Pants — Charcoal',cat:'Pants',price:1650,old:2100,fabric:'Twill',colours:['Charcoal','Navy'],sizes:['30','32','34','36'],isNew:true,c1:'#3a3a44',c2:'#17171f'},
+  {id:9012,name:'Leather Wallet — Brown',cat:"Men's Accessories",price:850,old:1150,fabric:'Leather',colours:['Brown','Black'],sizes:['Free Size'],bestSeller:true,c1:'#8a5a2b',c2:'#4a2e12'},
+  // Kids
+  {id:9013,name:'Girls Party Frock — Rose Gold',cat:'Girls Clothing',price:1650,old:2150,fabric:'Net & Satin',colours:['Rose Gold','Pink'],ages:['2-3Y','4-5Y','6-7Y'],isNew:true,trending:true,bestSeller:true,c1:'#d98bb4',c2:'#8a5a2b'},
+  {id:9014,name:'Girls Cotton Dress — Lavender',cat:'Girls Clothing',price:1150,old:1450,fabric:'Cotton',colours:['Lavender','Cream'],ages:['2-3Y','4-5Y','6-7Y'],isNew:true,c1:'#b39ddb',c2:'#6d4c9f'},
+  {id:9015,name:'Boys Panjabi Set — Cream',cat:'Boys Clothing',price:1350,old:1750,fabric:'Cotton',colours:['Cream','Sky Blue'],ages:['2-3Y','4-5Y','6-7Y'],trending:true,bestSeller:true,c1:'#e6c87a',c2:'#a34a7d'},
+  {id:9016,name:'Kids Hijab — Soft Blush',cat:'Kids Hijab',price:450,old:600,fabric:'Jersey',colours:['Blush Pink','Cream'],ages:['4-6Y','7-9Y'],isNew:true,c1:'#e8a7bf',c2:'#a34a7d'},
+  {id:9017,name:'Kids Shoes — Glitter Pink',cat:'Kids Shoes',price:950,old:1250,fabric:'Synthetic',colours:['Pink','White'],ages:['3-4Y','5-6Y'],trending:true,c1:'#d98bb4',c2:'#6d144f'},
+  {id:9018,name:'Plush Teddy Bear — Cream',cat:'Toys',price:850,old:1100,fabric:'Plush',colours:['Cream','Brown'],ages:['0-2Y','3-5Y'],bestSeller:true,c1:'#c9a24b',c2:'#8a5a2b'},
+  // Baby
+  {id:9019,name:'Newborn Cotton Set — Soft Cream',cat:'Baby Clothing',price:950,old:1250,fabric:'Organic Cotton',colours:['Cream','Soft Pink'],ages:['0-3M','3-6M','6-12M'],isNew:true,trending:true,bestSeller:true,c1:'#e8dcc3',c2:'#c9a24b'},
+  {id:9020,name:'Baby Romper — Sky Blue',cat:'Baby Clothing',price:750,old:950,fabric:'Cotton',colours:['Sky Blue','Cream'],ages:['0-3M','3-6M','6-12M'],isNew:true,c1:'#7fb3d5',c2:'#2e5a7b'},
+  {id:9021,name:'Baby Care Gift Set',cat:'Baby Care',price:1250,old:1650,fabric:'Gentle Care',colours:['Cream'],ages:['0-12M'],trending:true,c1:'#a8d5ba',c2:'#3a7b5b'},
+  {id:9022,name:'Anti-Colic Feeding Bottle',cat:'Feeding Products',price:650,old:850,fabric:'BPA-Free',colours:['Clear'],ages:['0-6M','6-12M'],bestSeller:true,c1:'#a7d8e8',c2:'#2e7b9f'},
+  {id:9023,name:'Soft Baby Blanket — Blush',cat:'Baby Clothing',price:850,old:1100,fabric:'Fleece Cotton',colours:['Blush Pink','Cream'],ages:['0-12M'],isNew:true,c1:'#e8a7bf',c2:'#a34a7d'},
+  {id:9024,name:'Musical Soft Toy — Bunny',cat:'Toys',price:750,old:950,fabric:'Plush',colours:['Cream','Pink'],ages:['0-2Y'],trending:true,bestSeller:true,c1:'#d9c7e7',c2:'#8a6ab8'}
+].map((p,i)=>({ ...p, demo:true, stock:null, createdAt: 9000+i,
+  description:'Demo product — real collection coming soon. Order on WhatsApp for details.' }));
+
+
 // Collections added later (reviews, newsletter) get safe defaults on old databases.
 // Nothing here deletes customer, order or product data.
 function ensureCollections() {
@@ -55,6 +92,11 @@ function ensureCollections() {
   db.settings = db.settings || defaults;
   for (const key of ['facebook', 'youtube', 'instagram', 'tiktok', 'telegram']) {
     if (!db.settings[key] || db.settings[key] === '#') db.settings[key] = defaults[key];
+  }
+  if (!db.settings.demoSeededV1) {
+    const have = new Set(db.products.map(p => p.id));
+    for (const p of DEMO_PRODUCTS) if (!have.has(p.id)) db.products.push(p);
+    db.settings.demoSeededV1 = true;
   }
 }
 let db = seed();
