@@ -352,3 +352,6 @@ body{overflow-x:hidden}
 .item{align-items:center;flex-wrap:wrap}
 .qty{display:flex;align-items:center;gap:8px;white-space:nowrap}
 .remove-item{width:28px;height:28px;border-radius:50%;border:1px solid #f3d9e4;background:#fff;color:#b00020;font-weight:800;cursor:pointer}
+
+.item{position:relative;padding-right:36px}
+.remove-item{position:absolute;top:8px;right:0}
