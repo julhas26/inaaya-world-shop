@@ -31,7 +31,7 @@ export const login = (req, res) => {
   res.redirect(user.role === 'admin' && (!next || next === '/account') ? '/admin' : (next || '/account'));
 };
 
-export const logout = (req, res) => req.session.destroy(() => res.redirect('/'));
+export const logout = (req, res) => { req.session = null; res.redirect('/'); };
 
 export const account = (req, res) => {
   const allMine = Order.byCustomer(req.session.user.phone);

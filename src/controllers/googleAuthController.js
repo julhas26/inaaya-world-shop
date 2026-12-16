@@ -41,7 +41,7 @@ export const googleCallback = async (req, res) => {
     if (info.picture && !user.photo) { user.photo = info.picture; saveDB(); }
     req.session.user = { id: user.id, name: user.name, phone: user.phone,
                          email: user.email, address: user.address, role: user.role, photo: user.photo || '' };
-    req.session.save(() => res.redirect('/account'));
+    res.redirect('/account');
   } catch {
     res.render('auth', { next: '/account', tab: 'login', error: 'Google login failed — please try again' });
   }
