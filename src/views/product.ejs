@@ -12,7 +12,7 @@
           <% }) %>
         </div>
       <% } else { %>
-        <% const views=[['Front View',product.c1,product.c2],['Detail View',product.c2,product.c1],['Colour View','#f3d9c8',product.c1],['Fabric View',product.c1,'#2a0a1e']]; %>
+        <% const views=[['Front View',product.c1,product.c2],['Detail View',product.c2,product.c1],['Colour View','#f3d9c8',product.c1],['Fabric View',product.c1,'#2a0a1e'],['Back View',product.c2,'#f3d9c8'],['Close-up View','#2a0a1e',product.c2]]; %>
         <div id="galleryMain" class="gallery-main gallery-fallback" style="background:linear-gradient(135deg,<%= views[0][1] %>,<%= views[0][2] %>)"><span id="galleryLabel"><%= product.name %><small><%= views[0][0] %></small></span></div>
         <div class="gallery-thumbs">
           <% views.forEach((v,i)=>{ %>
