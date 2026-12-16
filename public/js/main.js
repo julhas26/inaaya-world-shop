@@ -77,7 +77,7 @@ function renderCart() {
     const p = productById(l.id); if (!p) return;
     sub += p.price * l.qty;
     const variant = [l.size, l.colour, l.age].filter(Boolean).join(' / ');
-    html += `<div class="item"><div><b>${p.name}</b>${variant ? `<br><small>${variant}</small>` : ''}<br>৳${p.price} × ${l.qty} = <b>৳${p.price * l.qty}</b></div>
+    html += `<div class="item">${p.images&&p.images.length?`<img src="${p.images[0]}" style="width:56px;height:56px;object-fit:cover;border-radius:12px">`:`<div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,${p.c1},${p.c2})"></div>`}<div><b>${p.name}</b>${variant ? `<br><small>${variant}</small>` : ''}<br>৳${p.price} × ${l.qty} = <b>৳${p.price * l.qty}</b></div>
       <div class="qty"><button type="button" onclick="chgQty(${i},-1)">−</button> ${l.qty}
       <button type="button" onclick="chgQty(${i},1)">+</button></div><button type="button" class="remove-item" onclick="removeFromCart(${i})">×</button></div>`;
   });
