@@ -119,8 +119,35 @@ export const subscribeNewsletter = (req, res) => {
   res.redirect('/?newsletter=ok#newsletter');
 };
 
-export const wishlistPage = (req, res) =>
-  res.render('wishlist', { products: Product.visible() });
+export const wishlistPage = (req, res) => {
+  const visible = Product.visible();
+  let accountWishlist = null;
+  if (req.session.user) {
+    const me = getDB().users.find(u => u.id === req.session.user.id);
+    const ids = Array.isArray(me?.wishlist) ? me.wishlist : [];
+    accountWishlist = ids.map(id => visible.find(p => p.id === id)).filter(Boolean);
+  }
+  res.render('wishlist', { products: visible, allProducts: visible, accountWishlist });
+};
+
+// Account wishlist: stored on the user record, follows the customer on any device.
+export const toggleWishlist = (req, res) => {
+  const me = getDB().users.find(u => u.id === req.session.user.id);
+  if (!me) return res.status(401).json({ error: 'Please log in first' });
+  if (!Array.isArray(me.wishlist)) me.wishlist = [];
+  const valid = (id) => { const p = Product.findById(id); return p && !isDemo(p) ? p.id : null; };
+  if (Array.isArray(req.body.merge)) {
+    for (const raw of req.body.merge) { const id = valid(raw); if (id && !me.wishlist.includes(id)) me.wishlist.push(id); }
+  } else {
+    const id = valid(req.body.id ?? req.body.productId);
+    if (!id) return res.status(404).json({ error: 'Product not found' });
+    me.wishlist = me.wishlist.includes(id) ? me.wishlist.filter(x => x !== id) : [...me.wishlist, id];
+  }
+  saveDB();
+  if ((req.headers.accept || '').includes('application/json'))
+    return res.json({ wishlist: me.wishlist });
+  res.redirect(req.headers.referer || '/wishlist');
+};
 
 const categoryPage = (title, cats, basePath) => (req, res) => {
   const visible = Product.visible();

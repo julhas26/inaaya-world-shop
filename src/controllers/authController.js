@@ -1,6 +1,7 @@
 import { User } from '../models/User.js';
 import bcrypt from 'bcryptjs';
 import { Order } from '../models/Order.js';
+import { Product } from '../models/Product.js';
 
 const sessionUser = (u) => ({ id: u.id, name: u.name, phone: u.phone, email: u.email, address: u.address, role: u.role });
 
@@ -10,7 +11,6 @@ export const showAuth = (req, res) =>
 export const register = (req, res) => {
   const { name, phone, email, address, password, next } = req.body;
   const em = String(email || '').trim().toLowerCase();
-  if (!req.body.agree) return res.render('auth', { next, error: 'Please accept the Terms & Conditions and Privacy Policy', tab: 'reg' });
   if (!name || !phone || !em || !password)
     return res.render('auth', { next, error: 'Please fill in all fields', tab: 'reg' });
   if (User.exists(phone.trim(), em))
@@ -36,7 +36,11 @@ export const logout = (req, res) => req.session.destroy(() => res.redirect('/'))
 export const account = (req, res) => {
   const mine = Order.byCustomer(req.session.user.phone)
     .filter(o => o.status !== 'Delivered & Paid').slice().reverse();
-  res.render('account', { orders: mine, notifications: myNotifications(req) });
+  const me = User.findById(req.session.user.id);
+  const ids = Array.isArray(me?.wishlist) ? me.wishlist : [];
+  const visible = Product.visible();
+  const wishlist = ids.map(id => visible.find(p => p.id === id)).filter(Boolean);
+  res.render('account', { orders: mine, notifications: myNotifications(req), wishlist, allProducts: visible });
 };
 
 import { getDB, saveDB } from '../config/db.js';
@@ -65,7 +69,7 @@ export const markNotificationsRead = (req, res) => {
 };
 
 export const showForgot = (req,res)=>res.render('forgot',{error:null,msg:null});
-export const requestReset = (req,res)=>{
+export const requestReset = async (req,res)=>{
   const user=User.findByLogin(req.body.loginId||'');
   if(user && user.role!=='admin'){
     user.resetCode=String(Math.floor(100000+Math.random()*900000));
@@ -73,7 +77,18 @@ export const requestReset = (req,res)=>{
   }
   if(!user||user.role==='admin')
     return res.render('forgot',{error:'Account not found — no account exists with this phone/Gmail. Please register first.',msg:null});
-  res.render('forgot',{error:null,msg:'Your reset code has been created. Message us on WhatsApp to receive it: 01729-860253. The code is valid for 30 minutes.'});
+  let emailed=false;
+  if(process.env.SMTP_USER && process.env.SMTP_PASS && user.email){
+    try{
+      const nodemailer=(await import('nodemailer')).default;
+      const t=nodemailer.createTransport({service:'gmail',auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}});
+      await t.sendMail({from:'INAAYA WORLD <'+process.env.SMTP_USER+'>',to:user.email,subject:'INAAYA WORLD password reset code',text:'Your INAAYA WORLD password reset code is: '+user.resetCode+'\nIt is valid for 30 minutes. If you did not request this, ignore this email.'});
+      emailed=true;
+    }catch(e){ console.error('reset email failed',e.message); }
+  }
+  res.render('forgot',{error:null,msg: emailed
+    ? 'Your reset code has been sent to your Gmail. You can also message us on WhatsApp: 01729-860253. The code is valid for 30 minutes.'
+    : 'Your reset code has been created. Message us on WhatsApp to receive it: 01729-860253. The code is valid for 30 minutes.'});
 };
 export const resetPassword = (req,res)=>{
   const user=User.findByLogin(req.body.loginId||'');
