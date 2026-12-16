@@ -16,6 +16,8 @@ r.get('/women', womenPage);
 r.get('/men', menPage);
 r.get('/kids', kidsPage);
 r.get('/baby', babyPage);
+r.get('/terms', (req,res)=>res.render('policy',{kind:'terms'}));
+r.get('/privacy', (req,res)=>res.render('policy',{kind:'privacy'}));
 r.get('/wishlist', wishlistPage);
 r.post('/product/:id/review', requireLogin, submitReview);
 r.post('/newsletter', subscribeNewsletter);
