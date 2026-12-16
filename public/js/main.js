@@ -88,6 +88,7 @@ function renderCart() {
   let discount = 0;
   if (code && code === st.promo1Code) discount = Math.round(sub * (st.promo1Percent || 0) / 100);
   else if (code && code === st.promo2Code) discount = Math.min(st.promo2Amount || 0, sub);
+  else if (code && code === (st.promo3Code || 'ONLINE5')) discount = Math.round(sub * (st.promo3Percent || 5) / 100);
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   set('subTotal', '৳' + sub); set('delCharge', '৳' + delivery);
   set('disAmt', '−৳' + discount); set('grandTotal', '৳' + (sub + delivery - discount));
