@@ -340,3 +340,5 @@ body{overflow-x:hidden}
 
 .panel .grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
 @media(max-width:560px){.panel .grid{grid-template-columns:repeat(2,1fr)}}
+
+.account-wrap{display:flex;flex-direction:column}
