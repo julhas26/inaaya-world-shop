@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { home, productPage, womenPage, kidsPage, shopPage } from '../controllers/shopController.js';
+import { home, productPage, womenPage, menPage, kidsPage, babyPage, shopPage, submitReview, subscribeNewsletter, wishlistPage } from '../controllers/shopController.js';
 import * as auth from '../controllers/authController.js';
 import * as order from '../controllers/orderController.js';
 import * as admin from '../controllers/adminController.js';
@@ -13,7 +13,12 @@ r.get('/', home);
 r.get('/product/:id', productPage);
 r.get('/shop', shopPage);
 r.get('/women', womenPage);
+r.get('/men', menPage);
 r.get('/kids', kidsPage);
+r.get('/baby', babyPage);
+r.get('/wishlist', wishlistPage);
+r.post('/product/:id/review', requireLogin, submitReview);
+r.post('/newsletter', subscribeNewsletter);
 // Auth + account
 r.get('/auth', auth.showAuth);
 r.post('/auth/register', auth.register);
@@ -43,5 +48,6 @@ r.post('/admin/product/:id/edit', requireAdmin, admin.editProduct);
 r.post('/admin/settings', requireAdmin, admin.saveSettings);
 r.post('/admin/change-password', requireAdmin, admin.changePassword);
 r.post('/admin/notify', requireAdmin, admin.sendNotification);
+r.post('/admin/review/:id/delete', requireAdmin, admin.deleteReview);
 r.get('/admin/backup', requireAdmin, admin.backup);
 export default r;
