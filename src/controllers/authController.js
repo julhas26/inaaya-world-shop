@@ -1,4 +1,5 @@
 import { User } from '../models/User.js';
+import bcrypt from 'bcryptjs';
 import { Order } from '../models/Order.js';
 
 const sessionUser = (u) => ({ id: u.id, name: u.name, phone: u.phone, email: u.email, address: u.address, role: u.role });
@@ -58,4 +59,23 @@ export const markNotificationsRead = (req, res) => {
     if (n.phone === req.session.user.phone) n.read = true;
   });
   saveDB(); res.redirect('/account');
+};
+
+export const showForgot = (req,res)=>res.render('forgot',{error:null,msg:null});
+export const requestReset = (req,res)=>{
+  const user=User.findByLogin(req.body.loginId||'');
+  if(user && user.role!=='admin'){
+    user.resetCode=String(Math.floor(100000+Math.random()*900000));
+    user.resetExpiry=Date.now()+30*60*1000; saveDB();
+  }
+  res.render('forgot',{error:null,msg:'Jodi account thake, reset code toiri hoyeche. Code pete amader WhatsApp e message koro: 01729-860253. Code 30 minute valid.'});
+};
+export const resetPassword = (req,res)=>{
+  const user=User.findByLogin(req.body.loginId||'');
+  if(!user||!user.resetCode||user.resetCode!==String(req.body.code||'').trim()||Date.now()>user.resetExpiry)
+    return res.render('forgot',{error:'Code bhul ba expire hoye geche — abar code nao',msg:null});
+  if(!req.body.password||req.body.password.length<6)
+    return res.render('forgot',{error:'Password kompokkhe 6 character hote hobe',msg:null});
+  user.passHash=bcrypt.hashSync(req.body.password,10); user.resetCode=null; user.resetExpiry=null; saveDB();
+  res.render('auth',{next:'/account',error:null,tab:'login'});
 };
