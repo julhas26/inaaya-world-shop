@@ -79,7 +79,7 @@
         <label style="font-size:12px;font-weight:700;color:#97798a">Gallery image URLs (one link per line)</label>
         <textarea name="images" rows="3" placeholder="https://…/photo1.jpg"><%= (p.images||[]).join('\n') %></textarea>
         <input type="file" accept="image/*" multiple onchange="uploadImgs(this)">
-        <small class="muted">Phone gallery theke photo select koro — auto upload hobe</small>
+        <small class="muted">Phone gallery theke photo select koro — auto upload hobe (total 6 ta image)</small>
         <label style="font-size:12px;font-weight:700;color:#97798a">Description</label>
         <textarea name="description" rows="3"><%= p.description||'' %></textarea>
         <div class="check-row">
