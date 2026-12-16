@@ -6,6 +6,7 @@
     <input name="name" placeholder="Customer name" value="<%= user?user.name:'' %>" required>
     <input name="phone" placeholder="Phone number" value="<%= user?user.phone:'' %>" required>
     <textarea name="address" rows="2" placeholder="Delivery address" required><%= user?user.address:'' %></textarea>
+    <textarea name="note" rows="2" placeholder="Order note / মন্তব্য লিখুন (optional)"></textarea>
     <select name="zone" id="zone" onchange="renderCart()">
       <option value="<%= settings.deliveryInside %>">Inside Dhaka — Delivery ৳<%= settings.deliveryInside %></option>
       <option value="<%= settings.deliveryOutside %>">Outside Dhaka — Delivery ৳<%= settings.deliveryOutside %></option>
