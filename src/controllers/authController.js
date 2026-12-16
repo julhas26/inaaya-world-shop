@@ -74,6 +74,8 @@ export const updateProfile = (req, res) => {
   if (me) {
     if (req.body.name) me.name = req.body.name.trim();
     if (req.body.phone) me.phone = req.body.phone.trim();
+    if (req.body.email) me.email = req.body.email.trim().toLowerCase();
+    if (req.body.newPassword && req.body.newPassword.length >= 6) me.passHash = bcrypt.hashSync(req.body.newPassword, 10);
     if (req.body.address !== undefined) me.address = req.body.address.trim();
     if (req.body.photo && String(req.body.photo).startsWith('data:image/') && req.body.photo.length < 300000) me.photo = req.body.photo;
     saveDB();
