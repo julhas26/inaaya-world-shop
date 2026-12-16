@@ -25,6 +25,7 @@ app.use(session({
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
   res.locals.settings = getDB().settings;
+  res.locals.allProducts = getDB().products.filter(p => !p.hidden);
   const me = req.session.user ? getDB().users.find(u => u.id === req.session.user.id) : null;
   res.locals.wishlistIds = Array.isArray(me?.wishlist) ? me.wishlist : [];
   next();
