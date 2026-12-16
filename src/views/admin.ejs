@@ -114,7 +114,7 @@
       <h2>Customers (<%= customers.length %>)</h2>
       <% if (!customers.length) { %><p class="muted">No customer accounts yet</p><% } %>
       <% customers.forEach(c=>{ %>
-      <div class="mini-row"><span><b><%= c.name %></b><br><small><%= c.phone %> • <%= c.email %><% if(c.resetCode && Date.now()<c.resetExpiry){ %> • <b>Reset code: <%= c.resetCode %></b> (verify on WhatsApp before sharing)<% } %></small></span><form method="post" action="/admin/customer/<%= c.id %>/delete" onsubmit="return confirm('Delete customer <%= c.name %>? Their orders will stay in order history.')"><button class="act b4">🗑 Delete</button></form></div>
+      <div class="mini-row"><span><b><%= c.name %></b><br><small><%= c.phone %> • <%= c.email %><% if(c.resetCode && Date.now()<c.resetExpiry){ %> • <b>Reset code: <%= c.resetCode %></b> (verify on WhatsApp before sharing)<% } %><% if(c.wishlistNames && c.wishlistNames.length){ %><br><small>♡ Wishlist: <%= c.wishlistNames.join(', ') %></small><% } %></small></span><form method="post" action="/admin/customer/<%= c.id %>/delete" onsubmit="return confirm('Delete customer <%= c.name %>? Their orders will stay in order history.')"><button class="act b4">🗑 Delete</button></form></div>
       <% }) %>
     </div>
   </div>
