@@ -9,6 +9,7 @@ export const checkout = (req, res) => {
   if (!cart.length) return res.redirect('/shop');
   // Delivery charge is paid in advance by bKash/Nagad Send Money (01729860253):
   // TrxID is required; product price is paid on delivery or in full advance.
+  if (!req.body.agree) return res.redirect('/?cart=open&error=terms');
   if (!String(trxId || '').trim()) return res.redirect('/?cart=open&error=trxid');
   const lines = [];
   for (const line of cart) {
