@@ -34,13 +34,37 @@ export const login = (req, res) => {
 export const logout = (req, res) => req.session.destroy(() => res.redirect('/'));
 
 export const account = (req, res) => {
-  const mine = Order.byCustomer(req.session.user.phone)
-    .filter(o => o.status !== 'Delivered & Paid').slice().reverse();
+  const allMine = Order.byCustomer(req.session.user.phone);
+  const mine = allMine.filter(o => o.status !== 'Delivered & Paid').slice().reverse();
+  const delivered = allMine.filter(o => o.status === 'Delivered & Paid').slice().reverse();
+  // Gentle review reminders: 1, 3, 7 days after delivery, max 3, stop once reviewed.
+  const db = getDB(); db.notifications = db.notifications || []; db.reviews = db.reviews || [];
+  let changed = false;
+  for (const o of delivered) {
+    if (!o.deliveredAt) { o.deliveredAt = o.ts || Date.now(); changed = true; }
+    const days = (Date.now() - o.deliveredAt) / 86400000;
+    for (const [idx, at] of [[1,1],[2,3],[3,7]]) {
+      if (days < at) continue;
+      for (const item of o.items) {
+        const reviewed = db.reviews.some(r => r.productId === item.productId && r.phone === req.session.user.phone);
+        const sent = db.notifications.some(n => n.reviewKey === o.billNo+'-'+item.productId+'-'+idx);
+        if (!reviewed && !sent) {
+          db.notifications.push({ id: Date.now()+idx, phone: req.session.user.phone,
+            title: 'How was your product? ⭐', date: new Date().toLocaleDateString('en-GB'),
+            message: 'You received '+item.name+'. Please share a short review — it helps us a lot!',
+            productId: item.productId, reviewKey: o.billNo+'-'+item.productId+'-'+idx });
+          changed = true;
+        }
+      }
+    }
+  }
+  if (changed) saveDB();
+  const reviewedIds = new Set((db.reviews||[]).filter(r=>r.phone===req.session.user.phone).map(r=>r.productId));
   const me = User.findById(req.session.user.id);
   const ids = Array.isArray(me?.wishlist) ? me.wishlist : [];
   const visible = Product.visible();
   const wishlist = ids.map(id => visible.find(p => p.id === id)).filter(Boolean);
-  res.render('account', { orders: mine, notifications: myNotifications(req), wishlist, allProducts: visible });
+  res.render('account', { orders: mine, delivered, reviewedIds, notifications: myNotifications(req), wishlist, allProducts: visible });
 };
 
 import { getDB, saveDB } from '../config/db.js';

@@ -100,7 +100,7 @@ export const submitReview = (req, res) => {
   if (text) {
     const db = getDB(); db.reviews = db.reviews || [];
     db.reviews.push({ id: nextId(db.reviews), productId: product.id,
-      name: req.session.user.name, rating, text,
+      name: req.session.user.name, phone: req.session.user.phone, rating, text,
       date: new Date().toLocaleDateString('en-GB'), ts: Date.now() });
     saveDB();
   }
