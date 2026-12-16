@@ -19,7 +19,15 @@
 
   <div class="panel" data-aos="fade-up">
     <h2>My Profile / Delivery Address</h2>
+    <% if (typeof saved!=="undefined" && saved) { %><p style="background:#e6f7e6;border:1px solid #7bc47f;padding:10px 14px;border-radius:12px"><b>✓ Save successful!</b> Your profile/address has been saved.</p><% } %>
     <form method="post" action="/account/profile">
+      <label>Profile Photo</label>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+        <% if (user.photo) { %><img src="<%= user.photo %>" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover"><% } %>
+        <input type="file" accept="image/*" onchange="pickPhoto(this)">
+      </div>
+      <input type="hidden" name="photo" id="photoField">
+      <script>function pickPhoto(inp){var f=inp.files[0];if(!f)return;var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');var s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);document.getElementById('photoField').value=c.toDataURL('image/jpeg',0.82)};img.src=URL.createObjectURL(f)}</script>
       <label>Name</label><input name="name" value="<%= user.name %>">
       <label>Phone</label><input name="phone" value="<%= user.phone %>">
       <label>Delivery Address</label><textarea name="address" rows="2"><%= user.address||'' %></textarea>
