@@ -21,15 +21,16 @@ export const normalize = (p) => ({
   description: p.description || '', fabric: p.fabric || '',
   stock: (p.stock === null || p.stock === undefined || p.stock === '') ? null : Number(p.stock),
   sku: p.sku || ('IW-' + String(p.id).padStart(4, '0')),
-  isNew: !!p.isNew, trending: !!p.trending, bestSeller: !!p.bestSeller,
+  isNew: !!p.isNew, trending: !!p.trending, bestSeller: !!p.bestSeller, demo: isDemo(p),
   createdAt: p.createdAt || p.id
 });
 export const inStock = (p) => normalize(p).stock === null || normalize(p).stock > 0;
 
 export const Product = {
   all() { return getDB().products.map(normalize); },
-  // Storefront: real products only — demo/sample placeholders stay hidden.
-  visible() { return this.all().filter(p => !isDemo(p)); },
+  // Storefront: demo products shown (badged Demo, not orderable) so the shop
+  // looks full until real products arrive; real products come first.
+  visible() { return this.all().sort((a, b) => (a.demo === b.demo ? 0 : a.demo ? 1 : -1)); },
   findById(id) { const p = getDB().products.find(p => p.id === Number(id)); return p ? normalize(p) : null; },
   rawById(id) { return getDB().products.find(p => p.id === Number(id)); },
   create(data) {
