@@ -2,7 +2,11 @@
 <%- include('partials/header') %>
 <div class="wrap account-wrap">
   <div class="page-head"><img src="/images/logo.png" alt=""><div>
-    <h1>My Account <a href="/logout" style="font-size:15px;background:#b00020;color:#fff;padding:6px 14px;border-radius:20px;text-decoration:none;vertical-align:middle">Logout</a> <button onclick="document.getElementById('panel-edit').hidden=false;document.getElementById('panel-edit').scrollIntoView()" style="font-size:15px;background:var(--plum);color:#fff;padding:6px 14px;border-radius:20px;border:0;cursor:pointer">✏️ Edit Profile</button></h1>
+    <h1>My Account</h1>
+    <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;margin-top:8px">
+      <button onclick="document.getElementById('panel-edit').hidden=false;document.getElementById('panel-edit').scrollIntoView()" style="font-size:15px;background:var(--plum);color:#fff;padding:8px 18px;border-radius:20px;border:0;cursor:pointer">Edit Profile</button>
+      <a href="/logout" style="font-size:15px;background:#b00020;color:#fff;padding:8px 18px;border-radius:20px;text-decoration:none">Logout</a>
+    </div>
   </div></div>
   <div class="panel" id="panel-notification" data-aos="fade-up">
     <h2>Notifications <% const unread=notifications.filter(n=>!n.read&&n.phone===user.phone).length; if(unread){ %><span class="badge st-Dispatched"><%= unread %> new</span><% } %></h2>
