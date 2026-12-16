@@ -47,11 +47,11 @@
     <% } else { %>
       <div class="grid">
         <% wishlist.forEach(p=>{ %>
-        <div class="mini-row" style="flex-direction:column;align-items:flex-start">
+        <div class="mini-row" style="flex-direction:column;align-items:flex-start;position:relative">
           <% if (p.images && p.images.length) { %><img src="<%= p.images[0] %>" style="width:64px;height:64px;object-fit:cover;border-radius:12px"><% } else { %><div style="width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,<%= p.c1 %>,<%= p.c2 %>)"></div><% } %><b><%= p.name %></b><span>৳<%= p.price %></span>
           <form method="post" action="/wishlist/toggle" style="margin-top:8px">
             <input type="hidden" name="id" value="<%= p.id %>">
-            <button class="add ghost-add" type="submit" style="width:100%">Remove from Wishlist</button>
+            <button type="submit" title="Remove" style="position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:1px solid #f3d9e4;background:#fff;color:#b00020;font-weight:800;cursor:pointer">×</button>
           </form>
         </div>
         <% }) %>
