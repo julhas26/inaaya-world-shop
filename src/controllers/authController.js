@@ -81,8 +81,8 @@ export const requestReset = async (req,res)=>{
   if(process.env.SMTP_USER && process.env.SMTP_PASS && user.email){
     try{
       const nodemailer=(await import('nodemailer')).default;
-      const t=nodemailer.createTransport({service:'gmail',auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}});
-      await t.sendMail({from:'INAAYA WORLD <'+process.env.SMTP_USER+'>',to:user.email,subject:'INAAYA WORLD password reset code',text:'Your INAAYA WORLD password reset code is: '+user.resetCode+'\nIt is valid for 30 minutes. If you did not request this, ignore this email.'});
+      const t=nodemailer.createTransport(process.env.SMTP_HOST?{host:process.env.SMTP_HOST,port:Number(process.env.SMTP_PORT||587),secure:false,auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}}:{service:'gmail',auth:{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}});
+      await t.sendMail({from:'INAAYA WORLD <'+(process.env.SMTP_FROM||process.env.SMTP_USER)+'>',to:user.email,subject:'INAAYA WORLD password reset code',text:'Your INAAYA WORLD password reset code is: '+user.resetCode+'\nIt is valid for 30 minutes. If you did not request this, ignore this email.'});
       emailed=true;
     }catch(e){ console.error('reset email failed',e.message); }
   }
