@@ -141,7 +141,7 @@ export const toggleWishlist = (req, res) => {
   const me = getDB().users.find(u => u.id === req.session.user.id);
   if (!me) return res.status(401).json({ error: 'Please log in first' });
   if (!Array.isArray(me.wishlist)) me.wishlist = [];
-  const valid = (id) => { const p = Product.findById(id); return p && !isDemo(p) ? p.id : null; };
+  const valid = (id) => { const p = Product.findById(id); return p ? p.id : null; };
   if (Array.isArray(req.body.merge)) {
     for (const raw of req.body.merge) { const id = valid(raw); if (id && !me.wishlist.includes(id)) me.wishlist.push(id); }
   } else {
