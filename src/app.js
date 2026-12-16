@@ -24,5 +24,5 @@ app.use(session({
 }));
 app.use((req, res, next) => { res.locals.user = req.session.user || null; res.locals.settings = getDB().settings; next(); });
 app.use('/', webRoutes);
-app.use((req, res) => res.status(404).send('Page not found — <a href="/">Shop e jao</a>'));
+app.use((req, res) => res.status(404).send('Page not found — <a href="/">Go to Shop</a>'));
 export default app;
