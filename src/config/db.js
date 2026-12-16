@@ -95,9 +95,9 @@ function ensureCollections() {
   }
   db.settings.deliveryInside=150; db.settings.deliveryOutside=150;
   db.settings.promo3Code='INAAYAWORLD26'; db.settings.promo3Percent=5;
-  if (!db.settings.allCartTestV2) {
+  if (!db.settings.allCartTestV3) {
     db.products.forEach(p => { if (p.demo) { p.demo = false; if (p.stock === null || p.stock === undefined) p.stock = 10; } });
-    db.settings.allCartTestV2 = true;
+    db.settings.allCartTestV3 = true; db.products.forEach(p=>{ if(p.description && p.description.includes('Demo product')) p.description=''; });
   }
   if (!db.settings.beautySeededV1) {
     const have = new Set(db.products.map(p => p.id));
