@@ -16,6 +16,16 @@ function inRange(o, range, from, to) {
   return true;
 }
 
+export const adminLoginPage = (req, res) => res.render('admin-login', { error: null });
+export const adminLogin = (req, res) => {
+  const pw = String(req.body.password || '');
+  const admin = User.findByLogin('01729860253') || User.findByLogin('admin@inaaya.world');
+  const envOk = process.env.ADMIN_PASSWORD && pw === process.env.ADMIN_PASSWORD;
+  const dbOk = admin && User.checkPassword(admin, pw);
+  if (!envOk && !dbOk) return res.render('admin-login', { error: 'Wrong admin password — please try again.' });
+  req.session.user = { id: admin?.id || 1, name: 'Admin', phone: '01729860253', email: 'admin@inaaya.world', address: '', role: 'admin' };
+  res.redirect('/admin');
+};
 export const dashboard = (req, res) => {
   const { range = 'all', from = '', to = '' } = req.query;
   const all = Order.all();
