@@ -64,7 +64,7 @@ function addPicked(id) { addToCart(id, pickedOptions()); }
 function removeFromCart(i){cart.splice(i,1);saveCart();renderCart();showToast('Removed from Cart')}
 function chgQty(index, d) {
   cart[index].qty += d;
-  if (cart[index].qty <= 0) cart.splice(index, 1);
+  if (cart[index].qty < 1) cart[index].qty = 1;
   saveCart(); renderCart();
 }
 function renderCart() {
@@ -79,7 +79,7 @@ function renderCart() {
     const variant = [l.size, l.colour, l.age].filter(Boolean).join(' / ');
     html += `<div class="item"><div><b>${p.name}</b>${variant ? `<br><small>${variant}</small>` : ''}<br>৳${p.price} × ${l.qty} = <b>৳${p.price * l.qty}</b></div>
       <div class="qty"><button type="button" onclick="chgQty(${i},-1)">−</button> ${l.qty}
-      <button type="button" onclick="chgQty(${i},1)">+</button></div><button type="button" class="remove-item" onclick="removeFromCart(${i})">🗑 Remove</button></div>`;
+      <button type="button" onclick="chgQty(${i},1)">+</button></div><button type="button" class="remove-item" onclick="removeFromCart(${i})">×</button></div>`;
   });
   box.innerHTML = html || '<p>Cart is empty.</p>';
   const zone = document.getElementById('zone');
