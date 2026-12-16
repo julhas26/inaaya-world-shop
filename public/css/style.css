@@ -357,3 +357,7 @@ body{overflow-x:hidden}
 .remove-item{position:absolute;top:8px;right:0}
 
 .item{background:#fff7fa;border:1px solid #f3d9e4;border-radius:16px;padding:12px 40px 12px 12px;margin-bottom:10px}
+
+.item{display:flex;align-items:flex-start;gap:12px}
+.item>div{flex:1;min-width:0}
+.qty{margin-top:6px}
