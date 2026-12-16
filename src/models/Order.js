@@ -1,6 +1,6 @@
 import { getDB, saveDB } from '../config/db.js';
 
-export const STATUSES = ['Pending', 'Confirmed', 'Dispatched', 'Delivered & Paid'];
+export const STATUSES = ['Pending', 'Confirmed', 'Dispatched', 'Delivered & Paid', 'Returned'];
 
 export const Order = {
   all() { return getDB().orders; },
@@ -13,7 +13,12 @@ export const Order = {
   create(order) { getDB().orders.push(order); saveDB(); return order; },
   setStatus(billNo, status) {
     const o = this.findByBill(billNo);
-    if (o && STATUSES.includes(status)) { o.status = status; if (status==='Delivered & Paid' && !o.deliveredAt) o.deliveredAt=Date.now(); saveDB(); }
+    if (o && STATUSES.includes(status)) {
+      if (status === 'Returned' && o.status !== 'Returned' && !o.stockReturned) {
+        (o.items || []).forEach(i => { const p = getDB().products.find(x => x.id === i.productId); if (p && p.stock !== null && p.stock !== undefined) p.stock += i.qty; });
+        o.stockReturned = true;
+      }
+      o.status = status; if (status==='Delivered & Paid' && !o.deliveredAt) o.deliveredAt=Date.now(); saveDB(); }
     return o;
   },
   remove(billNo) {
