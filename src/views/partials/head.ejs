@@ -1,18 +1,28 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title><%= typeof title!=='undefined'?title:'INAAYA WORLD — Style for Every Generation' %></title>
+<title><%= typeof title!=='undefined'?title:'INAAYA WORLD — Premium Family Fashion | Style for Every Generation' %></title>
+<meta name="description" content="<%= typeof description!=='undefined'?description:'INAAYA WORLD — premium family fashion in Bangladesh. Women, men, kids & baby clothing with luxury packaging, cash on delivery and nationwide delivery.' %>">
+<meta property="og:site_name" content="INAAYA WORLD">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<%= typeof title!=='undefined'?title:'INAAYA WORLD — Premium Family Fashion' %>">
+<meta property="og:description" content="<%= typeof description!=='undefined'?description:'Premium family fashion for women, men, kids & baby — delivered all over Bangladesh.' %>">
+<meta property="og:image" content="<%= typeof ogImage!=='undefined'?ogImage:'/images/logo.png' %>">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/images/favicon.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#2a0a1e">
+<meta name="theme-color" content="#3d0a2e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="INAAYA WORLD">
 <link rel="apple-touch-icon" href="/images/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,600&family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 <link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json"><%- JSON.stringify({'@context':'https://schema.org','@type':'Store',name:settings.shopName,slogan:settings.tagline,telephone:'+88'+settings.phone,address:{'@type':'PostalAddress',addressLocality:'Dhaka',addressCountry:'BD'}}) %></script>
+<% if (typeof jsonLd!=='undefined' && jsonLd) { %><script type="application/ld+json"><%- jsonLd %></script><% } %>
 <% if (settings.metaPixelId) { %>
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','<%= settings.metaPixelId %>');fbq('track','PageView');</script>
 <% } %>

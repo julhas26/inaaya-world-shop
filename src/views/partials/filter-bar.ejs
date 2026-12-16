@@ -1,0 +1,27 @@
+<form class="filter-bar" method="get">
+  <% if (typeof activeCat!=='undefined' && activeCat) { %><input type="hidden" name="cat" value="<%= activeCat %>"><% } %>
+  <input type="search" name="q" value="<%= filters.q||'' %>" placeholder="Search products…" aria-label="Search">
+  <% if (typeof showCatFilter!=='undefined' && showCatFilter) { %>
+  <select name="cat" aria-label="Category">
+    <option value="">All Categories</option>
+    <% options.cats.forEach(c=>{ %><option value="<%= c %>" <%= filters.cat===c?'selected':'' %>><%= c %></option><% }) %>
+  </select>
+  <% } %>
+  <input type="number" name="min" value="<%= filters.min||'' %>" placeholder="Min ৳" min="0" aria-label="Minimum price">
+  <input type="number" name="max" value="<%= filters.max||'' %>" placeholder="Max ৳" min="0" aria-label="Maximum price">
+  <% if (options.sizes.length) { %>
+  <select name="size" aria-label="Size"><option value="">All Sizes</option>
+    <% options.sizes.forEach(s=>{ %><option <%= filters.size===s?'selected':'' %>><%= s %></option><% }) %></select>
+  <% } %>
+  <% if (options.colours.length) { %>
+  <select name="colour" aria-label="Colour"><option value="">All Colours</option>
+    <% options.colours.forEach(c=>{ %><option <%= filters.colour===c?'selected':'' %>><%= c %></option><% }) %></select>
+  <% } %>
+  <select name="sort" aria-label="Sort">
+    <option value="newest" <%= !filters.sort||filters.sort==='newest'?'selected':'' %>>Newest</option>
+    <option value="best" <%= filters.sort==='best'?'selected':'' %>>Best Selling</option>
+    <option value="price-low" <%= filters.sort==='price-low'?'selected':'' %>>Price: Low to High</option>
+    <option value="price-high" <%= filters.sort==='price-high'?'selected':'' %>>Price: High to Low</option>
+  </select>
+  <button class="btn small" type="submit">Filter</button>
+</form>

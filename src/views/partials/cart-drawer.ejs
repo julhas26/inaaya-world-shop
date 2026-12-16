@@ -1,0 +1,35 @@
+<div class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>Your Cart</h3><button class="cartbtn" onclick="toggleCart()">Close</button></div>
+  <div class="items" id="cartItems"></div>
+  <form class="foot" method="post" action="/checkout" onsubmit="return prepareCheckout()">
+    <input type="hidden" name="items" id="itemsField">
+    <input name="name" placeholder="Customer name" value="<%= user?user.name:'' %>" required>
+    <input name="phone" placeholder="Phone number" value="<%= user?user.phone:'' %>" required>
+    <textarea name="address" rows="2" placeholder="Delivery address" required><%= user?user.address:'' %></textarea>
+    <select name="zone" id="zone" onchange="renderCart()">
+      <option value="<%= settings.deliveryInside %>">Inside Dhaka — Delivery ৳<%= settings.deliveryInside %></option>
+      <option value="<%= settings.deliveryOutside %>">Outside Dhaka — Delivery ৳<%= settings.deliveryOutside %></option>
+    </select>
+    <input name="promo" id="promo" placeholder="Coupon / discount code (<%= settings.promo1Code %>)" oninput="renderCart()">
+    <div class="advance-note">
+      <b>⚠ Delivery charge age dite hobe</b><br>
+      <small>Order confirm korte delivery charge ta bKash/Nagad e advance Send Money koro. Product er taka deliveryr somoy cash e dilei hobe, ba full bill advance-o dite paro.</small>
+    </div>
+    <select name="paymentMethod" id="paymentMethod">
+      <option>Delivery Charge Advance + Cash on Delivery</option>
+      <option>Full Payment — bKash</option>
+      <option>Full Payment — Nagad</option>
+    </select>
+    <div id="trxBox" class="trx-box">
+      <b>bKash/Nagad Send Money: <%= settings.phoneDisplay %></b><br>
+      <small>Delivery charge (ba full bill) Send Money kore TrxID ta ekhane daw:</small>
+      <input name="trxId" placeholder="Transaction ID (TrxID)" required>
+    </div>
+    <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
+    <div class="row"><span>Delivery charge</span><b id="delCharge">৳<%= settings.deliveryInside %></b></div>
+    <div class="row green"><span>Discount</span><b id="disAmt">−৳0</b></div>
+    <div class="row total"><span>Total Bill</span><span id="grandTotal">৳<%= settings.deliveryInside %></span></div>
+    <button class="checkout" type="submit">Place Order &amp; Get Memo</button>
+  </form>
+</div>
+<script>window.PRODUCTS = <%- JSON.stringify(typeof allProducts!=='undefined'?allProducts:(typeof products!=='undefined'?products:[])) %>; window.SETTINGS = <%- JSON.stringify(settings) %>; window.LOGGED_IN = <%= user ? 'true' : 'false' %>;</script>

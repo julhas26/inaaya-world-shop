@@ -1,0 +1,22 @@
+<div class="card" data-aos="fade-up">
+  <a href="/product/<%= p.id %>" class="thumb-link">
+    <% if (p.images && p.images.length) { %>
+      <img class="thumb-img" src="<%= p.images[0] %>" alt="<%= p.name %>" loading="lazy">
+    <% } else { %>
+      <div class="thumb" style="background:linear-gradient(135deg,<%= p.c1 %>,<%= p.c2 %>)"><span><%= p.cat %></span></div>
+    <% } %>
+    <% if (p.old > p.price) { %><span class="sale-badge">−<%= Math.round((1-p.price/p.old)*100) %>%</span><% } %>
+    <% if (p.isNew) { %><span class="new-badge">New</span><% } %>
+  </a>
+  <button class="wish-btn" onclick="toggleWish(<%= p.id %>,this)" aria-label="Add to wishlist">♡</button>
+  <div class="body">
+    <h3><a href="/product/<%= p.id %>"><%= p.name %></a></h3>
+    <div class="catname"><%= p.cat %><% if (p.fabric) { %> • <%= p.fabric %><% } %></div>
+    <div class="price">৳<%= p.price %><% if (p.old > p.price) { %><s>৳<%= p.old %></s><% } %></div>
+    <% if (p.stock !== null && p.stock <= 0) { %>
+      <button class="add" disabled>Out of Stock</button>
+    <% } else { %>
+      <button class="add" onclick="addToCart(<%= p.id %>)">Add to Cart</button>
+    <% } %>
+  </div>
+</div>

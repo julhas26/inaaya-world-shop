@@ -1,14 +1,36 @@
 <footer id="contact">
-  <img src="/images/logo.png" alt="INAAYA WORLD">
-  <p><b><%= settings.shopName %></b> — <%= settings.tagline %></p>
-  <p>Phone / WhatsApp: <a href="tel:+88<%= settings.phone %>"><b><%= settings.phoneDisplay %></b></a> • <%= settings.address %></p>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="/images/logo.png" alt="INAAYA WORLD">
+      <p><b><%= settings.shopName %></b> — <%= settings.tagline %></p>
+      <p class="footer-note">Premium family fashion for women, men, kids &amp; baby, delivered with luxury packaging all over Bangladesh.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="/women">Women</a><a href="/men">Men</a><a href="/kids">Kids</a>
+      <a href="/baby">Baby</a><a href="/shop">All Products</a><a href="/wishlist">Wishlist</a>
+    </div>
+    <div>
+      <h4>Customer Care</h4>
+      <a href="/track">Track Order</a><a href="/account">My Account</a>
+      <a href="/auth?tab=login">Login</a><a href="/auth?tab=reg">Sign Up</a>
+      <a href="https://wa.me/88<%= settings.phone %>" target="_blank" rel="noopener">WhatsApp Support</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Phone / WhatsApp:<br><a href="tel:+88<%= settings.phone %>"><b><%= settings.phoneDisplay %></b></a></p>
+      <p><%= settings.address %></p>
+      <p class="footer-note">Delivery charge advance by bKash/Nagad Send Money. Product price on delivery or full advance.</p>
+    </div>
+  </div>
   <p class="socials">
     <a class="soc-fb" href="<%= settings.facebook %>">Facebook Page</a><a class="soc-yt" href="<%= settings.youtube %>">YouTube</a><a class="soc-ig" href="<%= settings.instagram %>">Instagram</a>
     <a class="soc-tt" href="<%= settings.tiktok %>">TikTok</a><a class="soc-wa" href="https://wa.me/88<%= settings.phone %>">WhatsApp</a>
   </p>
-  <p style="margin-top:16px;opacity:.85">© <%= new Date().getFullYear() %> <%= settings.shopName %>. All rights reserved.</p>
+  <p class="copyright">© <%= new Date().getFullYear() %> <%= settings.shopName %>. All rights reserved.</p>
 </footer>
-<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="/js/main.js"></script>
+<a class="wa-float" href="https://wa.me/8801729860253" target="_blank" rel="noopener" aria-label="WhatsApp customer support">WhatsApp</a>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="/js/main.js" defer></script>
 </body></html>
