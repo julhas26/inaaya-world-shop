@@ -10,7 +10,7 @@
 <button class="act b1" onclick="showPanel('notification')">🔔 Notification</button>
 <button class="act b1" onclick="showPanel('review')">⭐ Review</button>
 <button class="act b2" onclick="document.getElementById('panel-edit').hidden=false;document.getElementById('panel-edit').scrollIntoView()">✏️ Edit Profile</button>
-<a class="act b4" href="/auth/logout" style="text-decoration:none">Logout</a>
+<a class="act b4" href="/logout" style="text-decoration:none">Logout</a>
 </div>
 <script>function showPanel(n){var els=document.querySelectorAll('h2[data-panel="'+n+'"]');if(n==='notification'){document.getElementById('panel-notification').scrollIntoView();return}if(els.length)els[0].closest('.panel').scrollIntoView()}</script>
   <div class="panel" id="panel-notification" data-aos="fade-up">
