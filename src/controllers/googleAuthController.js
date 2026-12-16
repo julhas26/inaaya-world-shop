@@ -35,12 +35,13 @@ export const googleCallback = async (req, res) => {
     let user = User.findByLogin(info.email);
     if (!user) {
       user = { id: nextId(getDB().users), name: info.name || 'Customer', phone: '',
-               email: info.email, address: '', role: 'customer', passHash: '', google: true };
+               email: info.email, address: '', role: 'customer', passHash: '', google: true, photo: info.picture || '' };
       getDB().users.push(user); saveDB();
     }
+    if (info.picture && !user.photo) { user.photo = info.picture; saveDB(); }
     req.session.user = { id: user.id, name: user.name, phone: user.phone,
-                         email: user.email, address: user.address, role: user.role };
-    res.redirect('/account');
+                         email: user.email, address: user.address, role: user.role, photo: user.photo || '' };
+    req.session.save(() => res.redirect('/account'));
   } catch {
     res.render('auth', { next: '/account', tab: 'login', error: 'Google login failed — please try again' });
   }
