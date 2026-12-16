@@ -25,9 +25,15 @@ export function sortProducts(list, sort) {
 // Smart search + category/price/size/colour filters, shared by Shop & departments.
 export function filterProducts(list, q = {}) {
   let out = list;
-  const term = String(q.q || '').trim().toLowerCase();
-  if (term) out = out.filter(p => [p.name, p.cat, p.sku, p.fabric, p.description]
-    .join(' ').toLowerCase().includes(term));
+  const raw = String(q.q || '').trim().toLowerCase();
+  const SYN = { 'শাড়ি':'saree','শাড়ি':'saree','পাঞ্জাবি':'panjabi','হিজাব':'hijab','বোরকা':'abaya borka',
+    'বাচ্চা':'kids baby','শিশু':'kids baby','বেবি':'baby','মেয়ে':'women girls','মহিলা':'women',
+    'ছেলে':'men boys','পুরুষ':'men','জামা':'dress clothing','খেলনা':'toys','জুতা':'shoes','ব্যাগ':'bags' };
+  const term = SYN[raw] || raw;
+  if (term) out = out.filter(p => {
+    const hay = [p.name, p.cat, p.sku, p.fabric, p.description, ...(p.colours||[])].join(' ').toLowerCase();
+    return term.split(/\s+/).some(w => hay.includes(w));
+  });
   if (q.cat) out = out.filter(p => p.cat === q.cat);
   if (q.min) out = out.filter(p => p.price >= Number(q.min));
   if (q.max) out = out.filter(p => p.price <= Number(q.max));
