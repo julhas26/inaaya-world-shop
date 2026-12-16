@@ -12,10 +12,11 @@ export const User = {
   },
   create({ name, phone, email, address, password }) {
     const user = { id: nextId(getDB().users), name, phone, email, address, role: 'customer',
-                   passHash: bcrypt.hashSync(password, 10) };
+                   passHash: bcrypt.hashSync(password, 10), wishlist: [] };
     getDB().users.push(user); saveDB();
     return user;
   },
   checkPassword(user, password) { return bcrypt.compareSync(password, user.passHash); },
-  all() { return getDB().users; }
+  all() { return getDB().users; },
+  wishlistIds(user) { return Array.isArray(user?.wishlist) ? user.wishlist : []; }
 };
