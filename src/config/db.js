@@ -35,7 +35,7 @@ const seed = () => ({
     facebook: 'https://www.facebook.com/profile.php?id=61597306094466',
     youtube: 'https://www.youtube.com/@inaayaworldbd',
     instagram: 'https://www.instagram.com/inaayaworlds/',
-    telegram: '',
+    telegram: 'https://t.me/inaayaworld',
     tiktok: 'https://www.tiktok.com/@user6531658412426',
     deliveryInside: 80, deliveryOutside: 130,
     promo1Code: 'INAAYA10', promo1Percent: 10,
