@@ -361,3 +361,7 @@ body{overflow-x:hidden}
 .item{display:flex;align-items:flex-start;gap:12px}
 .item>div{flex:1;min-width:0}
 .qty{margin-top:6px}
+
+.drawer{background:#fff}
+.item{background:#fff;border:0;border-bottom:1px solid #eee;border-radius:0}
+.checkout{background:#f85606;border-radius:8px}
