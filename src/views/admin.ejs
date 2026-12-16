@@ -49,6 +49,7 @@
           <% } else if (o.status==='Dispatched') { %>
             <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Delivered & Paid"><button class="act b3">Delivered &amp; Paid ✓</button></form>
           <% } %>
+          <% if (o.status!=='Returned') { %><form method="post" action="/admin/order/<%= o.billNo %>/status" onsubmit="return confirm('Mark as Returned? Stock will be added back.')"><input type="hidden" name="status" value="Returned"><button class="act b2">↩ Returned</button></form><% } %>
           <form method="post" action="/admin/order/<%= o.billNo %>/delete" onsubmit="return confirm('Delete this order?')"><button class="act b4">Delete</button></form>
         </td>
       </tr>
