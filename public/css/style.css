@@ -311,3 +311,11 @@ body{background:linear-gradient(180deg,var(--cream),#fff 480px)}
 .gallery-thumb{width:82px;height:82px;border-radius:14px;cursor:pointer;border:2px solid transparent;color:#fff;font-weight:700;font-size:12px}
 .gallery-thumb.on,.gallery-thumb:hover{border-color:var(--gold)}
 .details-list{max-width:720px}
+
+/* Mobile final fixes */
+body{overflow-x:hidden}
+@media(max-width:860px){
+  .nav{flex-wrap:wrap;justify-content:center}
+  .nav nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px;width:100%;order:3}
+  .cat-products .grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
