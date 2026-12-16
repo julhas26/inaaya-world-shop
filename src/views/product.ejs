@@ -60,8 +60,8 @@
         <button type="button" class="opt" data-value="Custom" onclick="pickOpt(this);document.getElementById('customSizeBox').hidden=false">Custom Size</button>
       </div>
       <div id="customSizeBox" hidden>
-        <input id="customSizeText" placeholder="Your custom size likhun (e.g. Length 90 inch, Width 30 inch)" style="width:100%">
-        <p class="muted">Custom size order-e admin dekhbe. Price confirm korte WhatsApp-e janano hobe.</p>
+        <input id="customSizeText" placeholder="Write your custom size (e.g. Length 90 inch, Width 30 inch)" style="width:100%">
+        <p class="muted">Admin will see your custom size in the order. Price will be confirmed on WhatsApp.</p>
       </div>
       <% } %>
       <label class="opt-label">Quantity</label>
@@ -74,8 +74,8 @@
       <% if (product.demo) { %><p class="demo-note">Demo product — real collection coming soon. Order on WhatsApp for details.</p><% } %>
       <div class="buy-row">
         <% if (product.demo) { %>
-        <button class="main-btn" onclick="showToast('Coming Soon — real collection শীঘ্রই আসছে!')">Add to Cart</button>
-        <button class="btn gold-buy" onclick="showToast('Coming Soon — real collection শীঘ্রই আসছে!')">Order Now</button>
+        <button class="main-btn" onclick="showToast('Coming Soon — real collection is on its way!')">Add to Cart</button>
+        <button class="btn gold-buy" onclick="showToast('Coming Soon — real collection is on its way!')">Order Now</button>
         <% } else { %>
         <button class="main-btn" <%= out?'disabled':'' %> onclick="addPicked(<%= product.id %>)"><%= out?'Out of Stock':'Add to Cart' %></button>
         <button class="btn gold-buy" <%= out?'disabled':'' %> onclick="buyNow(<%= product.id %>)">Order Now</button>
