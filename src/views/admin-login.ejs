@@ -1,0 +1,16 @@
+<%- include('partials/head',{title:'Admin Login — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="wrap" style="max-width:460px">
+  <div class="panel" data-aos="fade-up" style="margin-top:40px">
+    <h1>Admin Login</h1>
+    <p class="muted">শুধু admin password দিলেই হবে।</p>
+    <% if (error) { %><p style="color:#b00020"><b><%= error %></b></p><% } %>
+    <form method="post" action="/admin/login">
+      <label>Admin Password</label>
+      <input name="password" type="password" required autofocus>
+      <button class="main-btn" type="submit" style="width:100%;margin-top:14px">Login to Admin</button>
+    </form>
+  </div>
+</div>
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>
