@@ -69,7 +69,7 @@ export const shopPage = (req, res) => {
 
 export const productPage = (req, res) => {
   const product = Product.findById(req.params.id);
-  if (!product || isDemo(product)) return res.redirect('/shop');
+  if (!product) return res.redirect('/shop');
   const visible = Product.visible();
   // Related: same category ONLY, serially below the product. Never unrelated.
   const related = visible.filter(p => p.cat === product.cat && p.id !== product.id);
