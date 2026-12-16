@@ -346,3 +346,5 @@ body{overflow-x:hidden}
 .panel .grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .panel .card h3{font-size:13px}
 .panel .card .thumb,.panel .card .thumb-img{height:110px}
+
+.panel .mini-row{background:#fff7fa;border:1px solid #f3d9e4;border-radius:18px;padding:12px;box-shadow:0 6px 18px rgba(109,20,79,.08)}
