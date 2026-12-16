@@ -1,0 +1,28 @@
+<%- include('partials/head',{title:(kind==='terms'?'Terms & Conditions':'Privacy Policy')+' — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="auth-box" style="max-width:760px;text-align:left">
+<% if(kind==='terms'){ %>
+<h1>Terms &amp; Conditions</h1>
+<p>Welcome to INAAYA WORLD. By creating an account or placing an order, you agree to these terms.</p>
+<h3>Orders &amp; Payment</h3>
+<p>Delivery charge must be paid in advance by bKash/Nagad Send Money to 01729-860253, with the Transaction ID (TrxID) given at checkout. The product price can be paid on delivery (Cash on Delivery) or in full in advance. An order is confirmed after we verify the advance payment.</p>
+<h3>Delivery</h3>
+<p>Delivery charge: Inside Dhaka ৳80, Outside Dhaka ৳130. Delivery time depends on your location and courier service.</p>
+<h3>Returns</h3>
+<p>If you receive a damaged or wrong product, contact us on WhatsApp (01729-860253) within 48 hours with a photo. We will arrange a replacement or refund as applicable.</p>
+<h3>Accounts</h3>
+<p>You are responsible for keeping your account password safe and for orders placed from your account.</p>
+<% } else { %>
+<h1>Privacy Policy</h1>
+<p>INAAYA WORLD respects your privacy.</p>
+<h3>What we collect</h3>
+<p>Your name, phone number, email and delivery address — only to process orders, deliver products and contact you about your order.</p>
+<h3>How we use it</h3>
+<p>We never sell your personal information. We share delivery details only with the courier service needed to deliver your order.</p>
+<h3>Your rights</h3>
+<p>You can ask us anytime on WhatsApp (01729-860253) to update or delete your account information.</p>
+<% } %>
+<p style="margin-top:18px"><a href="/">← Back to Shop</a></p>
+</div>
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>
