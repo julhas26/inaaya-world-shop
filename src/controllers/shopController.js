@@ -1,7 +1,7 @@
 import { Product, isDemo } from '../models/Product.js';
 import { Order } from '../models/Order.js';
 import { getDB, saveDB, nextId } from '../config/db.js';
-import { WOMEN_CATS, MEN_CATS, KIDS_CATS, BABY_CATS, DEPARTMENTS, ALL_CATS } from '../config/catalog.js';
+import { WOMEN_CATS, MEN_CATS, KIDS_CATS, BABY_CATS, BEAUTY_CATS, DEPARTMENTS, ALL_CATS } from '../config/catalog.js';
 
 export { WOMEN_CATS, MEN_CATS, KIDS_CATS, BABY_CATS };
 
@@ -169,3 +169,4 @@ export const womenPage = categoryPage('Women', WOMEN_CATS, '/women');
 export const menPage = categoryPage('Men', MEN_CATS, '/men');
 export const kidsPage = categoryPage('Kids', KIDS_CATS, '/kids');
 export const babyPage = categoryPage('Baby', BABY_CATS, '/baby');
+export const beautyPage = categoryPage('Beauty', BEAUTY_CATS, '/beauty');
