@@ -33,4 +33,4 @@
     <button class="checkout" type="submit">Place Order &amp; Get Memo</button>
   </form>
 </div>
-<script>window.PRODUCTS = <%- JSON.stringify(typeof allProducts!=='undefined'?allProducts:(typeof products!=='undefined'?products:[])) %>; window.SETTINGS = <%- JSON.stringify(settings) %>; window.LOGGED_IN = <%= user ? 'true' : 'false' %>;</script>
+<script>window.PRODUCTS = <%- JSON.stringify(typeof allProducts!=='undefined'?allProducts:(typeof products!=='undefined'?products:[])) %>; window.SETTINGS = <%- JSON.stringify(settings) %>; window.LOGGED_IN = <%= user ? 'true' : 'false' %>; window.WISHLIST = <%- JSON.stringify(typeof wishlistIds!=='undefined'?wishlistIds:[]) %>;</script>
