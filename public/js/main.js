@@ -23,7 +23,9 @@ function toggleCart() { document.getElementById('drawer')?.classList.toggle('ope
 
 function requireLoginFor(id, opts) {
   localStorage.setItem('inaaya_pending_product', JSON.stringify({ id, ...opts }));
-  location.href = '/auth?tab=reg&next=' + encodeURIComponent('/?cart=open');
+  var m=document.createElement('div');m.style.cssText='position:fixed;inset:0;background:rgba(42,10,30,.55);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  m.innerHTML='<div style="background:#fff;border-radius:24px;padding:28px;max-width:380px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)"><h3 style="margin:0 0 8px">Create your account</h3><p style="color:#666">Sign up to add this product to your cart and order easily.</p><a href="/auth?tab=reg&next='+encodeURIComponent('/?cart=open')+'" style="display:block;background:linear-gradient(135deg,#6d144f,#a34a7d);color:#fff;padding:14px;border-radius:16px;font-weight:800;text-decoration:none;margin:14px 0">Sign Up</a><a href="/auth?tab=login&next='+encodeURIComponent('/?cart=open')+'" style="display:block;border:1px solid #e8d5df;padding:13px;border-radius:16px;font-weight:700;text-decoration:none;color:#3d0a2e">Login</a><button onclick="this.closest(\'div\').parentElement.remove()" style="margin-top:14px;background:none;border:0;color:#888;cursor:pointer">Close</button></div>';
+  document.body.appendChild(m);
 }
 function addLine(id, opts = {}) {
   const qty = Math.max(1, Number(opts.qty) || 1);
