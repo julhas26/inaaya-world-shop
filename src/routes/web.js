@@ -49,6 +49,8 @@ r.get('/memo/:billNo', order.memo);
 r.get('/track', order.trackPage);
 r.post('/track', order.track);
 // Admin dashboard
+r.get('/admin/login', admin.adminLoginPage);
+r.post('/admin/login', admin.adminLogin);
 r.get('/admin', requireAdmin, admin.dashboard);
 r.post('/admin/order/:billNo/status', requireAdmin, admin.setStatus);
 r.post('/admin/order/:billNo/delete', requireAdmin, admin.deleteOrder);
