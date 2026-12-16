@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { home, productPage, womenPage, menPage, kidsPage, babyPage, shopPage, submitReview, subscribeNewsletter, wishlistPage, toggleWishlist } from '../controllers/shopController.js';
+import { home, productPage, womenPage, menPage, kidsPage, babyPage, beautyPage, shopPage, submitReview, subscribeNewsletter, wishlistPage, toggleWishlist } from '../controllers/shopController.js';
 import * as auth from '../controllers/authController.js';
 import * as order from '../controllers/orderController.js';
 import * as admin from '../controllers/adminController.js';
@@ -17,6 +17,7 @@ r.get('/women', womenPage);
 r.get('/men', menPage);
 r.get('/kids', kidsPage);
 r.get('/baby', babyPage);
+r.get('/beauty', beautyPage);
 r.get('/terms', (req,res)=>res.render('policy',{kind:'terms'}));
 r.get('/privacy', (req,res)=>res.render('policy',{kind:'privacy'}));
 r.get('/wishlist', wishlistPage);
