@@ -53,6 +53,17 @@
         <% product.ages.forEach((a,i)=>{ %><button type="button" class="opt <%= i===0?'on':'' %>" data-value="<%= a %>" onclick="pickOpt(this)"><%= a %></button><% }) %>
       </div>
       <% } %>
+      <% if (/hijab/i.test(product.cat+' '+product.name)) { %>
+      <label class="opt-label">Custom Hijab Size</label>
+      <div class="opt-row" id="customRow">
+        <button type="button" class="opt on" data-value="" onclick="pickOpt(this);document.getElementById('customSizeBox').hidden=true">Regular Size</button>
+        <button type="button" class="opt" data-value="Custom" onclick="pickOpt(this);document.getElementById('customSizeBox').hidden=false">Custom Size</button>
+      </div>
+      <div id="customSizeBox" hidden>
+        <input id="customSizeText" placeholder="Your custom size likhun (e.g. Length 90 inch, Width 30 inch)" style="width:100%">
+        <p class="muted">Custom size order-e admin dekhbe. Price confirm korte WhatsApp-e janano hobe.</p>
+      </div>
+      <% } %>
       <label class="opt-label">Quantity</label>
       <div class="qty-picker">
         <button type="button" onclick="chgPickQty(-1)">−</button>
