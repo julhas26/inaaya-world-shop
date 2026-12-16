@@ -23,8 +23,8 @@
     <form method="post" action="/account/profile">
       <label>Profile Photo</label>
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
-        <% if (user.photo) { %><img src="<%= user.photo %>" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover"><% } %>
-        <input type="file" accept="image/*" onchange="pickPhoto(this)">
+        <% if (user.photo) { %><img src="<%= user.photo %>" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;cursor:pointer" onclick="this.closest('form').querySelector('input[type=file]').click()"><% } %>
+        <label style="cursor:pointer"><span class="muted">ছবিতে click করে profile picture বদলাও</span><input type="file" accept="image/*" onchange="pickPhoto(this)" style="display:block;margin-top:6px"></label>
       </div>
       <input type="hidden" name="photo" id="photoField">
       <script>function pickPhoto(inp){var f=inp.files[0];if(!f)return;var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');var s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);document.getElementById('photoField').value=c.toDataURL('image/jpeg',0.82)};img.src=URL.createObjectURL(f)}</script>
