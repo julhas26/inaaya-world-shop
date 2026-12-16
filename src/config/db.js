@@ -35,6 +35,7 @@ const seed = () => ({
     facebook: 'https://www.facebook.com/profile.php?id=61597306094466',
     youtube: 'https://www.youtube.com/@inaayaworldbd',
     instagram: 'https://www.instagram.com/inaayaworlds/',
+    telegram: '',
     tiktok: 'https://www.tiktok.com/@user6531658412426',
     deliveryInside: 80, deliveryOutside: 130,
     promo1Code: 'INAAYA10', promo1Percent: 10,
@@ -52,7 +53,7 @@ function ensureCollections() {
   // A link the admin set in the dashboard is never overwritten.
   const defaults = seed().settings;
   db.settings = db.settings || defaults;
-  for (const key of ['facebook', 'youtube', 'instagram', 'tiktok']) {
+  for (const key of ['facebook', 'youtube', 'instagram', 'tiktok', 'telegram']) {
     if (!db.settings[key] || db.settings[key] === '#') db.settings[key] = defaults[key];
   }
 }
