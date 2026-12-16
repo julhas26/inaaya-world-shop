@@ -30,7 +30,7 @@ export const Product = {
   all() { return getDB().products.map(normalize); },
   // Storefront: demo products shown (badged Demo, not orderable) so the shop
   // looks full until real products arrive; real products come first.
-  visible() { return this.all().sort((a, b) => (a.demo === b.demo ? 0 : a.demo ? 1 : -1)); },
+  visible() { return this.all().filter(p => !p.hidden).sort((a, b) => (a.demo === b.demo ? 0 : a.demo ? 1 : -1)); },
   findById(id) { const p = getDB().products.find(p => p.id === Number(id)); return p ? normalize(p) : null; },
   rawById(id) { return getDB().products.find(p => p.id === Number(id)); },
   create(data) {
