@@ -1,5 +1,5 @@
 import express from 'express';
-import session from 'express-session';
+import cookieSession from 'cookie-session';
 import helmet from 'helmet';
 import compression from 'compression';
 import path from 'node:path';
@@ -17,11 +17,7 @@ app.use(compression());
 app.use(express.urlencoded({ extended: true, limit: '8mb' }));
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../public')));
-app.use(session({
-  secret: process.env.SESSION_SECRET || 'inaaya-world-secret-change-me',
-  resave: false, saveUninitialized: false,
-  cookie: { maxAge: 1000 * 60 * 60 * 24 * 7 }
-}));
+app.use(cookieSession({ name:'inaaya', secret: process.env.SESSION_SECRET || 'inaaya-session-secret-change-me', maxAge: 30*24*60*60*1000, httpOnly:true, sameSite:'lax' }));
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
   res.locals.settings = getDB().settings;
