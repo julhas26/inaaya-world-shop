@@ -54,9 +54,10 @@
         <input id="pickQty" type="number" value="1" min="1" <%= product.stock!==null?'max="'+product.stock+'"':'' %>>
         <button type="button" onclick="chgPickQty(1)">+</button>
       </div>
-      <% const out = product.stock!==null && product.stock<=0; %>
+      <% const out = product.demo || (product.stock!==null && product.stock<=0); %>
+      <% if (product.demo) { %><p class="demo-note">Demo product — real collection coming soon. Order on WhatsApp for details.</p><% } %>
       <div class="buy-row">
-        <button class="main-btn" <%= out?'disabled':'' %> onclick="addPicked(<%= product.id %>)"><%= out?'Out of Stock':'Add to Cart' %></button>
+        <button class="main-btn" <%= out?'disabled':'' %> onclick="addPicked(<%= product.id %>)"><%= product.demo?'Demo — Coming Soon':(out?'Out of Stock':'Add to Cart') %></button>
         <button class="btn gold-buy" <%= out?'disabled':'' %> onclick="buyNow(<%= product.id %>)">Buy Now</button>
         <button class="wish-btn inline" onclick="toggleWish(<%= product.id %>,this)" aria-label="Add to wishlist">♡</button>
       </div>
