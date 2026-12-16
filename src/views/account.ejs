@@ -5,39 +5,39 @@
     <h1>My Account</h1><p class="muted"><%= user.name %> • <%= user.phone %> • <%= user.email %></p>
   </div></div>
   <div class="panel" data-aos="fade-up">
-    <h2>Notifications <% const unread=notifications.filter(n=>!n.read&&n.phone===user.phone).length; if(unread){ %><span class="badge st-Dispatched"><%= unread %> notun</span><% } %></h2>
-    <% if (!notifications.length) { %><p class="muted">Kono notification nai</p><% } %>
+    <h2>Notifications <% const unread=notifications.filter(n=>!n.read&&n.phone===user.phone).length; if(unread){ %><span class="badge st-Dispatched"><%= unread %> new</span><% } %></h2>
+    <% if (!notifications.length) { %><p class="muted">No notifications yet</p><% } %>
     <% notifications.forEach(n=>{ %>
     <div class="order-card" style="<%= !n.read&&n.phone===user.phone?'border-color:var(--gold);background:#fffaf0':'' %>">
       <b><%= n.title %></b> <small class="muted"><%= n.date %></small>
       <div style="margin-top:5px"><%= n.message %></div>
-      <% if (n.productId) { %><a href="/product/<%= n.productId %>" style="display:inline-block;margin-top:10px;background:var(--gold,#c9a24b);color:#2a0a1e;padding:8px 16px;border-radius:20px;font-weight:700;text-decoration:none">Product ta dekho →</a><% } %>
+      <% if (n.productId) { %><a href="/product/<%= n.productId %>" style="display:inline-block;margin-top:10px;background:var(--gold,#c9a24b);color:#2a0a1e;padding:8px 16px;border-radius:20px;font-weight:700;text-decoration:none">View Product →</a><% } %>
     </div>
     <% }) %>
-    <% if (unread) { %><form method="post" action="/account/notifications/read" style="margin-top:14px"><button class="act b1">Sob pora hoyeche</button></form><% } %>
+    <% if (unread) { %><form method="post" action="/account/notifications/read" style="margin-top:14px"><button class="act b1">Mark All as Read</button></form><% } %>
   </div>
 
   <div class="panel" data-aos="fade-up">
-    <h2>Amar Profile / Delivery Address</h2>
+    <h2>My Profile / Delivery Address</h2>
     <form method="post" action="/account/profile">
-      <label>Naam</label><input name="name" value="<%= user.name %>">
+      <label>Name</label><input name="name" value="<%= user.name %>">
       <label>Phone</label><input name="phone" value="<%= user.phone %>">
       <label>Delivery Address</label><textarea name="address" rows="2"><%= user.address||'' %></textarea>
-      <button class="main-btn" type="submit">Profile Save Koro</button>
+      <button class="main-btn" type="submit">Save Profile</button>
     </form>
   </div>
 
   <div class="panel" data-aos="fade-up">
-    <h2>Delivery Baki Order — Tracking</h2>
-    <p class="muted">Sudhu jegula ekhono delivery pao nai, segulai ekhane dekhabe.</p>
+    <h2>Pending Delivery Orders — Tracking</h2>
+    <p class="muted">Only orders that have not been delivered yet are shown here.</p>
     <% if (!orders.length) { %>
-      <p style="margin-top:16px" class="muted">Delivery baki kono order nai. Shop theke order korle ekhane tracking dekhabe!</p>
+      <p style="margin-top:16px" class="muted">No pending delivery orders. When you order from the shop, tracking will appear here!</p>
     <% } %>
     <% orders.forEach(o=>{ const idx={'Pending':0,'Confirmed':1,'Dispatched':2}[o.status]??0; %>
     <div class="order-card">
       Order ID: <b><%= o.billNo %></b> • <%= o.date %> &nbsp;<span class="badge"><%= o.status %></span>
       <div style="margin:8px 0"><%- o.items.map(i=>i.name+(i.variant?' ('+i.variant+')':'')+' ×'+i.qty).join('<br>') %></div>
-      <b>Total Bill: ৳<%= o.total %></b> &nbsp; <a href="/memo/<%= o.billNo %>">Memo dekho / Download</a>
+      <b>Total Bill: ৳<%= o.total %></b> &nbsp; <a href="/memo/<%= o.billNo %>">View / Download Memo</a>
       <div class="trackbar">
         <% ['Order Placed','Confirmed','On the Way','Delivered'].forEach((st,i)=>{ %>
         <div class="tstep"><div class="tline <%= i<=idx?'done':'' %>"></div>
@@ -46,7 +46,7 @@
       </div>
     </div>
     <% }) %>
-    <p style="margin-top:22px"><a href="/">← Shop e jao</a> • <a href="/track">Order Track</a> • <a href="/logout">Logout</a></p>
+    <p style="margin-top:22px"><a href="/">← Go to Shop</a> • <a href="/track">Order Track</a> • <a href="/logout">Logout</a></p>
   </div>
 </div>
 <%- include('partials/cart-drawer') %>

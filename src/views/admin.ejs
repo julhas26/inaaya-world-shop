@@ -5,24 +5,24 @@
     <h1>Admin Dashboard</h1><p class="muted">INAAYA WORLD — Orders, Sales &amp; Products</p>
   </div></div>
 
-  <p style="margin-top:14px"><a class="dark-btn" href="/admin/backup">⬇ Sob Data Backup Download Koro</a></p>
+  <p style="margin-top:14px"><a class="dark-btn" href="/admin/backup">⬇ Download All Data Backup</a></p>
   <div class="stat-cards">
-    <div class="stat gold" data-aos="zoom-in"><small>MAIN BALANCE (taka paowa geche)</small><div class="big">৳<%= stats.mainBalance %></div></div>
-    <div class="stat" data-aos="zoom-in" data-aos-delay="80"><small>TOTAL SELL (shuru theke)</small><div class="big">৳<%= stats.totalSell %></div></div>
-    <div class="stat" data-aos="zoom-in" data-aos-delay="160"><small>PENDING TAKA (ekhono pai nai)</small><div class="big">৳<%= stats.pendingAmt %></div></div>
+    <div class="stat gold" data-aos="zoom-in"><small>MAIN BALANCE (payment received)</small><div class="big">৳<%= stats.mainBalance %></div></div>
+    <div class="stat" data-aos="zoom-in" data-aos-delay="80"><small>TOTAL SALES (from the beginning)</small><div class="big">৳<%= stats.totalSell %></div></div>
+    <div class="stat" data-aos="zoom-in" data-aos-delay="160"><small>PENDING AMOUNT (not received yet)</small><div class="big">৳<%= stats.pendingAmt %></div></div>
     <div class="stat" data-aos="zoom-in" data-aos-delay="240"><small>TOTAL ORDERS</small><div class="big"><%= stats.totalOrders %></div></div>
   </div>
 
   <form class="filters" method="get" action="/admin">
-    <b class="purple">Sell dekho:</b>
-    <button name="range" value="today" class="<%= range==='today'?'on':'' %>">Ajke (1 din)</button>
-    <button name="range" value="7" class="<%= range==='7'?'on':'' %>">Last 7 din</button>
-    <button name="range" value="30" class="<%= range==='30'?'on':'' %>">Last 30 din</button>
-    <button name="range" value="all" class="<%= range==='all'?'on':'' %>">Sob somoy</button>
-    <span>Ba date:</span>
+    <b class="purple">View sales:</b>
+    <button name="range" value="today" class="<%= range==='today'?'on':'' %>">Today (1 day)</button>
+    <button name="range" value="7" class="<%= range==='7'?'on':'' %>">Last 7 days</button>
+    <button name="range" value="30" class="<%= range==='30'?'on':'' %>">Last 30 days</button>
+    <button name="range" value="all" class="<%= range==='all'?'on':'' %>">All time</button>
+    <span>Or date:</span>
     <input type="date" name="from" value="<%= from %>"><input type="date" name="to" value="<%= to %>">
-    <button name="range" value="custom" class="<%= range==='custom'?'on':'' %>">Dekhao</button>
-    <b class="purple">Sell: ৳<%= stats.rangeSell %> (<%= stats.rangeCount %> orders) • Paowa: ৳<%= stats.rangePaid %></b>
+    <button name="range" value="custom" class="<%= range==='custom'?'on':'' %>">Show</button>
+    <b class="purple">Sales: ৳<%= stats.rangeSell %> (<%= stats.rangeCount %> orders) • Received: ৳<%= stats.rangePaid %></b>
   </form>
 
   <div class="panel" data-aos="fade-up">
@@ -30,7 +30,7 @@
     <div style="overflow:auto"><table class="admin-table">
       <thead><tr><th>Order ID / Date</th><th>Customer</th><th>Items</th><th>Total Bill</th><th>Status</th><th>Action</th></tr></thead>
       <tbody>
-      <% if (!orders.length) { %><tr><td colspan="6" style="text-align:center;padding:28px">Ei somoye kono order nai</td></tr><% } %>
+      <% if (!orders.length) { %><tr><td colspan="6" style="text-align:center;padding:28px">No orders in this period</td></tr><% } %>
       <% orders.forEach(o=>{ %>
       <tr>
         <td><b><%= o.billNo %></b><br><%= o.date %><br><a href="/memo/<%= o.billNo %>">Memo</a></td>
@@ -45,23 +45,23 @@
           <% if (o.status==='Pending') { %>
             <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Confirmed"><button class="act b1">Confirm</button></form>
           <% } else if (o.status==='Confirmed') { %>
-            <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Dispatched"><button class="act b2">Delivery te gese</button></form>
+            <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Dispatched"><button class="act b2">Out for Delivery</button></form>
           <% } else if (o.status==='Dispatched') { %>
-            <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Delivered & Paid"><button class="act b3">Taka peyechi ✓</button></form>
+            <form method="post" action="/admin/order/<%= o.billNo %>/status"><input type="hidden" name="status" value="Delivered & Paid"><button class="act b3">Delivered &amp; Paid ✓</button></form>
           <% } %>
-          <form method="post" action="/admin/order/<%= o.billNo %>/delete" onsubmit="return confirm('Order delete korba?')"><button class="act b4">Delete</button></form>
+          <form method="post" action="/admin/order/<%= o.billNo %>/delete" onsubmit="return confirm('Delete this order?')"><button class="act b4">Delete</button></form>
         </td>
       </tr>
       <% }) %>
       </tbody>
     </table></div>
-    <p class="muted" style="margin-top:14px">Status flow: Pending → Confirm → <b>Delivery te gese</b> → Customer receive kore taka dile <b>Taka peyechi</b>, taka main balance e jog hobe.</p>
+    <p class="muted" style="margin-top:14px">Status flow: Pending → Confirm → <b>Out for Delivery</b> → When the customer receives the order and pays, mark <b>Delivered &amp; Paid</b> and the amount is added to the main balance.</p>
   </div>
 
   <div class="two-col">
     <div class="panel" id="products" data-aos="fade-up">
       <h2>Products (<%= products.length %>)</h2>
-      <p class="muted">Demo/sample product storefront e dekhay na — sudhu ekhane thake. Asol product add korlei website e dekhabe.</p>
+      <p class="muted">Demo/sample products are not shown on the storefront — they stay here only. Real products appear on the website as soon as you add them.</p>
       <datalist id="catList"><% allCats.forEach(c=>{ %><option value="<%= c %>"><% }) %></datalist>
       <% const productFields = (p) => { %>
         <div class="admin-grid">
@@ -69,14 +69,14 @@
           <label>Category<input name="cat" list="catList" value="<%= p.cat||'' %>" placeholder="Saree / Panjabi / Kids Dress…"></label>
           <label>Sale price (৳)<input name="price" type="number" value="<%= p.price||'' %>" required></label>
           <label>Regular price (৳)<input name="old" type="number" value="<%= p.old||'' %>"></label>
-          <label>Stock (khali = unlimited)<input name="stock" type="number" value="<%= p.stock===null||p.stock===undefined?'':p.stock %>"></label>
-          <label>SKU (khali = auto)<input name="sku" value="<%= p.sku||'' %>"></label>
+          <label>Stock (blank = unlimited)<input name="stock" type="number" value="<%= p.stock===null||p.stock===undefined?'':p.stock %>"></label>
+          <label>SKU (blank = auto)<input name="sku" value="<%= p.sku||'' %>"></label>
           <label>Fabric / Material<input name="fabric" value="<%= p.fabric||'' %>" placeholder="e.g. Premium cotton"></label>
-          <label>Sizes (comma diye)<input name="sizes" value="<%= (p.sizes||[]).join(', ') %>" placeholder="S, M, L, XL"></label>
-          <label>Colours (comma diye)<input name="colours" value="<%= (p.colours||[]).join(', ') %>" placeholder="Maroon, Cream"></label>
-          <label>Kids ages (comma diye)<input name="ages" value="<%= (p.ages||[]).join(', ') %>" placeholder="2-3Y, 4-5Y"></label>
+          <label>Sizes (comma-separated)<input name="sizes" value="<%= (p.sizes||[]).join(', ') %>" placeholder="S, M, L, XL"></label>
+          <label>Colours (comma-separated)<input name="colours" value="<%= (p.colours||[]).join(', ') %>" placeholder="Maroon, Cream"></label>
+          <label>Kids ages (comma-separated)<input name="ages" value="<%= (p.ages||[]).join(', ') %>" placeholder="2-3Y, 4-5Y"></label>
         </div>
-        <label style="font-size:12px;font-weight:700;color:#97798a">Gallery image URLs (proti line e ekta link)</label>
+        <label style="font-size:12px;font-weight:700;color:#97798a">Gallery image URLs (one link per line)</label>
         <textarea name="images" rows="3" placeholder="https://…/photo1.jpg"><%= (p.images||[]).join('\n') %></textarea>
         <label style="font-size:12px;font-weight:700;color:#97798a">Description</label>
         <textarea name="description" rows="3"><%= p.description||'' %></textarea>
@@ -84,7 +84,7 @@
           <label><input type="checkbox" name="isNew" <%= p.isNew?'checked':'' %>> New Arrival</label>
           <label><input type="checkbox" name="trending" <%= p.trending?'checked':'' %>> Trending</label>
           <label><input type="checkbox" name="bestSeller" <%= p.bestSeller?'checked':'' %>> Best Seller</label>
-          <% if (p.id) { %><label><input type="checkbox" name="demo" <%= p.demo?'checked':'' %>> Demo (storefront e lukano)</label><% } %>
+          <% if (p.id) { %><label><input type="checkbox" name="demo" <%= p.demo?'checked':'' %>> Demo (hidden from storefront)</label><% } %>
         </div>
       <% } %>
       <% products.forEach(p=>{ %>
@@ -97,67 +97,67 @@
           <% productFields(p) %>
           <button class="act b1">Save Changes</button>
         </form>
-        <form method="post" action="/admin/product/<%= p.id %>/delete" onsubmit="return confirm('Product delete korba?')" style="text-align:right">
+        <form method="post" action="/admin/product/<%= p.id %>/delete" onsubmit="return confirm('Delete this product?')" style="text-align:right">
           <button class="act b4">Delete Product</button>
         </form>
       </details>
       <% }) %>
       <form method="post" action="/admin/product" class="add-product">
-        <h3 style="color:var(--plum);margin-bottom:8px">+ Notun Product Add Koro</h3>
+        <h3 style="color:var(--plum);margin-bottom:8px">+ Add New Product</h3>
         <% productFields({}) %>
-        <button class="main-btn" type="submit">+ Product Add Koro</button>
+        <button class="main-btn" type="submit">+ Add Product</button>
       </form>
     </div>
     <div class="panel" data-aos="fade-up">
       <h2>Customers (<%= customers.length %>)</h2>
-      <% if (!customers.length) { %><p class="muted">Ekhono kono customer account nai</p><% } %>
+      <% if (!customers.length) { %><p class="muted">No customer accounts yet</p><% } %>
       <% customers.forEach(c=>{ %>
-      <div class="mini-row"><span><b><%= c.name %></b><br><small><%= c.phone %> • <%= c.email %><% if(c.resetCode && Date.now()<c.resetExpiry){ %> • <b>Reset code: <%= c.resetCode %></b> (WhatsApp e verify kore bolo)<% } %></small></span></div>
+      <div class="mini-row"><span><b><%= c.name %></b><br><small><%= c.phone %> • <%= c.email %><% if(c.resetCode && Date.now()<c.resetExpiry){ %> • <b>Reset code: <%= c.resetCode %></b> (verify on WhatsApp before sharing)<% } %></small></span></div>
       <% }) %>
     </div>
   </div>
   <div class="two-col">
     <div class="panel" id="reviews" data-aos="fade-up">
       <h2>Customer Reviews (<%= reviews.length %>)</h2>
-      <% if (!reviews.length) { %><p class="muted">Ekhono kono review nai. Customer review dile ekhane asbe.</p><% } %>
+      <% if (!reviews.length) { %><p class="muted">No reviews yet. Customer reviews will appear here.</p><% } %>
       <% reviews.forEach(r=>{ %>
       <div class="mini-row"><span><b><%= r.name %></b> <%= '★'.repeat(r.rating) %><br>
         <small><%= r.productName %> • <%= r.date %></small><br><%= r.text %></span>
-        <form method="post" action="/admin/review/<%= r.id %>/delete" onsubmit="return confirm('Review delete korba?')"><button class="act b4">Delete</button></form>
+        <form method="post" action="/admin/review/<%= r.id %>/delete" onsubmit="return confirm('Delete this review?')"><button class="act b4">Delete</button></form>
       </div>
       <% }) %>
     </div>
     <div class="panel" id="newsletter" data-aos="fade-up">
       <h2>Newsletter Subscribers (<%= newsletter.length %>)</h2>
-      <% if (!newsletter.length) { %><p class="muted">Ekhono keu subscribe kore nai.</p><% } %>
+      <% if (!newsletter.length) { %><p class="muted">No subscribers yet.</p><% } %>
       <% newsletter.forEach(n=>{ %>
       <div class="mini-row"><span><%= n.email %></span><small class="muted"><%= n.date %></small></div>
       <% }) %>
     </div>
   </div>
   <div class="panel" id="notify" data-aos="fade-up">
-    <h2>Customer ke Notification Pathao</h2>
-    <p class="muted">Notun product, offer ba stock ashle customer er account e notification jabe.</p>
+    <h2>Send Notification to Customers</h2>
+    <p class="muted">Send a notification to customer accounts for new products, offers or stock updates.</p>
     <form method="post" action="/admin/notify">
-      <label>Kar kache pathaba</label>
+      <label>Send to</label>
       <select name="phone">
-        <option value="ALL">Sob customer</option>
+        <option value="ALL">All customers</option>
         <% customers.forEach(c=>{ %><option value="<%= c.phone %>"><%= c.name %> (<%= c.phone %>)</option><% }) %>
       </select>
-      <label>Product (card shoho notification jabe)</label>
+      <label>Product (notification will include a product card)</label>
       <select name="productId">
-        <option value="">Kono product na</option>
+        <option value="">No product</option>
         <% products.forEach(p=>{ %><option value="<%= p.id %>"><%= p.name %> — ৳<%= p.price %></option><% }) %>
       </select>
-      <label>Title</label><input name="title" placeholder="e.g. Notun Abaya esheche!" required>
-      <label>Message</label><textarea name="message" rows="2" placeholder="e.g. Apnar pochonder dress ta abar stock e ache, order korun" required></textarea>
-      <button class="main-btn" type="submit">Notification Pathao</button>
+      <label>Title</label><input name="title" placeholder="e.g. New Abaya has arrived!" required>
+      <label>Message</label><textarea name="message" rows="2" placeholder="e.g. Your favourite dress is back in stock — order now" required></textarea>
+      <button class="main-btn" type="submit">Send Notification</button>
     </form>
   </div>
 
   <div class="panel" id="settings" data-aos="fade-up">
-    <h2>Shop Settings — nijei change koro</h2>
-    <p class="muted">Ekhan theke change korlei website e sathe sathe bodle jabe, code lagbe na.</p>
+    <h2>Shop Settings — change them yourself</h2>
+    <p class="muted">Changes here update the website immediately — no code needed.</p>
     <form method="post" action="/admin/settings">
       <div class="two-col">
         <div>
@@ -170,7 +170,7 @@
           <label>YouTube link</label><input name="youtube" value="<%= settings.youtube %>">
           <label>Instagram link</label><input name="instagram" value="<%= settings.instagram %>">
           <label>TikTok link</label><input name="tiktok" value="<%= settings.tiktok %>">
-          <label>Facebook Pixel ID (ads er jonno)</label><input name="metaPixelId" value="<%= settings.metaPixelId||'' %>">
+          <label>Facebook Pixel ID (for ads)</label><input name="metaPixelId" value="<%= settings.metaPixelId||'' %>">
           <label>Google Analytics ID</label><input name="gaId" value="<%= settings.gaId||'' %>">
         </div>
         <div>
@@ -182,12 +182,12 @@
           <label>Code 2 discount (৳)</label><input name="promo2Amount" type="number" value="<%= settings.promo2Amount %>">
         </div>
       </div>
-      <button class="main-btn" type="submit">Settings Save Koro</button>
+      <button class="main-btn" type="submit">Save Settings</button>
     </form>
     <form method="post" action="/admin/change-password" style="margin-top:22px">
       <label><b>Admin password change</b></label>
-      <input name="newPassword" type="password" placeholder="Notun password (kompokkhe 6 character)">
-      <button class="main-btn" type="submit">Password Change Koro</button>
+      <input name="newPassword" type="password" placeholder="New password (minimum 6 characters)">
+      <button class="main-btn" type="submit">Change Password</button>
     </form>
   </div>
 </div>
