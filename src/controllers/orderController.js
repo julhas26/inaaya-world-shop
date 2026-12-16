@@ -3,7 +3,7 @@ import { Order } from '../models/Order.js';
 import { getDB, saveDB } from '../config/db.js';
 
 export const checkout = (req, res) => {
-  const { items, zone, promo, name, phone, address, paymentMethod, trxId, note, senderNumber } = req.body;
+  const { items, zone, promo, name, phone, address, paymentMethod, trxId, note, senderNumber, district, upazila } = req.body;
   let cart = [];
   try { cart = JSON.parse(items || '[]'); } catch { cart = []; }
   if (!cart.length) return res.redirect('/shop');
@@ -38,7 +38,7 @@ export const checkout = (req, res) => {
   const order = Order.create({
     billNo: 'IW-' + Date.now().toString().slice(-6), // shown to customers as Order ID
     date: new Date().toLocaleDateString('en-GB'), ts: Date.now(),
-    customer: name, phone, address, note: String(note||'').trim().slice(0,500),
+    customer: name, phone, address: [address, upazila, district].filter(Boolean).join(', '), district: district||'', upazila: upazila||'', note: String(note||'').trim().slice(0,500),
     items: lines, subtotal, delivery, discount,
     total: subtotal + delivery - discount,
     status: 'Pending',
