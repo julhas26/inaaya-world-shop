@@ -34,7 +34,7 @@
       <% orders.forEach(o=>{ %>
       <tr>
         <td><b><%= o.billNo %></b><br><%= o.date %><br><a href="/memo/<%= o.billNo %>">Memo</a></td>
-        <td><b><%= o.customer %></b><br><%= o.phone %><br><small><%= o.address %></small></td>
+        <td><b><%= o.customer %></b><br><%= o.phone %><br><small><%= o.address %><% if (o.note) { %><br><b>Note:</b> <%= o.note %><% } %></small></td>
         <td><%- o.items.map(i=>i.name+(i.variant?' ('+i.variant+')':'')+' ×'+i.qty).join('<br>') %><br><small>Delivery ৳<%= o.delivery %><% if(o.discount){ %> • Discount −৳<%= o.discount %><% } %></small></td>
         <td><b>৳<%= o.total %></b><br><small><%= o.paymentMethod||'Cash on Delivery' %><% if(o.trxId){ %><br>TrxID: <%= o.trxId %><% } %><br><%= o.paymentStatus||'' %></small>
           <% if (o.paymentStatus==='Payment Pending Verification') { %>

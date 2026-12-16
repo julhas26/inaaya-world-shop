@@ -48,6 +48,24 @@
   </div>
 
   <div class="panel" data-aos="fade-up">
+    <h2>Delivered Orders — Write a Review ⭐</h2>
+    <% if (!delivered.length) { %><p class="muted">After your product is delivered, review option will appear here.</p><% } %>
+    <% delivered.forEach(o=>{ %>
+    <div class="order-card"><b>Order <%= o.billNo %></b> • <%= o.date %> <span class="badge">Delivered</span>
+      <% o.items.forEach(i=>{ %>
+      <div style="margin-top:12px"><b><%= i.name %></b>
+      <% if (reviewedIds.has(i.productId)) { %> <span class="badge">Reviewed ✓</span>
+      <% } else { %>
+      <form method="post" action="/product/<%= i.productId %>/review" style="margin-top:8px">
+        <select name="rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select>
+        <textarea name="text" rows="2" placeholder="Product peye kemon laglo? Review likhun..." required></textarea>
+        <button class="main-btn" type="submit">Submit Review</button>
+      </form><% } %></div>
+      <% }) %>
+    </div><% }) %>
+  </div>
+
+  <div class="panel" data-aos="fade-up">
     <h2>Pending Delivery Orders — Tracking</h2>
     <p class="muted">Only orders that have not been delivered yet are shown here.</p>
     <% if (!orders.length) { %>
