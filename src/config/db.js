@@ -32,7 +32,10 @@ const seed = () => ({
   settings: {
     shopName: 'INAAYA WORLD', tagline: 'Style for Every Generation',
     phone: '01729860253', phoneDisplay: '01729-860253', address: 'Dhaka, Bangladesh',
-    facebook: '#', youtube: '#', instagram: '#', tiktok: '#',
+    facebook: 'https://www.facebook.com/profile.php?id=61597306094466',
+    youtube: 'https://www.youtube.com/@inaayaworldbd',
+    instagram: 'https://www.instagram.com/inaayaworlds/',
+    tiktok: 'https://www.tiktok.com/@user6531658412426',
     deliveryInside: 80, deliveryOutside: 130,
     promo1Code: 'INAAYA10', promo1Percent: 10,
     promo2Code: 'FIRST50', promo2Amount: 50, metaPixelId: '', gaId: ''
@@ -45,6 +48,13 @@ function ensureCollections() {
   db.reviews = db.reviews || [];
   db.newsletter = db.newsletter || [];
   db.notifications = db.notifications || [];
+  // Fill real social links where the old placeholder '#' is still stored.
+  // A link the admin set in the dashboard is never overwritten.
+  const defaults = seed().settings;
+  db.settings = db.settings || defaults;
+  for (const key of ['facebook', 'youtube', 'instagram', 'tiktok']) {
+    if (!db.settings[key] || db.settings[key] === '#') db.settings[key] = defaults[key];
+  }
 }
 let db = seed();
 let persistImpl = () => {};
