@@ -6,6 +6,7 @@ import * as admin from '../controllers/adminController.js';
 import { googleStart, googleCallback } from '../controllers/googleAuthController.js';
 import { facebookStart, facebookCallback, instagramStart } from '../controllers/socialAuthController.js';
 import { requireLogin, requireAdmin } from '../middleware/auth.js';
+import { apiProducts, webhookVerify, webhookReceive } from '../controllers/botController.js';
 
 const r = Router();
 // Shop
@@ -19,6 +20,9 @@ r.get('/baby', babyPage);
 r.get('/terms', (req,res)=>res.render('policy',{kind:'terms'}));
 r.get('/privacy', (req,res)=>res.render('policy',{kind:'privacy'}));
 r.get('/wishlist', wishlistPage);
+r.get('/api/products', apiProducts);
+r.get('/webhook/meta', webhookVerify);
+r.post('/webhook/meta', webhookReceive);
 r.post('/wishlist/toggle', requireLogin, toggleWishlist);
 r.post('/product/:id/review', requireLogin, submitReview);
 r.post('/newsletter', subscribeNewsletter);
