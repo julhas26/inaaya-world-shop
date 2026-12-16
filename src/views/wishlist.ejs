@@ -3,13 +3,36 @@
 <section class="section">
   <p class="eyebrow center">Your Favourites</p>
   <h2>Wishlist</h2>
-  <p class="sub">Products you saved with the ♡ button</p>
+  <% if (accountWishlist) { %>
+  <p class="sub">Saved in your account — available on any device. Also shown on your <a href="/account">profile page</a>.</p>
+  <% if (!accountWishlist.length) { %>
+  <div class="empty-state">
+    <p class="empty-title">Your wishlist is empty</p>
+    <p>Tap the ♡ on any product to save it here.</p>
+    <a class="btn ghost" href="/shop">Browse Products</a>
+  </div>
+  <% } else { %>
+  <div class="grid">
+    <% accountWishlist.forEach(p=>{ %>
+    <div>
+      <%- include('partials/product-card',{p}) %>
+      <form method="post" action="/wishlist/toggle" style="margin-top:8px">
+        <input type="hidden" name="id" value="<%= p.id %>">
+        <button class="add ghost-add" type="submit" style="width:100%">Remove from Wishlist</button>
+      </form>
+    </div>
+    <% }) %>
+  </div>
+  <% } %>
+  <% } else { %>
+  <p class="sub">Products you saved with the ♡ button. <a href="/auth?tab=reg&next=/wishlist">Create an account</a> to keep your wishlist on any device.</p>
   <div class="grid" id="wishlistGrid"></div>
   <div class="empty-state" id="wishlistEmpty" hidden>
     <p class="empty-title">Your wishlist is empty</p>
     <p>Tap the ♡ on any product to save it here.</p>
     <a class="btn ghost" href="/shop">Browse Products</a>
   </div>
+  <% } %>
 </section>
 <%- include('partials/cart-drawer') %>
 <%- include('partials/footer') %>
