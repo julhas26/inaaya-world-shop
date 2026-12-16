@@ -64,6 +64,7 @@
         <p class="muted">Admin will see your custom size in the order. Price will be confirmed on WhatsApp.</p>
       </div>
       <% } %>
+      <% if (!product.demo && product.stock !== null) { %><p class="muted"><b><%= product.stock>0 ? "In Stock: "+product.stock+" pcs" : "Stock Out" %></b></p><% } %>
       <label class="opt-label">Quantity</label>
       <div class="qty-picker">
         <button type="button" onclick="chgPickQty(-1)">−</button>
