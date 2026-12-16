@@ -3,7 +3,7 @@ import { Order } from '../models/Order.js';
 import { getDB, saveDB } from '../config/db.js';
 
 export const checkout = (req, res) => {
-  const { items, zone, promo, name, phone, address, paymentMethod, trxId, note } = req.body;
+  const { items, zone, promo, name, phone, address, paymentMethod, trxId, note, senderNumber } = req.body;
   let cart = [];
   try { cart = JSON.parse(items || '[]'); } catch { cart = []; }
   if (!cart.length) return res.redirect('/shop');
@@ -39,7 +39,7 @@ export const checkout = (req, res) => {
     total: subtotal + delivery - discount,
     status: 'Pending',
     paymentMethod: paymentMethod || 'Delivery Charge Advance + Cash on Delivery',
-    trxId: String(trxId).trim(),
+    trxId: String(trxId).trim(), senderNumber: String(senderNumber||'').trim(),
     paymentStatus: 'Payment Pending Verification'
   });
   saveDB();
