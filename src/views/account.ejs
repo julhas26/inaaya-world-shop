@@ -2,17 +2,8 @@
 <%- include('partials/header') %>
 <div class="wrap account-wrap">
   <div class="page-head"><img src="/images/logo.png" alt=""><div>
-    <h1>My Account <a href="/logout" style="font-size:15px;background:#b00020;color:#fff;padding:6px 14px;border-radius:20px;text-decoration:none;vertical-align:middle">Logout</a></h1>
+    <h1>My Account <a href="/logout" style="font-size:15px;background:#b00020;color:#fff;padding:6px 14px;border-radius:20px;text-decoration:none;vertical-align:middle">Logout</a> <button onclick="document.getElementById('panel-edit').hidden=false;document.getElementById('panel-edit').scrollIntoView()" style="font-size:15px;background:var(--plum);color:#fff;padding:6px 14px;border-radius:20px;border:0;cursor:pointer">✏️ Edit Profile</button></h1>
   </div></div>
-<div class="panel" style="display:flex;flex-wrap:wrap;gap:10px">
-<button class="act b1" onclick="showPanel('wishlist')">♡ Wishlist</button>
-<button class="act b1" onclick="showPanel('tracking')">🚚 Tracking</button>
-<button class="act b1" onclick="showPanel('notification')">🔔 Notification</button>
-<button class="act b1" onclick="showPanel('review')">⭐ Review</button>
-<button class="act b2" onclick="document.getElementById('panel-edit').hidden=false;document.getElementById('panel-edit').scrollIntoView()">✏️ Edit Profile</button>
-<a class="act b4" href="/logout" style="text-decoration:none">Logout</a>
-</div>
-<script>function showPanel(n){var els=document.querySelectorAll('h2[data-panel="'+n+'"]');if(n==='notification'){document.getElementById('panel-notification').scrollIntoView();return}if(els.length)els[0].closest('.panel').scrollIntoView()}</script>
   <div class="panel" id="panel-notification" data-aos="fade-up">
     <h2>Notifications <% const unread=notifications.filter(n=>!n.read&&n.phone===user.phone).length; if(unread){ %><span class="badge st-Dispatched"><%= unread %> new</span><% } %></h2>
     <% if (!notifications.length) { %><p class="muted">No notifications yet</p><% } %>
