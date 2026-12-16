@@ -11,9 +11,9 @@ export const register = (req, res) => {
   const { name, phone, email, address, password, next } = req.body;
   const em = String(email || '').trim().toLowerCase();
   if (!name || !phone || !em || !password)
-    return res.render('auth', { next, error: 'Sob field puron koro', tab: 'reg' });
+    return res.render('auth', { next, error: 'Please fill in all fields', tab: 'reg' });
   if (User.exists(phone.trim(), em))
-    return res.render('auth', { next, error: 'Ei phone/Gmail diye already account ache — Login koro', tab: 'reg' });
+    return res.render('auth', { next, error: 'An account already exists with this phone/Gmail — please log in', tab: 'reg' });
   const user = User.create({ name: name.trim(), phone: phone.trim(), email: em, address: (address || '').trim(), password });
   req.session.user = sessionUser(user);
   res.redirect(next || '/account');
@@ -22,8 +22,10 @@ export const register = (req, res) => {
 export const login = (req, res) => {
   const { loginId, password, next } = req.body;
   const user = User.findByLogin(loginId || '');
-  if (!user || !User.checkPassword(user, password || ''))
-    return res.render('auth', { next, error: 'Phone/Gmail ba password bhul', tab: 'login' });
+  if (!user)
+    return res.render('auth', { next, error: 'Account not found — no account exists with this phone/Gmail. Please register first.', tab: 'login' });
+  if (!User.checkPassword(user, password || ''))
+    return res.render('auth', { next, error: 'Wrong password — please try again, or use Forgot Password.', tab: 'login' });
   req.session.user = sessionUser(user);
   res.redirect(user.role === 'admin' && (!next || next === '/account') ? '/admin' : (next || '/account'));
 };
@@ -68,14 +70,16 @@ export const requestReset = (req,res)=>{
     user.resetCode=String(Math.floor(100000+Math.random()*900000));
     user.resetExpiry=Date.now()+30*60*1000; saveDB();
   }
-  res.render('forgot',{error:null,msg:'Jodi account thake, reset code toiri hoyeche. Code pete amader WhatsApp e message koro: 01729-860253. Code 30 minute valid.'});
+  if(!user||user.role==='admin')
+    return res.render('forgot',{error:'Account not found — no account exists with this phone/Gmail. Please register first.',msg:null});
+  res.render('forgot',{error:null,msg:'Your reset code has been created. Message us on WhatsApp to receive it: 01729-860253. The code is valid for 30 minutes.'});
 };
 export const resetPassword = (req,res)=>{
   const user=User.findByLogin(req.body.loginId||'');
   if(!user||!user.resetCode||user.resetCode!==String(req.body.code||'').trim()||Date.now()>user.resetExpiry)
-    return res.render('forgot',{error:'Code bhul ba expire hoye geche — abar code nao',msg:null});
+    return res.render('forgot',{error:'The code is incorrect or has expired — please request a new code',msg:null});
   if(!req.body.password||req.body.password.length<6)
-    return res.render('forgot',{error:'Password kompokkhe 6 character hote hobe',msg:null});
+    return res.render('forgot',{error:'Password must be at least 6 characters',msg:null});
   user.passHash=bcrypt.hashSync(req.body.password,10); user.resetCode=null; user.resetExpiry=null; saveDB();
   res.render('auth',{next:'/account',error:null,tab:'login'});
 };

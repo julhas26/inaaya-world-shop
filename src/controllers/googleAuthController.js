@@ -1,6 +1,6 @@
-// Google login (OAuth 2.0). Live hote hole hosting e env set korte hobe:
+// Google login (OAuth 2.0). To go live, set these env vars in hosting:
 // GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, BASE_URL (e.g. https://inaayaworld.com)
-// Google Cloud Console e redirect URI: <BASE_URL>/auth/google/callback
+// Redirect URI in Google Cloud Console: <BASE_URL>/auth/google/callback
 import { User } from '../models/User.js';
 import { getDB, saveDB, nextId } from '../config/db.js';
 
@@ -13,7 +13,7 @@ const cfg = () => ({
 export const googleStart = (req, res) => {
   const { id, base } = cfg();
   if (!id) return res.render('auth', { next: '/account', tab: 'login',
-    error: 'Google login ekhono setup hoyni — hosting e GOOGLE_CLIENT_ID set korlei live hobe. Ekhon phone/Gmail diye login koro.' });
+    error: 'Google login is not set up yet — it will go live once GOOGLE_CLIENT_ID is set in hosting. Please log in with your phone/Gmail for now.' });
   const params = new URLSearchParams({
     client_id: id, redirect_uri: base + '/auth/google/callback',
     response_type: 'code', scope: 'openid email profile', prompt: 'select_account'
@@ -42,6 +42,6 @@ export const googleCallback = async (req, res) => {
                          email: user.email, address: user.address, role: user.role };
     res.redirect('/account');
   } catch {
-    res.render('auth', { next: '/account', tab: 'login', error: 'Google login fail hoyeche, abar try koro' });
+    res.render('auth', { next: '/account', tab: 'login', error: 'Google login failed — please try again' });
   }
 };

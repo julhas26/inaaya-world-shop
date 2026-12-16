@@ -53,5 +53,5 @@ export const memo = (req, res) => {
 export const trackPage = (req, res) => res.render('track', { order: null, error: null });
 export const track = (req, res) => {
   const order = Order.findForTrack(req.body.q || '');
-  res.render('track', { order, error: order ? null : 'Order not found. Order ID / Phone check koro, ba call koro 01729-860253' });
+  res.render('track', { order, error: order ? null : 'Order not found. Please check your Order ID / phone number, or call 01729-860253' });
 };

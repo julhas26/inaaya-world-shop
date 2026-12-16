@@ -1,6 +1,6 @@
-// Facebook / Instagram login (Meta OAuth). Live hote hole hosting e env set korte hobe:
+// Facebook / Instagram login (Meta OAuth). To go live, set these env vars in hosting:
 // FACEBOOK_APP_ID, FACEBOOK_APP_SECRET, BASE_URL
-// Meta app e redirect URI: <BASE_URL>/auth/facebook/callback
+// Redirect URI in the Meta app: <BASE_URL>/auth/facebook/callback
 import { User } from '../models/User.js';
 import { getDB, saveDB, nextId } from '../config/db.js';
 
@@ -11,7 +11,7 @@ const cfg = () => ({
 });
 
 const notSetup = (res, name) => res.render('auth', { next: '/account', tab: 'login',
-  error: name + ' login ekhono setup hoyni — Meta app er ID/secret hosting e set korlei live hobe. Ekhon phone/Gmail diye login koro.' });
+  error: name + ' login is not set up yet — it will go live once the Meta app ID/secret is set in hosting. Please log in with your phone/Gmail for now.' });
 
 export const facebookStart = (req, res) => {
   const { id, base } = cfg();
@@ -49,6 +49,6 @@ export const facebookCallback = async (req, res) => {
                          email: user.email, address: user.address, role: user.role };
     res.redirect('/account');
   } catch {
-    res.render('auth', { next: '/account', tab: 'login', error: 'Facebook login fail hoyeche, abar try koro' });
+    res.render('auth', { next: '/account', tab: 'login', error: 'Facebook login failed — please try again' });
   }
 };
