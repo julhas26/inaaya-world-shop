@@ -21,15 +21,19 @@
     <h2>My Profile / Delivery Address</h2>
     <% if (typeof saved!=="undefined" && saved) { %><p style="background:#e6f7e6;border:1px solid #7bc47f;padding:10px 14px;border-radius:12px"><b>✓ Save successful!</b> Your profile/address has been saved.</p><% } %>
     <form method="post" action="/account/profile">
-      <label>Profile Photo</label>
-      <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
-        <% if (user.photo) { %><img src="<%= user.photo %>" alt="" style="width:72px;height:72px;border-radius:50%;object-fit:cover;cursor:pointer" onclick="this.closest('form').querySelector('input[type=file]').click()"><% } %>
-        <label style="cursor:pointer"><span class="muted">Click the photo to change your profile picture</span><input type="file" accept="image/*" onchange="pickPhoto(this)" style="display:block;margin-top:6px"></label>
+      <div style="margin-bottom:14px">
+        <label style="display:inline-block;cursor:pointer;text-align:center">
+          <% if (user.photo) { %><img id="avatarPreview" src="<%= user.photo %>" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;display:block"><% } else { %><span id="avatarPreview" style="width:96px;height:96px;border-radius:50%;background:var(--plum);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800"><%= (user.name||'U').trim()[0].toUpperCase() %></span><% } %>
+          <span style="display:block;margin-top:6px;font-weight:700;color:var(--plum)">Upload</span>
+          <input type="file" accept="image/*" onchange="pickPhoto(this)" style="display:none">
+        </label>
       </div>
       <input type="hidden" name="photo" id="photoField">
-      <script>function pickPhoto(inp){var f=inp.files[0];if(!f)return;var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');var s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);document.getElementById('photoField').value=c.toDataURL('image/jpeg',0.82)};img.src=URL.createObjectURL(f)}</script>
+      <script>function pickPhoto(inp){var f=inp.files[0];if(!f)return;var img=new Image();img.onload=function(){var c=document.createElement('canvas');c.width=c.height=160;var x=c.getContext('2d');var s=Math.min(img.width,img.height);x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,160,160);var d=c.toDataURL('image/jpeg',0.82);document.getElementById('photoField').value=d;var ap=document.getElementById('avatarPreview');if(ap.tagName==='IMG')ap.src=d;else{var im=document.createElement('img');im.id='avatarPreview';im.src=d;im.style.cssText='width:96px;height:96px;border-radius:50%;object-fit:cover;display:block';ap.replaceWith(im)}};img.src=URL.createObjectURL(f)}</script>
       <label>Name</label><input name="name" value="<%= user.name %>">
       <label>Phone</label><input name="phone" value="<%= user.phone %>">
+      <label>Gmail / Email</label><input name="email" value="<%= user.email||'' %>">
+      <label>New Password (only if you want to change)</label><input name="newPassword" type="password" placeholder="Leave blank to keep current password">
       <label>Delivery Address</label><textarea name="address" rows="2"><%= user.address||'' %></textarea>
       <button class="main-btn" type="submit">Save Profile</button>
     </form>
