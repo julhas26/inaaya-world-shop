@@ -49,7 +49,7 @@ export const dashboard = (req, res) => {
     reviews: (getDB().reviews || []).slice().reverse()
       .map(r => ({ ...r, productName: (Product.findById(r.productId) || {}).name || '(deleted product)' })),
     newsletter: (getDB().newsletter || []).slice().reverse(),
-    customers: User.all().filter(u => u.role !== 'admin')
+    customers: User.all().filter(u => u.role !== 'admin').map(c => ({ ...c, wishlistNames: (c.wishlist || []).map(id => Product.findById(id)?.name).filter(Boolean) }))
   });
 };
 
