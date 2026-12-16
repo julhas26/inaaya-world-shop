@@ -120,6 +120,11 @@ function ensureCollections() {
   }
 }
 let db = seed();
+// Owner test: 2 saree demos made cart-able (9001, 9002)
+if (!db.settings.allCartTestV1) {
+  db.products.forEach(p => { if (p.demo) { p.demo = false; p.stock = 10; } });
+  db.settings.allCartTestV1 = true;
+}
 let persistImpl = () => {};
 let saveTimer = null;
 
