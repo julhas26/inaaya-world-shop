@@ -147,7 +147,15 @@ export const toggleWishlist = (req, res) => {
   } else {
     const id = valid(req.body.id ?? req.body.productId);
     if (!id) return res.status(404).json({ error: 'Product not found' });
-    me.wishlist = me.wishlist.includes(id) ? me.wishlist.filter(x => x !== id) : [...me.wishlist, id];
+    const adding = !me.wishlist.includes(id);
+    me.wishlist = adding ? [...me.wishlist, id] : me.wishlist.filter(x => x !== id);
+    if (adding) {
+      const prod = Product.findById(id);
+      getDB().notifications = getDB().notifications || [];
+      getDB().notifications.push({ id: Date.now(), phone: '01729860253', title: '♡ Wishlist Alert',
+        message: `${me.name} (${me.phone || me.email}) wishlist-e rekheche: ${prod?.name} ৳${prod?.price}`,
+        date: new Date().toLocaleString('en-GB'), read: false, productId: id });
+    }
   }
   saveDB();
   if ((req.headers.accept || '').includes('application/json'))
