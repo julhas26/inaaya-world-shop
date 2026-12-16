@@ -4,7 +4,16 @@
   <div class="page-head"><img src="/images/logo.png" alt=""><div>
     <h1>My Account</h1><p class="muted"><%= user.name %> • <%= user.phone %> • <%= user.email %></p>
   </div></div>
-  <div class="panel" data-aos="fade-up">
+<div class="panel" style="display:flex;flex-wrap:wrap;gap:10px">
+<button class="act b1" onclick="showPanel('wishlist')">♡ Wishlist</button>
+<button class="act b1" onclick="showPanel('tracking')">🚚 Tracking</button>
+<button class="act b1" onclick="showPanel('notification')">🔔 Notification</button>
+<button class="act b1" onclick="showPanel('review')">⭐ Review</button>
+<button class="act b2" onclick="document.getElementById('panel-edit').hidden=false;document.getElementById('panel-edit').scrollIntoView()">✏️ Edit Profile</button>
+<a class="act b4" href="/auth/logout" style="text-decoration:none">Logout</a>
+</div>
+<script>function showPanel(n){var els=document.querySelectorAll('h2[data-panel="'+n+'"]');if(n==='notification'){document.getElementById('panel-notification').scrollIntoView();return}if(els.length)els[0].closest('.panel').scrollIntoView()}</script>
+  <div class="panel" id="panel-notification" data-aos="fade-up">
     <h2>Notifications <% const unread=notifications.filter(n=>!n.read&&n.phone===user.phone).length; if(unread){ %><span class="badge st-Dispatched"><%= unread %> new</span><% } %></h2>
     <% if (!notifications.length) { %><p class="muted">No notifications yet</p><% } %>
     <% notifications.forEach(n=>{ %>
@@ -17,7 +26,7 @@
     <% if (unread) { %><form method="post" action="/account/notifications/read" style="margin-top:14px"><button class="act b1">Mark All as Read</button></form><% } %>
   </div>
 
-  <div class="panel" data-aos="fade-up">
+  <div class="panel" id="panel-edit" hidden data-aos="fade-up">
     <h2>My Profile / Delivery Address</h2>
     <% if (typeof saved!=="undefined" && saved) { %><p style="background:#e6f7e6;border:1px solid #7bc47f;padding:10px 14px;border-radius:12px"><b>✓ Save successful!</b> Your profile/address has been saved.</p><% } %>
     <form method="post" action="/account/profile">
