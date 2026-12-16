@@ -76,8 +76,8 @@
           <label>Colours (comma-separated)<input name="colours" value="<%= (p.colours||[]).join(', ') %>" placeholder="Maroon, Cream"></label>
           <label>Kids ages (comma-separated)<input name="ages" value="<%= (p.ages||[]).join(', ') %>" placeholder="2-3Y, 4-5Y"></label>
         </div>
-        <label style="font-size:12px;font-weight:700;color:#97798a">Gallery image URLs (one link per line)</label>
-        <textarea name="images" rows="3" placeholder="https://…/photo1.jpg"><%= (p.images||[]).join('\n') %></textarea>
+        <label style="font-size:12px;font-weight:700;color:#97798a">Product Images — 6 slots (link or upload)</label>
+        <textarea name="images" rows="6" placeholder="Image 1 link&#10;Image 2 link&#10;Image 3 link&#10;Image 4 link&#10;Image 5 link&#10;Image 6 link"><%= (p.images||[]).join('\n') %></textarea>
         <input type="file" accept="image/*" multiple onchange="uploadImgs(this)">
         <small class="muted">Select photos from your phone gallery — they upload automatically (up to 6 images)</small>
         <label style="font-size:12px;font-weight:700;color:#97798a">Description</label>
