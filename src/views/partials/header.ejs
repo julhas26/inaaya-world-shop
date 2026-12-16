@@ -11,7 +11,6 @@
     <a href="#contact">Contact</a>
     <% if (user) { %>
       <a href="<%= user.role==='admin'?'/admin':'/account' %>" class="profile-link"><% if (user.photo) { %><img class="profile-photo" src="<%= user.photo %>" alt=""><% } else { %><span class="profile-icon"><%= (user.name||'U').trim()[0].toUpperCase() %></span><% } %></a>
-      <a href="/logout">Logout</a>
     <% } else { %>
       <a href="/auth?tab=login">Login</a>
       <a href="/auth?tab=reg">Sign Up</a>
