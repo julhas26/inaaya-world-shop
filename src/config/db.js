@@ -39,7 +39,7 @@ const seed = () => ({
     tiktok: 'https://www.tiktok.com/@user6531658412426',
     deliveryInside: 80, deliveryOutside: 130,
     promo1Code: 'INAAYA10', promo1Percent: 10,
-    promo2Code: 'FIRST50', promo2Amount: 50, metaPixelId: '', gaId: ''
+    promo2Code: 'FIRST50', promo2Amount: 50, promo3Code: 'ONLINE5', promo3Percent: 5, metaPixelId: '', gaId: ''
   }
 });
 
@@ -93,6 +93,7 @@ function ensureCollections() {
   for (const key of ['facebook', 'youtube', 'instagram', 'tiktok', 'telegram']) {
     if (!db.settings[key] || db.settings[key] === '#') db.settings[key] = defaults[key];
   }
+  if (!db.settings.promo3Code) { db.settings.promo3Code='ONLINE5'; db.settings.promo3Percent=5; }
   if (!db.settings.demoSeededV1) {
     const have = new Set(db.products.map(p => p.id));
     for (const p of DEMO_PRODUCTS) if (!have.has(p.id)) db.products.push(p);
