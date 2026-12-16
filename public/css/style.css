@@ -326,3 +326,7 @@ body{overflow-x:hidden}
 .profile-photo{width:30px;height:30px;border-radius:50%;object-fit:cover}
 
 .drawer{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+#wishlistGrid .card{overflow:hidden;word-break:break-word}
+#wishlistGrid .card h3{font-size:16px;line-height:1.35}
+#wishlistGrid .card .add{width:100%;white-space:normal}
