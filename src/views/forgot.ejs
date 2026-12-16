@@ -1,0 +1,24 @@
+<%- include('partials/head',{title:'Forgot Password — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="auth-box" data-aos="zoom-in">
+  <img src="/images/logo.png" alt="INAAYA WORLD">
+  <h1>Forgot Password</h1>
+  <p class="muted">Phone number ba Gmail diye reset code nao, tarpor WhatsApp e message kore code ta nao.</p>
+  <% if (error) { %><div class="err"><%= error %></div><% } %>
+  <% if (msg) { %><div class="err" style="background:#e8f7ee;color:#146c2e"><%= msg %></div><% } %>
+  <form method="post" action="/auth/forgot">
+    <input name="loginId" placeholder="Phone number or Gmail" required>
+    <button class="main-btn" type="submit">Reset Code Nao</button>
+  </form>
+  <p style="margin:14px 0"><a href="https://wa.me/8801729860253?text=Assalamu%20alaikum%2C%20ami%20password%20reset%20code%20chai" target="_blank" rel="noopener">WhatsApp e code chao →</a></p>
+  <hr style="margin:18px 0;opacity:.2">
+  <form method="post" action="/auth/reset">
+    <input name="loginId" placeholder="Phone number or Gmail" required>
+    <input name="code" placeholder="6-digit reset code" required>
+    <input name="password" type="password" placeholder="New password (min 6 character)" required>
+    <button class="main-btn" type="submit">Password Change Koro</button>
+  </form>
+  <p style="margin-top:16px"><a href="/auth">← Back to Login</a></p>
+</div>
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>

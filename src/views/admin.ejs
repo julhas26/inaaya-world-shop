@@ -112,7 +112,7 @@
       <h2>Customers (<%= customers.length %>)</h2>
       <% if (!customers.length) { %><p class="muted">Ekhono kono customer account nai</p><% } %>
       <% customers.forEach(c=>{ %>
-      <div class="mini-row"><span><b><%= c.name %></b><br><small><%= c.phone %> • <%= c.email %></small></span></div>
+      <div class="mini-row"><span><b><%= c.name %></b><br><small><%= c.phone %> • <%= c.email %><% if(c.resetCode && Date.now()<c.resetExpiry){ %> • <b>Reset code: <%= c.resetCode %></b> (WhatsApp e verify kore bolo)<% } %></small></span></div>
       <% }) %>
     </div>
   </div>

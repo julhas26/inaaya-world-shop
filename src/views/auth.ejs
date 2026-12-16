@@ -13,6 +13,7 @@
     <input name="loginId" placeholder="Phone number or Gmail" required>
     <input name="password" type="password" placeholder="Password" required>
     <button class="main-btn" type="submit">Login &amp; Continue</button>
+    <p style="text-align:right;margin-top:8px"><a href="/auth/forgot">Forgot password?</a></p>
   </form>
   <form id="regForm" method="post" action="/auth/register" style="display:<%= tab==='reg'?'block':'none' %>">
     <input type="hidden" name="next" value="<%= next %>">
