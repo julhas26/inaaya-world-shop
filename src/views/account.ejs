@@ -22,9 +22,9 @@
     <% if (typeof saved!=="undefined" && saved) { %><p style="background:#e6f7e6;border:1px solid #7bc47f;padding:10px 14px;border-radius:12px"><b>✓ Save successful!</b> Your profile/address has been saved.</p><% } %>
     <form method="post" action="/account/profile">
       <div style="margin-bottom:14px">
-        <label style="display:inline-block;cursor:pointer;text-align:center">
+        <label style="display:inline-block;cursor:pointer;text-align:center;position:relative" title="Upload profile picture">
           <% if (user.photo) { %><img id="avatarPreview" src="<%= user.photo %>" alt="" style="width:96px;height:96px;border-radius:50%;object-fit:cover;display:block"><% } else { %><span id="avatarPreview" style="width:96px;height:96px;border-radius:50%;background:var(--plum);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:800"><%= (user.name||'U').trim()[0].toUpperCase() %></span><% } %>
-          <span style="display:block;margin-top:6px;font-weight:700;color:var(--plum)">Upload</span>
+          <span style="position:absolute;right:-4px;bottom:2px;background:#fff;border:1px solid #ddd;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 2px 8px rgba(0,0,0,.18)">✏️</span>
           <input type="file" accept="image/*" onchange="pickPhoto(this)" style="display:none">
         </label>
       </div>
