@@ -126,6 +126,7 @@ async function postWish(body) {
   if (!r.ok) throw new Error('wishlist failed');
   return (await r.json()).wishlist || [];
 }
+function showToast(msg){var d=document.createElement('div');d.textContent=msg;d.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2a0a1e;color:#f6e7c8;padding:12px 22px;border-radius:999px;font-weight:700;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.3)';document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}
 async function toggleWish(id, btn) {
   id = Number(id);
   if (!window.LOGGED_IN) {
@@ -136,7 +137,8 @@ async function toggleWish(id, btn) {
   try {
     serverWish = await postWish({ id });
     renderWishState(); renderWishlist();
-  } catch { /* keep current state on failure */ }
+    showToast(serverWish.includes(id) ? '♥ Added to Wishlist' : 'Removed from Wishlist');
+  } catch { showToast('Please try again'); }
 }
 async function initWishlist() {
   if (window.LOGGED_IN) {
@@ -157,7 +159,7 @@ function renderWishState() {
   if (badge) { badge.textContent = wish.length; badge.hidden = !wish.length; }
   document.querySelectorAll('.wish-btn').forEach(b => {
     const m = /toggleWish\((\d+)/.exec(b.getAttribute('onclick') || '');
-    if (m) b.classList.toggle('on', wish.includes(Number(m[1])));
+    if (m) { var on = wish.includes(Number(m[1])); b.classList.toggle('on', on); if (b.textContent.includes('♡') || b.textContent.includes('♥')) b.textContent = b.textContent.replace(/[♡♥]/, on ? '♥' : '♡'); }
   });
 }
 function renderWishlist() {
