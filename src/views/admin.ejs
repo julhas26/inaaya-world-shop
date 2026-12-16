@@ -84,13 +84,13 @@
           <label><input type="checkbox" name="isNew" <%= p.isNew?'checked':'' %>> New Arrival</label>
           <label><input type="checkbox" name="trending" <%= p.trending?'checked':'' %>> Trending</label>
           <label><input type="checkbox" name="bestSeller" <%= p.bestSeller?'checked':'' %>> Best Seller</label>
-          <% if (p.id) { %><label><input type="checkbox" name="demo" <%= p.demo?'checked':'' %>> Demo (hidden from storefront)</label><% } %>
+          <% if (p.id) { %><label><input type="checkbox" name="demo" <%= p.demo?'checked':'' %>> Demo (shown badged, not orderable)</label><% } %>
         </div>
       <% } %>
       <% products.forEach(p=>{ %>
       <details class="admin-product">
         <summary><%= p.name %> — ৳<%= p.price %> <small class="muted">(<%= p.cat %> • <%= p.sku %>)</small>
-          <% if (p.demo) { %><span class="demo-badge">DEMO — hidden</span><% } %>
+          <% if (p.demo) { %><span class="demo-badge">DEMO — badged, not orderable</span><% } %>
           <% if (p.stock!==null && p.stock<=0) { %><span class="demo-badge">OUT OF STOCK</span><% } %>
         </summary>
         <form method="post" action="/admin/product/<%= p.id %>/edit">
