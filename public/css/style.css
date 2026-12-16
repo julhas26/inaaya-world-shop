@@ -384,3 +384,9 @@ body{background:linear-gradient(180deg,#fff7fa,#fff)}
 
 .drawer-head{color:#fff}
 .drawer-head h3{color:#fff}
+
+.drawer{background:#ffffff;border-radius:24px 0 0 24px}
+.drawer-head{background:#ffffff;color:#2a0a1e;border-bottom:1px solid #f0e2ea}
+.drawer-head h3{color:#2a0a1e}
+.item{background:#ffffff;border:1px solid #f0e2ea;border-radius:18px;box-shadow:0 8px 24px rgba(42,10,30,.06)}
+.checkout{background:#2a0a1e;color:#e8c87a;border-radius:16px}
