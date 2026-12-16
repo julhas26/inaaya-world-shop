@@ -10,7 +10,7 @@
     <a href="/track">Track Order</a>
     <a href="#contact">Contact</a>
     <% if (user) { %>
-      <a href="<%= user.role==='admin'?'/admin':'/account' %>"><%= user.role==='admin'?'Admin Dashboard':'My Account ('+user.name.split(' ')[0]+')' %></a>
+      <a href="<%= user.role==='admin'?'/admin':'/account' %>" class="profile-link"><% if (user.photo) { %><img class="profile-photo" src="<%= user.photo %>" alt=""><% } else { %><span class="profile-icon"><%= (user.name||'U').trim()[0].toUpperCase() %></span><% } %><%= user.role==='admin'?'Admin':'My Account ('+user.name.split(' ')[0]+')' %></a>
       <a href="/logout">Logout</a>
     <% } else { %>
       <a href="/auth?tab=login">Login</a>
