@@ -1,63 +1,149 @@
-// Animations: AOS scroll reveal + GSAP hero
-if (window.AOS) AOS.init({ duration: 750, once: true, easing: 'ease-out-cubic' });
-if (window.gsap) {
-  gsap.from('.gs-reveal', { y: 44, opacity: 0, duration: 1, stagger: 0.16, ease: 'power3.out' });
-  gsap.to('.gs-float', { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-}
+// INAAYA WORLD storefront JS — cart, wishlist, product options.
+// Settled rule: Add to Cart while logged out goes STRAIGHT to the Sign Up page
+// (no popup); the chosen product is added automatically after login.
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.AOS) AOS.init({ duration: 750, once: true, easing: 'ease-out-cubic' });
+  if (window.gsap) {
+    gsap.from('.gs-reveal', { y: 44, opacity: 0, duration: 1, stagger: 0.16, ease: 'power3.out' });
+    gsap.to('.gs-float', { y: -12, duration: 2.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  }
+  initCart(); renderWishState(); renderWishlist();
+});
 
-// Cart
-let cart = JSON.parse(localStorage.getItem('inaaya_cart') || '{}');
-function saveCart(){ localStorage.setItem('inaaya_cart', JSON.stringify(cart)); }
-function toggleCart(){ document.getElementById('drawer')?.classList.toggle('open'); }
-function addToCart(id){
-  if (!window.LOGGED_IN) {
-    localStorage.setItem('inaaya_pending_product', id);
-    location.href = '/auth?tab=reg&next=' + encodeURIComponent('/?cart=open');
-    return;
-  }
-  cart[id] = (cart[id] || 0) + 1; saveCart(); renderCart();
-  document.getElementById('drawer').classList.add('open');
+// Cart lines: [{id, qty, size, colour, age}] (migrates the old {id:qty} format)
+let cart = [];
+try {
+  const raw = JSON.parse(localStorage.getItem('inaaya_cart') || '[]');
+  cart = Array.isArray(raw) ? raw
+    : Object.keys(raw).map(id => ({ id: Number(id), qty: raw[id], size: '', colour: '', age: '' }));
+} catch { cart = []; }
+const saveCart = () => localStorage.setItem('inaaya_cart', JSON.stringify(cart));
+const productById = (id) => (window.PRODUCTS || []).find(p => p.id == id);
+function toggleCart() { document.getElementById('drawer')?.classList.toggle('open'); }
+
+function requireLoginFor(id, opts) {
+  localStorage.setItem('inaaya_pending_product', JSON.stringify({ id, ...opts }));
+  location.href = '/auth?tab=reg&next=' + encodeURIComponent('/?cart=open');
 }
-function chgQty(id, d){ cart[id] += d; if (cart[id] <= 0) delete cart[id]; saveCart(); renderCart(); }
-function renderCart(){
+function addLine(id, opts = {}) {
+  const qty = Math.max(1, Number(opts.qty) || 1);
+  const key = l => [l.id, l.size || '', l.colour || '', l.age || ''].join('|');
+  const line = { id: Number(id), qty, size: opts.size || '', colour: opts.colour || '', age: opts.age || '' };
+  const existing = cart.find(l => key(l) === key(line));
+  if (existing) existing.qty += qty; else cart.push(line);
+  saveCart(); renderCart();
+}
+function addToCart(id, opts = {}) {
+  if (!window.LOGGED_IN) return requireLoginFor(id, opts);
+  addLine(id, opts);
+  document.getElementById('drawer')?.classList.add('open');
+}
+function buyNow(id) {
+  const opts = pickedOptions();
+  if (!window.LOGGED_IN) return requireLoginFor(id, opts);
+  addLine(id, opts);
+  document.getElementById('drawer')?.classList.add('open');
+  document.querySelector('#drawer input[name="name"]')?.focus();
+}
+// Product page option pickers
+function pickOpt(btn) {
+  btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+function pickedOptions() {
+  const val = (rowId) => document.querySelector('#' + rowId + ' .opt.on')?.dataset.value || '';
+  return { size: val('sizeRow'), colour: val('colourRow'), age: val('ageRow'),
+           qty: Math.max(1, Number(document.getElementById('pickQty')?.value) || 1) };
+}
+function chgPickQty(d) {
+  const input = document.getElementById('pickQty'); if (!input) return;
+  input.value = Math.max(1, (Number(input.value) || 1) + d);
+}
+function addPicked(id) { addToCart(id, pickedOptions()); }
+
+function chgQty(index, d) {
+  cart[index].qty += d;
+  if (cart[index].qty <= 0) cart.splice(index, 1);
+  saveCart(); renderCart();
+}
+function renderCart() {
+  const count = cart.reduce((s, l) => s + l.qty, 0);
+  const badge = document.getElementById('cartCount');
+  if (badge) badge.textContent = count;
   const box = document.getElementById('cartItems'); if (!box) return;
-  let count = 0, sub = 0, html = '';
-  for (const id in cart) {
-    const p = window.PRODUCTS.find(x => x.id == id), q = cart[id];
-    count += q; sub += p.price * q;
-    html += `<div class="item"><div><b>${p.name}</b><br>৳${p.price} × ${q} = <b>৳${p.price*q}</b></div>
-      <div class="qty"><button type="button" onclick="chgQty(${id},-1)">−</button> ${q}
-      <button type="button" onclick="chgQty(${id},1)">+</button></div></div>`;
-  }
+  let sub = 0, html = '';
+  cart.forEach((l, i) => {
+    const p = productById(l.id); if (!p) return;
+    sub += p.price * l.qty;
+    const variant = [l.size, l.colour, l.age].filter(Boolean).join(' / ');
+    html += `<div class="item"><div><b>${p.name}</b>${variant ? `<br><small>${variant}</small>` : ''}<br>৳${p.price} × ${l.qty} = <b>৳${p.price * l.qty}</b></div>
+      <div class="qty"><button type="button" onclick="chgQty(${i},-1)">−</button> ${l.qty}
+      <button type="button" onclick="chgQty(${i},1)">+</button></div></div>`;
+  });
   box.innerHTML = html || '<p>Cart is empty.</p>';
-  const delivery = +document.getElementById('zone').value;
-  const code = document.getElementById('promo').value.trim().toUpperCase();
-  let discount = 0;
+  const zone = document.getElementById('zone');
+  const delivery = zone ? Number(zone.value) : 0;
+  const code = (document.getElementById('promo')?.value || '').trim().toUpperCase();
   const st = window.SETTINGS || {};
+  let discount = 0;
   if (code && code === st.promo1Code) discount = Math.round(sub * (st.promo1Percent || 0) / 100);
   else if (code && code === st.promo2Code) discount = Math.min(st.promo2Amount || 0, sub);
-  document.getElementById('cartCount').textContent = count;
-  document.getElementById('subTotal').textContent = '৳' + sub;
-  document.getElementById('delCharge').textContent = '৳' + delivery;
-  document.getElementById('disAmt').textContent = '−৳' + discount;
-  document.getElementById('grandTotal').textContent = '৳' + (sub + delivery - discount);
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('subTotal', '৳' + sub); set('delCharge', '৳' + delivery);
+  set('disAmt', '−৳' + discount); set('grandTotal', '৳' + (sub + delivery - discount));
 }
-function prepareCheckout(){
-  const items = Object.keys(cart).map(id => ({ id: Number(id), qty: cart[id] }));
-  if (!items.length) { alert('Cart is empty'); return false; }
-  document.getElementById('itemsField').value = JSON.stringify(items);
+function prepareCheckout() {
+  if (!cart.length) { alert('Cart is empty'); return false; }
+  document.getElementById('itemsField').value = JSON.stringify(cart);
   return true;
 }
-if (document.getElementById('cartItems')) {
+function initCart() {
   const pending = localStorage.getItem('inaaya_pending_product');
   if (window.LOGGED_IN && pending) {
     localStorage.removeItem('inaaya_pending_product');
-    cart[pending] = (cart[pending] || 0) + 1; saveCart();
+    try {
+      const p = JSON.parse(pending);
+      if (typeof p === 'object' && p.id) addLine(p.id, p); else addLine(Number(pending), {});
+    } catch { addLine(Number(pending), {}); }
   }
   renderCart();
-  if (new URLSearchParams(location.search).get('cart') === 'open' && Object.keys(cart).length)
-    document.getElementById('drawer').classList.add('open');
+  if (new URLSearchParams(location.search).get('cart') === 'open' && cart.length)
+    document.getElementById('drawer')?.classList.add('open');
 }
 
-// PWA: service worker + install button
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
+// Wishlist (localStorage)
+const getWish = () => { try { return JSON.parse(localStorage.getItem('inaaya_wishlist') || '[]'); } catch { return []; } };
+function toggleWish(id, btn) {
+  let wish = getWish();
+  wish = wish.includes(id) ? wish.filter(x => x !== id) : [...wish, id];
+  localStorage.setItem('inaaya_wishlist', JSON.stringify(wish));
+  renderWishState(); renderWishlist();
+}
+function renderWishState() {
+  const wish = getWish();
+  const badge = document.getElementById('wishCount');
+  if (badge) { badge.textContent = wish.length; badge.hidden = !wish.length; }
+  document.querySelectorAll('.wish-btn').forEach(b => {
+    const m = /toggleWish\((\d+)/.exec(b.getAttribute('onclick') || '');
+    if (m) b.classList.toggle('on', wish.includes(Number(m[1])));
+  });
+}
+function renderWishlist() {
+  const grid = document.getElementById('wishlistGrid'); if (!grid) return;
+  const wish = getWish().map(productById).filter(Boolean);
+  document.getElementById('wishlistEmpty').hidden = wish.length > 0;
+  grid.innerHTML = wish.map(p => `
+    <div class="card">
+      <a href="/product/${p.id}">${p.images && p.images.length
+        ? `<img class="thumb-img" src="${p.images[0]}" alt="${p.name}" loading="lazy">`
+        : `<div class="thumb" style="background:linear-gradient(135deg,${p.c1},${p.c2})"><span>${p.cat}</span></div>`}</a>
+      <div class="body"><h3><a href="/product/${p.id}">${p.name}</a></h3>
+      <div class="catname">${p.cat}</div>
+      <div class="price">৳${p.price}${p.old > p.price ? `<s>৳${p.old}</s>` : ''}</div>
+      <button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+      <button class="add ghost-add" onclick="toggleWish(${p.id},this)">Remove from Wishlist</button></div>
+    </div>`).join('');
+}
+
+// PWA service worker (no install-app button, per owner's instruction)
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
