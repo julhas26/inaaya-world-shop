@@ -303,3 +303,9 @@ body{background:linear-gradient(180deg,var(--cream),#fff 480px)}
   .cat-products .grid{grid-template-columns:1fr}
   .hero h1{font-size:36px}
 }
+
+.gallery-fallback span{display:flex;flex-direction:column;gap:8px;text-align:center;padding:20px}
+.gallery-fallback small{font-size:15px;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.gallery-thumb{width:82px;height:82px;border-radius:14px;cursor:pointer;border:2px solid transparent;color:#fff;font-weight:700;font-size:12px}
+.gallery-thumb.on,.gallery-thumb:hover{border-color:var(--gold)}
+.details-list{max-width:720px}
