@@ -28,7 +28,7 @@ export function filterProducts(list, q = {}) {
   const raw = String(q.q || '').trim().toLowerCase();
   const SYN = { 'শাড়ি':'saree','শাড়ি':'saree','পাঞ্জাবি':'panjabi','হিজাব':'hijab','বোরকা':'abaya borka',
     'বাচ্চা':'kids baby','শিশু':'kids baby','বেবি':'baby','মেয়ে':'women girls','মহিলা':'women',
-    'ছেলে':'men boys','পুরুষ':'men','জামা':'dress clothing','খেলনা':'toys','জুতা':'shoes','ব্যাগ':'bags' };
+    'ছেলে':'men boys','পুরুষ':'men','প্যাড':'pad personal care','জামা':'dress clothing','খেলনা':'toys','জুতা':'shoes','ব্যাগ':'bags' };
   const term = SYN[raw] || raw;
   if (term) out = out.filter(p => {
     const hay = [p.name, p.cat, p.sku, p.fabric, p.description, ...(p.colours||[])].join(' ').toLowerCase();
