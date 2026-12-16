@@ -69,7 +69,7 @@ function chgQty(index, d) {
 function renderCart() {
   const count = cart.reduce((s, l) => s + l.qty, 0);
   const badge = document.getElementById('cartCount');
-  if (badge) badge.textContent = count;
+  if (badge) { badge.textContent = count; badge.style.display = count ? "" : "none"; }
   const box = document.getElementById('cartItems'); if (!box) return;
   let sub = 0, html = '';
   cart.forEach((l, i) => {
