@@ -151,3 +151,4 @@ export const dailyExcel = (req,res)=>{
   res.setHeader('Content-Type','application/vnd.ms-excel');res.setHeader('Content-Disposition','attachment; filename="inaaya-daily-report.xls"');
   res.send('\ufeff'+rows.map(r=>r.join('\t')).join('\n'));
 };
+export const salesExcel=(req,res)=>{const rows=[['Order ID','Date','Customer','Phone','District','Upazila','Items','Subtotal','Delivery','Discount','Total','Status','Payment']];Order.all().forEach(o=>rows.push([o.billNo,o.date,o.customer,o.phone,o.district||'',o.upazila||'',(o.items||[]).map(i=>i.name+' x'+i.qty).join('; '),o.subtotal,o.delivery,o.discount,o.total,o.status,o.paymentStatus||'']));res.setHeader('Content-Type','application/vnd.ms-excel');res.setHeader('Content-Disposition','attachment; filename="inaaya-sales.xls"');res.send('\ufeff'+rows.map(r=>r.map(c=>String(c??'').replace(/\t/g,' ')).join('\t')).join('\n'));};
