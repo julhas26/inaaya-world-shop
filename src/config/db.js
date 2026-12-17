@@ -34,9 +34,9 @@ const seed = () => ({
     phone: '01729860253', phoneDisplay: '01729-860253', address: 'Dhaka, Bangladesh',
     facebook: 'https://www.facebook.com/profile.php?id=61597306094466',
     youtube: 'https://www.youtube.com/@inaayaworldbd',
-    instagram: 'https://www.instagram.com/inaayaworlds/',
+    instagram: 'https://www.instagram.com/inaayaworldbd/',
     telegram: 'https://t.me/inaayaworld',
-    tiktok: 'https://www.tiktok.com/@user6531658412426',
+    tiktok: 'https://www.tiktok.com/@inaayaworldbd',
     deliveryInside: 150, deliveryOutside: 150,
     promo1Code: 'INAAYA10', promo1Percent: 10,
     promo2Code: 'FIRST50', promo2Amount: 50, promo3Code: 'INAAYAWORLD26', promo3Percent: 5, metaPixelId: '', gaId: ''
@@ -93,7 +93,7 @@ function ensureCollections() {
   for (const key of ['facebook', 'youtube', 'instagram', 'tiktok', 'telegram']) {
     if (!db.settings[key] || db.settings[key] === '#') db.settings[key] = defaults[key];
   }
-  db.settings.deliveryInside=150; db.settings.deliveryOutside=150;
+  db.settings.instagram='https://www.instagram.com/inaayaworldbd/'; db.settings.tiktok='https://www.tiktok.com/@inaayaworldbd'; db.settings.deliveryInside=150; db.settings.deliveryOutside=150;
   db.settings.promo3Code='INAAYAWORLD26'; db.settings.promo3Percent=5;
   if (!db.settings.allCartTestV5) {
     db.products.forEach(p => { if (p.demo) { p.demo = false; if (p.stock === null || p.stock === undefined) p.stock = 10; } });
