@@ -862,3 +862,6 @@ footer{margin-top:0}
 /* Hero arch more round */
 .hero-slides{border-radius:62% 0 0 62%/82% 0 0 82%}
 @media(max-width:900px){.hero-slides{border-radius:50% 50% 0 0/40% 40% 0 0}}
+/* Hero shape: straight from half, only top corner round */
+.hero-slides{border-radius:460px 0 0 0}
+@media(max-width:900px){.hero-slides{border-radius:260px 260px 0 0}}
