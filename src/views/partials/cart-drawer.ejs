@@ -14,7 +14,7 @@
     <p class="muted">Use code <b>INAAYAWORLD26</b> for 5% discount. No discount without the code.</p><input name="promo" id="promo" placeholder="Discount code — INAAYAWORLD26 for 5% off" oninput="renderCart()">
     <div class="advance-note">
       <b>⚠ Delivery charge must be paid in advance</b><br>
-      <small>To confirm your order, please send the delivery charge in advance by bKash/Nagad/Rocket Send Money. You can pay the product price in cash on delivery, or pay the full bill in advance. Once the delivery charge is sent, it cannot be refunded in any way.</small>
+      <small>To confirm your order, please pay only the delivery charge in advance. The remaining product amount will be paid when you receive your parcel. Once the delivery charge is sent, it cannot be refunded in any way.</small>
     </div>
     <select name="paymentMethod" id="paymentMethod" onchange="renderCart()">
       <option>Cash on Delivery</option>
@@ -32,7 +32,7 @@
     <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
     <div class="row"><span>Delivery charge</span><b id="delCharge">৳<%= settings.deliveryInside %></b></div>
     <div class="row green"><span>Discount</span><b id="disAmt">−৳0</b></div>
-    <div class="row"><span>Pay Now (advance)</span><b id="payNow">৳<%= settings.deliveryInside %></b></div>
+    <div class="row"><span>Remaining Amount – Pay on Delivery</span><b id="payLater">৳0</b></div><div class="row"><span>Pay Now – Delivery Advance</span><b id="payNow">৳<%= settings.deliveryInside %></b></div>
     <div class="row total"><span>Total Bill</span><span id="grandTotal">৳<%= settings.deliveryInside %></span></div>
     <label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:14px;margin:10px 0"><input type="checkbox" name="agree" required style="margin-top:3px"><span>I agree to the <a href="/terms" target="_blank">Terms &amp; Conditions</a> and <a href="/privacy" target="_blank">Privacy Policy</a></span></label>
     <button class="checkout" type="submit">Place Order &amp; Get Memo</button>
