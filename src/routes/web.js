@@ -71,4 +71,6 @@ r.post('/admin/change-password', requireAdmin, admin.changePassword);
 r.post('/admin/notify', requireAdmin, admin.sendNotification);
 r.post('/admin/review/:id/delete', requireAdmin, admin.deleteReview);
 r.get('/admin/backup', requireAdmin, admin.backup);
+r.get('/admin/daily-excel', requireAdmin, admin.dailyExcel);
+r.get('/admin/sales-excel', requireAdmin, admin.salesExcel);
 export default r;
