@@ -33,7 +33,7 @@ export const dashboard = (req, res) => {
   const paid = all.filter(o => o.status === 'Delivered & Paid');
   const sel = all.filter(o => inRange(o, range, from, to));
   res.render('admin', {
-    range, from, to,
+    range, from, to, daily: Object.entries(getDB().settings.dailyVisits||{}).sort().reverse().slice(0,31).map(([date,r])=>({date,visitors:Object.keys(r.visitors||{}).length,customers:Object.values(r.visitors||{}).filter(Boolean).length,views:r.views||0,orders:all.filter(o=>o.date===new Date(date+'T00:00:00').toLocaleDateString('en-GB')).length,sales:all.filter(o=>o.date===new Date(date+'T00:00:00').toLocaleDateString('en-GB')).reduce((x,o)=>x+o.total,0)})),
     stats: {
       mainBalance: paid.reduce((s, o) => s + o.total, 0),
       totalSell: all.reduce((s, o) => s + o.total, 0),
@@ -143,4 +143,11 @@ export const deleteCustomer = (req, res) => {
   const c = db.users.find(u => u.id === id);
   if (c && c.role !== 'admin') { db.users = db.users.filter(u => u.id !== id); saveDB(); }
   res.redirect('/admin');
+};
+
+export const dailyExcel = (req,res)=>{
+  const all=Order.all(); const rows=[['Date','Unique Visitors','Logged-in Customers','Page Views','Orders','Sales BDT']];
+  Object.entries(getDB().settings.dailyVisits||{}).sort().forEach(([date,r])=>{const gb=new Date(date+'T00:00:00').toLocaleDateString('en-GB');rows.push([date,Object.keys(r.visitors||{}).length,Object.values(r.visitors||{}).filter(Boolean).length,r.views||0,all.filter(o=>o.date===gb).length,all.filter(o=>o.date===gb).reduce((x,o)=>x+o.total,0)]);});
+  res.setHeader('Content-Type','application/vnd.ms-excel');res.setHeader('Content-Disposition','attachment; filename="inaaya-daily-report.xls"');
+  res.send('\ufeff'+rows.map(r=>r.join('\t')).join('\n'));
 };
