@@ -217,6 +217,7 @@ function selectPayOption(opt) {
   payOption = opt;
   document.getElementById('codCard')?.classList.toggle('selected', opt === 'cod');
   document.getElementById('onlineCard')?.classList.toggle('selected', opt === 'online');
+  document.getElementById('payOptions')?.classList.toggle('online-first', opt === 'online');
   const details = document.getElementById('payDetails');
   const slot = document.getElementById(opt === 'cod' ? 'codPaySlot' : 'onlinePaySlot');
   if (details && slot && details.parentElement !== slot) slot.appendChild(details);
