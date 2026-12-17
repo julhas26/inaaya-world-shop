@@ -186,3 +186,4 @@ function renderWishlist() {
 
 // PWA service worker (no install-app button, per owner's instruction)
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+document.querySelectorAll('input[type=password]').forEach(i=>{const b=document.createElement('button');b.type='button';b.textContent='👁';b.style.cssText='margin-left:-44px;position:relative;background:none;border:none;cursor:pointer;font-size:18px;vertical-align:middle';b.onclick=()=>{i.type=i.type==='password'?'text':'password';b.textContent=i.type==='password'?'👁':'🙈'};i.after(b)});
