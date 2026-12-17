@@ -916,3 +916,8 @@ footer{margin-top:0}
 .hero-highlights span{font-size:20px}
 .home-hero-text .btn{padding:12px 34px}
 @media(max-width:900px){.home-hero h1{font-size:32px}}
+/* Product cards equal, Add to Cart aligned */
+.card{display:flex;flex-direction:column;height:100%}
+.card .body{display:flex;flex-direction:column;flex:1}
+.card h3{min-height:48px}
+.card .add{margin-top:auto;width:100%}
