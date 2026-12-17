@@ -88,7 +88,7 @@ function chgQty(index, d) {
 function renderCart() {
   const count = cart.reduce((s, l) => s + l.qty, 0);
   const badge = document.getElementById('cartCount');
-  if (badge) { badge.textContent = count; badge.style.display = count ? "" : "none"; }
+  if (badge) { badge.textContent = count; }
   const box = document.getElementById('cartItems'); if (!box) { renderCartPage(); renderCheckoutPage(); return; }
   let sub = 0, html = '';
   cart.forEach((l, i) => {
@@ -352,7 +352,7 @@ async function initWishlist() {
 function renderWishState() {
   const wish = getWish();
   const badge = document.getElementById('wishCount');
-  if (badge) { badge.textContent = wish.length; badge.hidden = !wish.length; }
+  if (badge) { badge.textContent = wish.length; }
   document.querySelectorAll('.wish-btn').forEach(b => {
     const m = /toggleWish\((\d+)/.exec(b.getAttribute('onclick') || '');
     if (m) { var on = wish.includes(Number(m[1])); b.classList.toggle('on', on); if (b.textContent.includes('♡') || b.textContent.includes('♥')) b.textContent = b.textContent.replace(/[♡♥]/, on ? '♥' : '♡'); }
