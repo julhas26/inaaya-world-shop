@@ -4,7 +4,7 @@
   <a class="dark-btn" href="/track">Track Order</a>
   <a class="dark-btn" href="/">← Back to Shop</a>
 </div>
-<div class="memo">
+<div class="memo" style="position:relative;overflow:hidden"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:800;color:rgba(42,10,30,.07);transform:rotate(-24deg);pointer-events:none">INAAYA WORLD</div>
   <div class="memo-head">
     <img src="/images/logo.png" alt="INAAYA WORLD">
     <h1>CASH MEMO</h1><div class="goldline"></div>
@@ -28,12 +28,13 @@
     </tbody>
   </table>
   <div class="memo-foot">
-    <div class="sig">Signature / Authorized Signatory</div>
+    <div class="sig"><div style="font-family:cursive;font-size:28px;color:#2a0a1e">INAAYA WORLD</div>Owner Signature / Authorized Signatory</div>
     <div class="totals">
       <div class="row"><span>Subtotal</span><b>৳<%= order.subtotal %></b></div>
       <div class="row"><span>Delivery Charge</span><b>৳<%= order.delivery %></b></div>
       <div class="row"><span>Discount</span><b>−৳<%= order.discount %></b></div>
       <div class="row grand"><span>TOTAL</span><span>৳<%= order.total %></span></div>
+      <% if(!(order.paymentMethod||'').startsWith('Online Payment')){ %><div class="row"><span>Due (Product Price)</span><b>৳<%= order.subtotal-order.discount %></b></div><% } else { %><div class="row"><span>PAID</span><b>৳<%= order.total %></b></div><% } %>
     </div>
   </div>
   <div class="thanks"><b>Thank you for shopping with INAAYA WORLD</b><br><i>Style for Every Generation ♡</i></div>
