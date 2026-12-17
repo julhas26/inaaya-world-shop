@@ -831,3 +831,4 @@ footer{margin-top:0}
   .hero-slides{min-height:380px;height:380px;border-radius:190px 190px 0 0;margin-top:18px}
 }
 .hero-slide{object-position:82% center}
+.hero-slide:first-child{object-position:62% center}
