@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import { Order } from '../models/Order.js';
 import { Product } from '../models/Product.js';
 
-const sessionUser = (u) => ({ id: u.id, name: u.name, phone: u.phone, email: u.email, address: u.address, role: u.role, photo: u.photo || '' });
+const sessionUser = (u) => ({ id: u.id, name: u.name, phone: u.phone, email: u.email, address: u.address, district: u.district||'', upazila: u.upazila||'', role: u.role, photo: u.photo || '' });
 
 export const showAuth = (req, res) =>
   res.render('auth', { next: req.query.next || '/account', error: null, tab: req.query.tab === 'reg' ? 'reg' : 'login' });

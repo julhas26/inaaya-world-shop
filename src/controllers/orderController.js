@@ -46,6 +46,7 @@ export const checkout = (req, res) => {
     trxId: String(trxId).trim(), senderNumber: String(senderNumber||'').trim(),
     paymentStatus: 'Payment Pending Verification'
   });
+  const me=getDB().users.find(u=>u.id===(req.session.user&&req.session.user.id)); if(me){me.address=String(address).trim();me.district=district||'';me.upazila=upazila||''; if(req.session.user){req.session.user.address=me.address;req.session.user.district=me.district;req.session.user.upazila=me.upazila;}}
   saveDB();
   res.redirect('/memo/' + order.billNo);
 };
