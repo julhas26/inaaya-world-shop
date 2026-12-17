@@ -16,7 +16,7 @@
     <div><b>Customer:</b> <span><%= order.customer %></span></div>
     <div><b>Phone:</b> <span><%= order.phone %></span></div>
     <div><b>Payment:</b> <span><%= order.paymentMethod||'Cash on Delivery' %><% if(order.trxId){ %> (TrxID: <%= order.trxId %>)<% } %></span></div>
-    <div><b>Payment Status:</b> <span><%= order.paymentStatus||'Cash on Delivery' %></span></div>
+    <div><b>Payment Status:</b> <span><%= (order.paymentMethod||'').startsWith('Online Payment') ? 'PAID' : 'Delivery charge ৳150 advance, Due ৳'+(order.total-150) %></span></div>
     <div style="grid-column:1/3"><b>Address:</b> <span style="min-width:480px"><%= order.address %></span></div>
   </div>
   <table class="memo-table">
