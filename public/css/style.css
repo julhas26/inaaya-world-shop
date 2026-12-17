@@ -605,3 +605,20 @@ body{background:linear-gradient(180deg,#fff7fa,#fff)}
 }
 
 [hidden]{display:none!important}
+
+/* Payment option accordion: selected option big/open, other small below */
+.co-pay-options{display:flex;flex-direction:column}
+.co-pay-options #codCard{order:1}
+.co-pay-options #onlineCard{order:2}
+.co-pay-options.online-first #onlineCard{order:1}
+.co-pay-options.online-first #codCard{order:2}
+.co-pay-options .co-card{transition:box-shadow .3s,border-color .3s}
+.co-pay-options .co-card.selected{padding:26px}
+.co-pay-options .co-card.selected .co-card-head h2{font-size:27px}
+.co-pay-options .co-card:not(.selected){padding:16px 20px;cursor:pointer;opacity:.92}
+.co-pay-options .co-card:not(.selected) .co-cod-grid,
+.co-pay-options .co-card:not(.selected) .co-remaining,
+.co-pay-options .co-card:not(.selected) .co-online-grid{display:none}
+.co-pay-options .co-card:not(.selected) .co-card-head{align-items:center}
+.co-pay-options .co-card:not(.selected) .co-card-head h2{font-size:20px}
+.co-pay-options .co-card:not(.selected) .co-card-head p{font-size:13.5px;margin-top:2px}
