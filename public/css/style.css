@@ -986,3 +986,4 @@ footer{margin-top:0}
 .card h3{min-height:44px}
 .card .card-body{display:flex;flex-direction:column;height:100%}
 .best-layout{grid-template-columns:4fr 1fr!important;gap:18px!important}
+.best-grid{gap:18px!important}
