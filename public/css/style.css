@@ -957,3 +957,4 @@ footer{margin-top:0}
 }
 .hero-arrow{opacity:1!important;visibility:visible!important}
 @media(max-width:700px){.cat-shortcuts{grid-template-columns:repeat(5,1fr)}.best-layout{grid-template-columns:1fr}.best-grid{grid-template-columns:repeat(2,1fr)}}
+.hero-arrow.prev{display:none!important}
