@@ -837,3 +837,6 @@ footer{margin-top:0}
 .hero-slide{object-position:74% center}
 .hero-slide:first-child{object-position:58% center}
 @media(max-width:900px){.home-hero-inner{grid-template-columns:1fr}.hero-slide{object-position:70% center}}
+/* Our family hero fit */
+.hero-slide,.hero-slide:first-child{object-position:100% center}
+@media(max-width:900px){.hero-slide{object-position:88% center}}
