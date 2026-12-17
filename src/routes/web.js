@@ -26,6 +26,8 @@ r.get('/contact', (req,res)=>res.render('policy',{kind:'contact'}));
 r.get('/return', (req,res)=>res.render('policy',{kind:'return'}));
 r.get('/faq', (req,res)=>res.render('policy',{kind:'faq'}));
 r.get('/shipping', (req,res)=>res.render('policy',{kind:'shipping'}));
+r.get('/blog',(req,res)=>res.render('blog'));
+r.get('/blog/burqa-size-guide',(req,res)=>res.render('blog-article'));
 r.get('/wishlist', wishlistPage);
 r.get('/cart', (req,res)=>res.render('cart',{title:'Your Shopping Bag — INAAYA WORLD'}));
 r.get('/api/products', apiProducts);
