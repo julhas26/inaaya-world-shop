@@ -4,33 +4,61 @@
       <img src="/images/logo.png" alt="INAAYA WORLD">
       <p><b><%= settings.shopName %></b> — <%= settings.tagline %></p>
       <p class="footer-note">Premium family fashion for women, men, kids &amp; baby, delivered with luxury packaging all over Bangladesh.</p>
+      <form class="footer-news" method="post" action="/newsletter">
+        <input type="email" name="email" placeholder="Enter your email address" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
     </div>
     <div>
-      <h4>Shop</h4>
-      <a href="/women">Women</a><a href="/men">Men</a><a href="/kids">Kids</a>
-      <a href="/baby">Baby</a><a href="/shop">All Products</a><a href="/wishlist">Wishlist</a>
+      <h4>Quick Links</h4>
+      <a href="/">Home</a><a href="/shop">Shop</a><a href="/women">Women</a>
+      <a href="/men">Men</a><a href="/kids">Kids</a><a href="/baby">Baby</a>
+      <a href="/beauty">Beauty</a><a href="/about">About</a><a href="/contact">Contact</a>
     </div>
     <div>
       <h4>Customer Care</h4>
-      <a href="/track">Track Order</a><a href="/account">My Account</a>
-      <a href="/auth?tab=login">Login</a><a href="/auth?tab=reg">Sign Up</a>
+      <a href="/faq">FAQ</a>
+      <a href="/shipping">Shipping Policy</a>
+      <a href="/return">Return Policy</a>
+      <a href="/track">Track Your Order</a>
+      <a href="/account">My Account</a>
+      <a href="/wishlist">Wishlist</a>
+      <a href="/cart">Shopping Bag</a>
+    </div>
+    <div>
+      <h4>Our Services</h4>
+      <a href="/shipping">Secure Payment</a>
+      <a href="/shipping">Fast Delivery</a>
+      <a href="/about">Best Quality</a>
       <a href="https://wa.me/88<%= settings.phone %>" target="_blank" rel="noopener">WhatsApp Support</a>
     </div>
     <div>
-      <h4>Contact</h4>
-      <p>Phone / WhatsApp:<br><a href="tel:+88<%= settings.phone %>"><b><%= settings.phoneDisplay %></b></a></p>
-      <p><%= settings.address %></p>
+      <h4>Get In Touch</h4>
+      <p class="footer-note">📍 <%= settings.address %></p>
+      <p class="footer-note">📞 <a href="tel:+88<%= settings.phone %>" style="display:inline"><b><%= settings.phoneDisplay %></b></a></p>
       <p class="footer-note">Delivery charge advance by bKash/Nagad/Rocket Send Money. Product price on delivery or full advance.</p>
+    </div>
+    <div>
+      <h4>Payment Methods</h4>
+      <div class="footer-pay">
+        <span style="color:#e2136e">bKash</span>
+        <span style="color:#f6921e">Nagad</span>
+        <span style="color:#8c3494">Rocket</span>
+        <span style="color:#1a1f71">VISA</span>
+        <span style="color:#eb001b">●●</span>
+        <span style="color:#850B4B;font-style:normal">Bangla QR<br><small>Coming Soon</small></span>
+      </div>
+      <p class="footer-note" style="margin-top:12px">Cash on Delivery available — flat ৳<%= settings.deliveryInside %> delivery charge all over Bangladesh.</p>
     </div>
   </div>
   <p class="socials">
     <a class="soc-fb" href="<%= settings.facebook %>"><svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" style="vertical-align:-3px;margin-right:6px"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4h-3v-3.5h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg>Facebook Page</a><a class="soc-yt" href="<%= settings.youtube %>"><svg width="20" height="20" viewBox="0 0 24 24" style="vertical-align:-4px;margin-right:6px"><rect x="1" y="5" width="22" height="14" rx="4" fill="#FF0000"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff"/></svg>YouTube</a><a class="soc-ig" href="<%= settings.instagram %>"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:6px"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".5" stop-color="#D62976"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="5.5" fill="url(#igg)"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>Instagram</a>
     <a class="soc-tt" href="<%= settings.tiktok %>"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:6px"><path fill="#25F4EE" d="M16.6 3c.4 2.3 1.9 3.8 4.4 4v3.1c-1.7 0-3.2-.5-4.4-1.4v6.5c0 3.9-2.7 6.3-6.2 6.3A6 6 0 0 1 4.3 15c0-3.5 2.9-6.2 6.6-6v3.2c-1.8-.3-3.4 1-3.4 2.8 0 1.6 1.2 2.8 2.8 2.8 1.7 0 3-1.2 3-3.2V3h3.3z"/><path fill="#FE2C55" d="M18.1 4.5c.8.8 1.9 1.3 3.2 1.4V9c-1.2 0-2.3-.3-3.2-.9z" opacity=".85"/></svg>TikTok</a><a class="soc-wa" href="https://wa.me/88<%= settings.phone %>"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" style="vertical-align:-3px;margin-right:6px"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a><% if(settings.telegram){ %><a class="soc-tg" href="<%= settings.telegram %>"><svg width="18" height="18" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="12" r="11" fill="#229ED9"/><path fill="#fff" d="M17.9 6.3 5.6 11c-.8.3-.8 1.4.1 1.7l3.1 1 1.2 3.7c.2.6 1 .8 1.5.3l1.7-1.7 3.2 2.4c.6.4 1.4.1 1.6-.6l2-10.3c.2-1-.7-1.7-2.1-1.2zM9.7 13.2l7.6-4.8c.2-.1.4.2.2.3l-6.4 5.8-.3 2.6-1.1-3.9z"/></svg>Telegram</a><% } %>
   </p>
-  <p class="copyright">© <%= new Date().getFullYear() %> <%= settings.shopName %>. All rights reserved. <a href="/admin/login" style="opacity:.65">Admin</a></p>
+  <p class="copyright"><span>© <%= new Date().getFullYear() %> <%= settings.shopName %>. All rights reserved. <a href="/admin/login" style="opacity:.65">Admin</a></span><span><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a></span></p>
 </footer>
 <a class="wa-float" href="https://wa.me/8801729860253" target="_blank" rel="noopener" aria-label="WhatsApp customer support">WhatsApp</a>
 <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="/js/main.js?v=20261217-cart4" defer></script>
+<script src="/js/main.js?v=20261217-v5" defer></script>
 </body></html>

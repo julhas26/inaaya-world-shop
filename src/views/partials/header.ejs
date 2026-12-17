@@ -1,27 +1,46 @@
-<header class="site-header"><div class="nav">
-  <a href="/" aria-label="INAAYA WORLD home"><img class="logo" src="/images/logo.png" alt="INAAYA WORLD"></a>
-  <nav aria-label="Main">
-    <a href="/shop">Shop</a>
-    <a href="/women">Women</a>
-    <a href="/men">Men</a>
-    <a href="/kids">Kids</a>
-    <a href="/baby">Baby</a>
-    <a href="/beauty">Beauty</a>
-    <a href="/track">Track Order</a>
-    <a href="#contact">Contact</a>
-    <% if (user) { %>
-      <a href="<%= user.role==='admin'?'/admin':'/account' %>" class="profile-link"><% if (user.photo) { %><img class="profile-photo" src="<%= user.photo %>" alt=""><% } else { %><span class="profile-icon"><%= (user.name||'U').trim()[0].toUpperCase() %></span><% } %></a>
-    <% } else { %>
-      <a href="/auth?tab=login">Login</a>
-      <a href="/auth?tab=reg">Sign Up</a>
-    <% } %>
-  </nav>
-  <div class="nav-actions">
+<div class="announce-bar">
+  <span>🚚 Delivery Charge: ৳<%= settings.deliveryInside %> (All Bangladesh)</span>
+  <span class="announce-sep">|</span><span>🛡 Secure Payment</span>
+  <span class="announce-sep">|</span><span>🎧 24/7 Customer Support</span>
+  <span class="announce-welcome">Welcome to INAAYA WORLD ♡</span>
+</div>
+<header class="site-header">
+  <div class="nav main-nav">
+    <a href="/" aria-label="INAAYA WORLD home"><img class="logo" src="/images/logo.png" alt="INAAYA WORLD"></a>
     <form class="nav-search" method="get" action="/shop" role="search">
-      <input name="q" type="search" placeholder="Search saree, panjabi, hijab…" aria-label="Search products">
+      <input name="q" type="search" placeholder="Search products…" aria-label="Search products">
       <button type="submit" aria-label="Search">⌕</button>
     </form>
-    <a class="icon-btn" href="/wishlist" aria-label="Wishlist">♡<span id="wishCount" class="count-badge" hidden>0</span></a>
-    <a class="cartbtn" href="/cart" aria-label="Shopping bag">👜 Cart <span id="cartCount">0</span></a>
+    <div class="nav-actions">
+      <% if (user) { %>
+        <a class="nav-icon-link" href="<%= user.role==='admin'?'/admin':'/account' %>">
+          <% if (user.photo) { %><img class="profile-photo" src="<%= user.photo %>" alt=""><% } else { %><span class="nav-icon">👤</span><% } %>
+          <small>My Account</small>
+        </a>
+      <% } else { %>
+        <a class="nav-icon-link" href="/auth?tab=login"><span class="nav-icon">👤</span><small>My Account</small></a>
+      <% } %>
+      <a class="nav-icon-link" href="/wishlist" aria-label="Wishlist">
+        <span class="nav-icon">♡<span id="wishCount" class="count-badge" hidden>0</span></span><small>Wishlist</small>
+      </a>
+      <a class="nav-icon-link" href="/cart" aria-label="Shopping bag">
+        <span class="nav-icon">👜<span id="cartCount" class="count-badge">0</span></span><small>Cart</small>
+      </a>
+    </div>
   </div>
-</div></header>
+  <div class="nav-row">
+    <nav aria-label="Main">
+      <a href="/">🏠 Home</a>
+      <a href="/shop">Shop</a>
+      <a href="/women">Women</a>
+      <a href="/men">Men</a>
+      <a href="/kids">Kids</a>
+      <a href="/baby">Baby</a>
+      <a href="/beauty">Beauty</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <% if (!user) { %><a href="/auth?tab=login">Login</a><a href="/auth?tab=reg">Sign Up</a><% } %>
+    </nav>
+    <a class="track-pill" href="/track">📍 Track Your Order</a>
+  </div>
+</header>

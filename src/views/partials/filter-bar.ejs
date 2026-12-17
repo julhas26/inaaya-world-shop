@@ -17,6 +17,10 @@
   <select name="colour" aria-label="Colour"><option value="">All Colours</option>
     <% options.colours.forEach(c=>{ %><option <%= filters.colour===c?'selected':'' %>><%= c %></option><% }) %></select>
   <% } %>
+  <select name="stock" aria-label="Availability">
+    <option value="">All Availability</option>
+    <option value="in" <%= filters.stock==='in'?'selected':'' %>>In Stock</option>
+  </select>
   <select name="sort" aria-label="Sort">
     <option value="newest" <%= !filters.sort||filters.sort==='newest'?'selected':'' %>>Newest</option>
     <option value="best" <%= filters.sort==='best'?'selected':'' %>>Best Selling</option>
