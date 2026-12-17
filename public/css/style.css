@@ -894,3 +894,12 @@ footer{margin-top:0}
 .hero-highlights{margin-bottom:10px}
 .home-hero h1{font-size:50px;margin-bottom:8px}
 @media(max-width:900px){.home-hero h1{font-size:36px}}
+/* Phone compact hero peek */
+@media(max-width:900px){
+.home-hero-text{padding:16px 18px 8px}
+.home-hero h1{font-size:34px}
+.hero-highlights{gap:14px;margin-bottom:8px}
+.hero-highlights span{font-size:19px}
+.hero-highlights small{font-size:11px}
+.hero-slides{min-height:240px;height:240px}
+}
