@@ -874,3 +874,9 @@ footer{margin-top:0}
 .hero-slides{min-height:440px}
 .home-hero-text{padding-top:34px;padding-bottom:34px}
 @media(max-width:900px){.home-hero-inner{min-height:0}.hero-slides{min-height:320px;height:320px}}
+/* Hero height 360 */
+.home-hero-inner{min-height:360px}
+.hero-slides{min-height:360px}
+.home-hero-text{padding-top:22px;padding-bottom:22px}
+.home-hero h1{font-size:56px}
+@media(max-width:900px){.hero-slides{min-height:280px;height:280px}.home-hero h1{font-size:40px}}
