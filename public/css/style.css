@@ -947,3 +947,13 @@ footer{margin-top:0}
 .offer-banner{border-radius:20px;overflow:hidden}
 @media(max-width:1100px){.best-layout{grid-template-columns:1fr}.cat-shortcuts{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:700px){.cat-shortcuts{grid-template-columns:repeat(3,1fr)}.best-grid{grid-template-columns:repeat(2,1fr)}}
+/* Reference match at 905 */
+@media(max-width:1100px){
+.cat-shortcuts{grid-template-columns:repeat(10,1fr);gap:8px}
+.cat-shortcut img{height:58px}
+.cat-shortcut small{font-size:11px}
+.best-layout{grid-template-columns:2.15fr 1fr}
+.best-grid{grid-template-columns:repeat(4,1fr)}
+}
+.hero-arrow{opacity:1!important;visibility:visible!important}
+@media(max-width:700px){.cat-shortcuts{grid-template-columns:repeat(5,1fr)}.best-layout{grid-template-columns:1fr}.best-grid{grid-template-columns:repeat(2,1fr)}}
