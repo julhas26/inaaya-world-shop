@@ -859,3 +859,6 @@ footer{margin-top:0}
 .hero-slides{border-radius:46% 0 0 46%/58% 0 0 58%;border:none;box-shadow:none}
 .hero-slide,.hero-slide:first-child{object-position:86% center}
 @media(max-width:900px){.hero-slides{border-radius:50% 50% 0 0/34% 34% 0 0}.hero-slide{object-position:82% center}}
+/* Hero arch more round */
+.hero-slides{border-radius:62% 0 0 62%/82% 0 0 82%}
+@media(max-width:900px){.hero-slides{border-radius:50% 50% 0 0/40% 40% 0 0}}
