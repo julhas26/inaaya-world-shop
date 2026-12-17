@@ -869,3 +869,8 @@ footer{margin-top:0}
 .hero-slides{border-radius:340px 0 0 0}
 .hero-slide,.hero-slide:first-child{object-position:82% 18%}
 @media(max-width:900px){.hero-slides{border-radius:220px 220px 0 0}.hero-slide{object-position:80% 15%}}
+/* Hero section shorter */
+.home-hero-inner{min-height:440px}
+.hero-slides{min-height:440px}
+.home-hero-text{padding-top:34px;padding-bottom:34px}
+@media(max-width:900px){.home-hero-inner{min-height:0}.hero-slides{min-height:320px;height:320px}}
