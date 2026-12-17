@@ -398,5 +398,8 @@ document.querySelectorAll('input[type=password]').forEach(i=>{const b=document.c
     i=n; slides[i].classList.add('on'); dots[i].classList.add('on');
   }
   function restart(){clearInterval(timer);timer=setInterval(function(){show((i+1)%slides.length);},4500);}
+  var prev=document.querySelector('.hero-arrow.prev'), next=document.querySelector('.hero-arrow.next');
+  if(prev) prev.onclick=function(){show((i-1+slides.length)%slides.length);restart();};
+  if(next) next.onclick=function(){show((i+1)%slides.length);restart();};
   restart();
 })();
