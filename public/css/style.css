@@ -889,3 +889,8 @@ footer{margin-top:0}
 /* Hero image headroom full view */
 .hero-slide,.hero-slide:first-child{object-position:68% 8%}
 @media(max-width:900px){.hero-slide{object-position:70% 5%}}
+/* Shop Now inside hero section */
+.home-hero-text{padding-top:14px;padding-bottom:14px}
+.hero-highlights{margin-bottom:10px}
+.home-hero h1{font-size:50px;margin-bottom:8px}
+@media(max-width:900px){.home-hero h1{font-size:36px}}
