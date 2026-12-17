@@ -1,41 +1,14 @@
 <div class="drawer" id="drawer" aria-label="Shopping cart">
   <div class="drawer-head"><h3>Your Shopping Bag</h3><button class="cartbtn" onclick="toggleCart()">Close</button></div>
   <div class="items" id="cartItems"></div>
-  <button class="checkout" id="goCheckout" type="button" onclick="document.getElementById('checkoutForm').hidden=false;this.hidden=true;document.getElementById('backCart').hidden=false;document.getElementById('cartItems').hidden=true">Proceed to Checkout</button>
-  <button class="checkout" id="backCart" type="button" hidden onclick="document.getElementById('checkoutForm').hidden=true;this.hidden=true;document.getElementById('goCheckout').hidden=false;document.getElementById('cartItems').hidden=false">← Back to Cart</button>
-  <form class="foot" id="checkoutForm" hidden method="post" action="/checkout" onsubmit="return prepareCheckout()">
-    <input type="hidden" name="items" id="itemsField">
-    <input name="name" placeholder="Customer name" value="<%= user?user.name:'' %>" required>
-    <input name="phone" placeholder="Phone number" value="<%= user?user.phone:'' %>" required>
-    <input name="district" placeholder="District" required><input name="upazila" placeholder="Upazila / Thana" required><textarea name="address" rows="2" placeholder="Complete delivery address" required><%= user?user.address:'' %></textarea>
-    <textarea name="note" rows="2" placeholder="Order note (optional)"></textarea>
-    <input type="hidden" name="zone" id="zone" value="<%= settings.deliveryInside %>">
-    <p class="muted"><b>All over Bangladesh — Delivery ৳<%= settings.deliveryInside %></b></p>
-    <p class="muted">Use code <b>INAAYAWORLD26</b> for 5% discount. No discount without the code.</p><input name="promo" id="promo" placeholder="Discount code — INAAYAWORLD26 for 5% off" oninput="renderCart()">
-    <div class="advance-note">
-      <b>⚠ Delivery charge must be paid in advance</b><br>
-      <small>To confirm your order, please pay only the delivery charge in advance. The remaining product amount will be paid when you receive your parcel. Once the delivery charge is sent, it cannot be refunded in any way.</small>
-    </div>
-    <select name="paymentMethod" id="paymentMethod" onchange="renderCart()">
-      <option>Cash on Delivery</option>
-      <option>Online Payment — bKash</option>
-      <option>Online Payment — Nagad</option>
-      <option>Online Payment — Rocket</option>
-      <option disabled>Bangla QR — Coming Soon</option>
-      <option disabled>Card Payment — Coming Soon</option>
-    </select>
-    <div id="trxBox" class="trx-box">
-      <b>bKash/Nagad/Rocket Send Money: <%= settings.phoneDisplay %></b><br>
-      <small>After sending the delivery charge (or full bill) by Send Money, enter the TrxID here:</small>
-      <input name="senderNumber" placeholder="Your bKash/Nagad/Rocket number" required><input name="trxId" placeholder="Transaction ID (TrxID)" required>
-    </div>
+  <div class="foot">
     <div class="row"><span>Subtotal</span><b id="subTotal">৳0</b></div>
-    <div class="row"><span>Delivery charge</span><b id="delCharge">৳<%= settings.deliveryInside %></b></div>
+    <div class="row"><span>Delivery charge (all over Bangladesh)</span><b id="delCharge">৳<%= settings.deliveryInside %></b></div>
     <div class="row green"><span>Discount</span><b id="disAmt">−৳0</b></div>
-    <div class="row"><span>Remaining Amount – Pay on Delivery</span><b id="payLater">৳0</b></div><div class="row"><span>Pay Now – Delivery Advance</span><b id="payNow">৳<%= settings.deliveryInside %></b></div>
-    <div class="row total"><span>Total Bill</span><span id="grandTotal">৳<%= settings.deliveryInside %></span></div>
-    <label style="display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:14px;margin:10px 0"><input type="checkbox" name="agree" required style="margin-top:3px"><span>I agree to the <a href="/terms" target="_blank">Terms &amp; Conditions</a> and <a href="/privacy" target="_blank">Privacy Policy</a></span></label>
-    <button class="checkout" type="submit">Place Order &amp; Get Memo</button>
-  </form>
+    <div class="row total"><span>Total</span><span id="grandTotal">৳<%= settings.deliveryInside %></span></div>
+    <button class="checkout" type="button" onclick="proceedToCheckout()">Proceed to Checkout</button>
+    <a href="/cart" style="display:block;text-align:center;margin-top:12px;font-weight:700;color:#8e1248">View Shopping Bag</a>
+    <a href="/shop" style="display:block;text-align:center;margin-top:8px;color:#6d5560">← Continue Shopping</a>
+  </div>
 </div>
 <script>window.PRODUCTS = <%- JSON.stringify(typeof allProducts!=='undefined'?allProducts:(typeof products!=='undefined'?products:[])) %>; window.SETTINGS = <%- JSON.stringify(settings) %>; window.LOGGED_IN = <%= user ? 'true' : 'false' %>; window.WISHLIST = <%- JSON.stringify(typeof wishlistIds!=='undefined'?wishlistIds:[]) %>;</script>
