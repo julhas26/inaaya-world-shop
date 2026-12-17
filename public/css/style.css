@@ -958,3 +958,6 @@ footer{margin-top:0}
 .hero-arrow{opacity:1!important;visibility:visible!important}
 @media(max-width:700px){.cat-shortcuts{grid-template-columns:repeat(5,1fr)}.best-layout{grid-template-columns:1fr}.best-grid{grid-template-columns:repeat(2,1fr)}}
 .hero-arrow.prev{display:none!important}
+/* Welcome heading eye-catching */
+.hero-script{font-size:38px;color:#850B4B;text-shadow:0 2px 0 #fff,0 6px 18px rgba(212,175,55,.55)}
+.home-hero h1{background:linear-gradient(90deg,#850B4B,#c2186b,#D4AF37);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px rgba(133,11,75,.25))}
