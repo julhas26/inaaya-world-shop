@@ -983,3 +983,6 @@ footer{margin-top:0}
 .gallery-main{aspect-ratio:4/5;height:auto!important;max-height:560px;object-fit:cover}
 .gallery-thumbs img,.gallery-thumb{width:72px;height:90px;aspect-ratio:4/5}
 .best-layout{grid-template-columns:3fr 1fr!important}
+.card h3{min-height:44px}
+.card .card-body{display:flex;flex-direction:column;height:100%}
+.best-layout{grid-template-columns:4fr 1fr!important;gap:18px!important}
