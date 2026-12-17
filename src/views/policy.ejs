@@ -1,4 +1,4 @@
-<%- include('partials/head',{title:(kind==='terms'?'Terms & Conditions':'Privacy Policy')+' — INAAYA WORLD'}) %>
+<%- include('partials/head',{title:({terms:'Terms & Conditions',privacy:'Privacy Policy',about:'About Us',contact:'Contact Us',return:'Return & Exchange Policy'}[kind]||'INAAYA WORLD')+' — INAAYA WORLD'}) %>
 <%- include('partials/header') %>
 <div class="auth-box" style="max-width:760px;text-align:left">
 <% if(kind==='terms'){ %>
@@ -12,6 +12,18 @@
 <p>If you receive a damaged or wrong product, contact us on WhatsApp (01729-860253) within 48 hours with a photo. We will arrange a replacement or refund as applicable.</p>
 <h3>Accounts</h3>
 <p>You are responsible for keeping your account password safe and for orders placed from your account.</p>
+<% } else if(kind==='about'){ %>
+<h1>About INAAYA WORLD</h1>
+<p>INAAYA WORLD — Style for Every Generation. A premium family fashion online shop for Women, Men, Kids, Baby and Beauty, serving customers all over Bangladesh.</p>
+<p>We believe every generation deserves beautiful, comfortable and trustworthy fashion at a fair price.</p>
+<% } else if(kind==='contact'){ %>
+<h1>Contact Us</h1>
+<p>WhatsApp / Phone: <a href="https://wa.me/8801729860253">01729-860253</a></p>
+<p>Message us anytime for order help, product questions or delivery updates. We reply as soon as possible.</p>
+<% } else if(kind==='return'){ %>
+<h1>Return &amp; Exchange Policy</h1>
+<p>If you receive a damaged or wrong product, contact us on WhatsApp (01729-860253) within 48 hours with a photo. We will arrange a replacement or refund as applicable.</p>
+<p>Delivery charge paid in advance cannot be refunded once the parcel has been sent.</p>
 <% } else { %>
 <h1>Privacy Policy</h1>
 <p>INAAYA WORLD respects your privacy.</p>
