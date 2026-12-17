@@ -865,3 +865,7 @@ footer{margin-top:0}
 /* Hero shape: straight from half, only top corner round */
 .hero-slides{border-radius:460px 0 0 0}
 @media(max-width:900px){.hero-slides{border-radius:260px 260px 0 0}}
+/* Hero corner round fit */
+.hero-slides{border-radius:340px 0 0 0}
+.hero-slide,.hero-slide:first-child{object-position:82% 18%}
+@media(max-width:900px){.hero-slides{border-radius:220px 220px 0 0}.hero-slide{object-position:80% 15%}}
