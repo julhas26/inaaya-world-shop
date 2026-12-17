@@ -603,3 +603,5 @@ body{background:linear-gradient(180deg,#fff7fa,#fff)}
   .co-badge{display:none}
   .co-grand b{font-size:23px}
 }
+
+[hidden]{display:none!important}
