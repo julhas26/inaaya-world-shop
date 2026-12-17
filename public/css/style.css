@@ -880,3 +880,6 @@ footer{margin-top:0}
 .home-hero-text{padding-top:22px;padding-bottom:22px}
 .home-hero h1{font-size:56px}
 @media(max-width:900px){.hero-slides{min-height:280px;height:280px}.home-hero h1{font-size:40px}}
+/* Shop Now button higher */
+.hero-highlights{margin-bottom:16px}
+.home-hero-text .btn,.home-hero-text a.btn{margin-top:-6px}
