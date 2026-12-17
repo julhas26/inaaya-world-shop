@@ -2,9 +2,9 @@
 // New department lists come first; legacy categories stay in the sidebar after them
 // so products added under the old category names remain reachable.
 export const WOMEN_CATS = [
+  ['Borka','Full coverage'],['Abaya','Everyday & party abaya'],['Hijab','Chiffon, jersey & silk'],
   ['Saree','Silk, cotton & party saree'],['Three Piece','Elegant three-piece sets'],
-  ['Kurti','Everyday & festive kurti'],['Abaya','Everyday & party abaya'],
-  ['Hijab','Chiffon, jersey & silk'],["Women's Accessories",'Pins, bags & more'],
+  ['Kurti','Everyday & festive kurti'],["Women's Accessories",'Pins, bags & more'],
   // Legacy categories (existing products may use these)
   ['Borka','Full coverage'],['Dresses','Maxi, gown, party'],
   ['Salwar Kameez','3-piece & kurti'],['Tops & Blouse','Casual & formal'],
