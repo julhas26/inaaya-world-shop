@@ -908,3 +908,11 @@ footer{margin-top:0}
 .hero-slide,.hero-slide:first-child{object-position:58% 8%}
 .home-hero-text .btn,.home-hero-text a.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 38px;border-radius:999px;background:#850B4B;color:#fff;font-weight:700}
 @media(max-width:900px){.home-hero-inner{grid-template-columns:1fr}.hero-slide{object-position:62% 5%}}
+/* Shop Now fully inside */
+.home-hero-text{padding-top:10px;padding-bottom:10px}
+.home-hero h1{font-size:44px;line-height:1.02}
+.hero-script{font-size:30px}
+.hero-highlights{margin-bottom:8px}
+.hero-highlights span{font-size:20px}
+.home-hero-text .btn{padding:12px 34px}
+@media(max-width:900px){.home-hero h1{font-size:32px}}
