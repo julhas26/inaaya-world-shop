@@ -886,3 +886,6 @@ footer{margin-top:0}
 /* Hero image toward center */
 .hero-slide,.hero-slide:first-child{object-position:68% 18%}
 @media(max-width:900px){.hero-slide{object-position:70% 15%}}
+/* Hero image headroom full view */
+.hero-slide,.hero-slide:first-child{object-position:68% 8%}
+@media(max-width:900px){.hero-slide{object-position:70% 5%}}
