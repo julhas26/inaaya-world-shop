@@ -55,16 +55,7 @@
     <div class="grid best-grid">
       <% bestSellers.slice(0,4).forEach(p=>{ %><%- include('partials/product-card',{p}) %><% }) %>
     </div>
-    <aside class="offer-banner">
-      <div class="offer-text">
-        <span class="offer-ribbon">Special Offer</span>
-        <p class="offer-big">5% OFF</p>
-        <p>On website orders with code</p>
-        <p class="offer-code"><%= settings.promo3Code || 'INAAYAWORLD26' %></p>
-        <a class="btn offer-btn" href="/shop">Shop Now →</a>
-      </div>
-      <img class="offer-img" src="/images/offer-girl.webp" alt="INAAYA WORLD special offer" loading="lazy">
-    </aside>
+    <aside class="offer-banner offer-banner-new"><a href="/shop"><img src="/images/offer-banner-new.webp" alt="INAAYA WORLD 5% OFF INAAYAWORLD26" loading="lazy"></a></aside>
   </div>
   <% } %>
 </section>
