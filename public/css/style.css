@@ -752,3 +752,52 @@ input:focus,textarea:focus,select:focus{outline:2px solid #F8C9DC;border-color:#
 
 .hero-arch.hero-photo{padding:0;overflow:hidden;max-width:560px}
 .hero-arch.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== Reference-match fixes (17 Dec 2026) ===== */
+.announce-bar{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;font-size:13px;padding:8px 22px}
+@media(max-width:900px){.announce-welcome{display:none}}
+@media(max-width:640px){.announce-bar .announce-hide{display:none}}
+.main-nav .logo{height:78px}
+.nav-row nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.nav-row nav::-webkit-scrollbar{display:none}
+.nav-row nav a{padding:11px 13px;font-size:14.5px}
+.nav-row nav a:first-child{background:#850B4B;color:#fff}
+.track-pill{position:static;margin:5px 0 5px auto;flex:none}
+@media(max-width:760px){.main-nav .logo{height:56px}.track-pill{margin:5px 0}}
+/* Hero: photo large right, highlights one row, floral feel */
+.home-hero-inner{grid-template-columns:1.05fr .95fr;padding:0 22px;min-height:520px}
+.home-hero-text{padding:52px 0}
+.hero-highlights{flex-wrap:nowrap;gap:22px}
+.hero-highlights span{font-size:23px;gap:8px}
+.hero-highlights small{font-size:13px}
+.home-hero-art{align-self:stretch;display:flex}
+.hero-arch.hero-photo{max-width:none;width:100%;border-radius:280px 0 0 0;border:none;box-shadow:-24px 0 60px rgba(133,11,75,.14)}
+@media(max-width:900px){
+  .home-hero-inner{grid-template-columns:1fr;min-height:0;padding:0 18px}
+  .home-hero-text{padding:38px 0 8px}
+  .hero-arch.hero-photo{border-radius:180px 180px 24px 24px;height:360px;margin-bottom:30px}
+  .hero-highlights{flex-wrap:wrap}
+}
+/* Category tiles one row desktop */
+.cat-shortcut img{height:104px}
+@media(max-width:1000px){.cat-shortcuts{grid-template-columns:repeat(5,1fr)}}
+/* Offer banner with photo right */
+.offer-banner{flex-direction:row;text-align:left;padding:0;overflow:hidden;gap:0}
+.offer-text{padding:28px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.offer-img{width:44%;align-self:stretch;object-fit:cover}
+@media(max-width:1100px){.best-layout{grid-template-columns:minmax(0,1fr) 300px}.best-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.best-layout{grid-template-columns:1fr}.best-grid{grid-template-columns:repeat(2,1fr)}}
+/* Slim newsletter bar */
+.newsletter-bar{background:linear-gradient(90deg,#FDEAF2,#F8C9DC);border-top:1px solid #F3D3E0;border-bottom:1px solid #F3D3E0;margin-top:44px}
+.newsletter-bar-inner{max-width:1360px;margin:auto;padding:20px 22px;display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.newsletter-label{display:flex;align-items:center;gap:14px}
+.newsletter-icon{background:#850B4B;color:#fff;border-radius:12px;padding:12px 16px;font-size:20px}
+.newsletter-label b{display:block;color:#850B4B;font-size:17px}
+.newsletter-label small{color:#777777}
+.newsletter-bar .newsletter-form{flex:1;display:flex;gap:10px;min-width:260px}
+.newsletter-bar .newsletter-form input{flex:1;border:1.5px solid #F0D9E4;border-radius:999px;padding:13px 20px;font-family:inherit;font-size:15px;background:#fff;min-width:0}
+.newsletter-bar .newsletter-form .btn{border-radius:999px;padding:13px 30px}
+.follow-us{display:flex;align-items:center;gap:10px;color:#850B4B}
+.follow-us a{width:38px;height:38px;border-radius:50%;background:#850B4B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+footer{margin-top:0}
+.wa-float{padding:11px 18px;font-size:14px;z-index:60}
