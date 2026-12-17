@@ -396,3 +396,7 @@ body{background:linear-gradient(180deg,#fff7fa,#fff)}
 .item{border-radius:20px;padding:14px}
 .item img{border-radius:16px}
 .checkout{border-radius:18px;padding:16px;font-size:17px}
+.drawer{background:linear-gradient(180deg,#fff0f5,#fff)}
+.drawer-head h3{font-size:28px;color:#7a103f}
+.item{border-radius:22px;box-shadow:0 10px 30px rgba(122,16,63,.12)}
+.checkout{background:#8e1248;color:#fff}
