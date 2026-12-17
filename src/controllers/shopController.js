@@ -54,7 +54,10 @@ export const home = (req, res) => {
   const byFlag = (flag) => visible.filter(p => p[flag]);
   const newArrivals = sortProducts([...byFlag('isNew'),
     ...visible.filter(p => !p.isNew)], 'newest').slice(0, 8);
-  const bestSellers = sortProducts(visible.filter(p => p.bestSeller || sold.get(p.id)), 'best').slice(0, 8);
+  const fashionFirst = ['Saree','Girls Clothing','Boys Clothing','Kurti','Three Piece','Abaya','Panjabi','Baby Clothing','Kids Dress','Dresses'];
+  const bestSellers = visible.filter(p => p.bestSeller || sold.get(p.id))
+    .sort((a,b) => (sold.get(b.id)||0)-(sold.get(a.id)||0)
+      || (fashionFirst.indexOf(a.cat)+1||99)-(fashionFirst.indexOf(b.cat)+1||99)).slice(0, 8);
   const trending = sortProducts(byFlag('trending'), 'newest').slice(0, 8);
   const offers = visible.filter(p => p.old > p.price)
     .sort((a, b) => (b.old - b.price) - (a.old - a.price)).slice(0, 8);
