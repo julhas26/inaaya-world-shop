@@ -21,10 +21,10 @@
         <a class="nav-icon-link" href="/auth?tab=login"><span class="nav-icon">👤</span><small>My Account</small></a>
       <% } %>
       <a class="nav-icon-link" href="/wishlist" aria-label="Wishlist">
-        <span class="nav-icon">♡<span id="wishCount" class="count-badge" hidden>0</span></span><small>Wishlist</small>
+        <span class="nav-icon">♡</span><small>Wishlist (<span id="wishCount">0</span>)</small>
       </a>
       <a class="nav-icon-link" href="/cart" aria-label="Shopping bag">
-        <span class="nav-icon">👜<span id="cartCount" class="count-badge">0</span></span><small>Cart</small>
+        <span class="nav-icon">👜</span><small>Cart (<span id="cartCount">0</span>)</small>
       </a>
     </div>
   </div>
@@ -39,8 +39,7 @@
       <a href="/beauty">Beauty</a>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
-      <% if (!user) { %><a href="/auth?tab=login">Login</a><a href="/auth?tab=reg">Sign Up</a><% } %>
+      <a class="track-pill" href="/track">📍 Track Your Order</a>
     </nav>
-    <a class="track-pill" href="/track">📍 Track Your Order</a>
   </div>
 </header>

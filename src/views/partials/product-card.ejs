@@ -2,8 +2,9 @@
   <a href="/product/<%= p.id %>" class="thumb-link">
     <% if (p.images && p.images.length) { %>
       <img class="thumb-img" src="<%= p.images[0] %>" alt="<%= p.name %>" loading="lazy">
-    <% } else { %>
-      <div class="thumb" style="background:linear-gradient(135deg,<%= p.c1 %>,<%= p.c2 %>)"><span><%= p.cat %></span></div>
+    <% } else { const catImg = {'Saree':'cat-saree','Girls Clothing':'cat-girls-dress','Kids Dress':'cat-girls-dress','Boys Clothing':'cat-boys-fashion','Kurti':'cat-kurti','Tops & Blouse':'cat-kurti','Three Piece':'cat-kurti','Dresses':'cat-girls-dress','Abaya':'cat-abaya','Borka':'cat-abaya','Hijab':'cat-hijab','Kids Hijab':'cat-hijab','Kids Abaya':'cat-hijab','Baby Clothing':'cat-baby-dress','Baby Clothes':'cat-baby-dress','Panjabi':'cat-mens-fashion','Shirt':'cat-mens-fashion','T-Shirt':'cat-mens-fashion','Cosmetics':'cat-beauty','Skincare':'cat-beauty','Hair Care':'cat-beauty','Fragrance':'cat-beauty','Personal Care':'cat-beauty','Toys':'cat-kids-set','Kids Shoes':'cat-kids-set','Kids Bags':'cat-kids-set','School Items':'cat-kids-set'}[p.cat]; %>
+      <% if (catImg) { %><img class="thumb-img" src="/images/<%= catImg %>.webp" alt="<%= p.name %>" loading="lazy">
+      <% } else { %><div class="thumb" style="background:linear-gradient(135deg,<%= p.c1 %>,<%= p.c2 %>)"><span><%= p.cat %></span></div><% } %>
     <% } %>
     <% if (p.old > p.price) { %><span class="sale-badge">−<%= Math.round((1-p.price/p.old)*100) %>%</span><% } %>
     <% if (p.isNew) { %><span class="new-badge">New</span><% } %>
