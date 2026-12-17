@@ -883,3 +883,6 @@ footer{margin-top:0}
 /* Shop Now button higher */
 .hero-highlights{margin-bottom:16px}
 .home-hero-text .btn,.home-hero-text a.btn{margin-top:-6px}
+/* Hero image toward center */
+.hero-slide,.hero-slide:first-child{object-position:68% 18%}
+@media(max-width:900px){.hero-slide{object-position:70% 15%}}
