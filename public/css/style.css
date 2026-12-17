@@ -970,3 +970,8 @@ footer{margin-top:0}
 .card{border:1px solid #f0d9b5}
 .home-hero{box-shadow:inset 0 -3px 0 #D4AF37}
 .offer-banner{border:2px solid #D4AF37}
+/* Colourful women-friendly */
+.home-hero{background:linear-gradient(120deg,#fff0f6,#ffe3ef 45%,#f3e8ff)}
+.cat-shortcut:nth-child(odd){background:linear-gradient(160deg,#fff,#ffeef6)}
+.cat-shortcut:nth-child(even){background:linear-gradient(160deg,#fff,#f6ecff)}
+.section-head h2{color:#850B4B}
