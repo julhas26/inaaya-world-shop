@@ -924,3 +924,5 @@ footer{margin-top:0}
 /* Shop Now floating higher */
 .hero-highlights{margin-bottom:4px}
 .home-hero-text .btn,.home-hero-text a.btn{transform:translateY(-8px);box-shadow:0 14px 30px rgba(133,11,75,.38),0 4px 10px rgba(133,11,75,.25);border:2px solid rgba(212,175,55,.85)}
+/* Shop Now higher still */
+.home-hero-text .btn,.home-hero-text a.btn{transform:translateY(-26px)}
