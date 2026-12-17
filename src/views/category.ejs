@@ -1,5 +1,10 @@
 <%- include('partials/head',{title: title + ' — INAAYA WORLD', description: title + ' premium family fashion at INAAYA WORLD Bangladesh.'}) %>
 <%- include('partials/header') %>
+<section class="page-banner"><div class="page-banner-inner">
+  <p class="breadcrumb"><a href="/">Home</a> › <a href="/shop">Shop</a> › <span><%= title %></span></p>
+  <h1><%= title %></h1>
+  <p>Premium <%= title.toLowerCase() %> fashion — delivered all over Bangladesh for a flat ৳<%= settings.deliveryInside %> delivery charge.</p>
+</div></section>
 <div class="cat-layout">
   <aside class="cat-sidebar">
     <h2><%= title %></h2>

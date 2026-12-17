@@ -1,4 +1,9 @@
 <%- include('partials/head',{title:'Cash Memo '+order.billNo+' — INAAYA WORLD'}) %>
+<div class="order-confirm-banner">
+  <h1>✓ Order Placed Successfully</h1>
+  <p>Thank you for shopping with INAAYA WORLD. Your Order ID is <b><%= order.billNo %></b> — keep it for tracking.
+  <% if (order.paymentStatus !== 'Payment Verified') { %>Your payment is <b>Pending Verification</b> until our admin confirms your TrxID.<% } %></p>
+</div>
 <div class="memo-toolbar">
   <button class="gold-btn" onclick="window.print()">Download Memo (PDF)</button>
   <a class="dark-btn" href="/track">Track Order</a>
@@ -16,7 +21,7 @@
     <div><b>Customer:</b> <span><%= order.customer %></span></div>
     <div><b>Phone:</b> <span><%= order.phone %></span></div>
     <div><b>Payment:</b> <span><%= order.paymentMethod||'Cash on Delivery' %><% if(order.trxId){ %> (TrxID: <%= order.trxId %>)<% } %></span></div>
-    <div><b>Payment Status:</b> <span><%= (order.paymentMethod||'').startsWith('Online Payment') ? 'PAID' : 'Delivery charge ৳150 advance, Due ৳'+(order.total-150) %></span></div>
+    <div><b>Payment Status:</b> <span><%= order.paymentStatus||'Payment Pending Verification' %><% if(!(order.paymentMethod||'').startsWith('Online Payment')){ %> — Delivery charge ৳<%= order.delivery %> advance, Due ৳<%= order.subtotal-order.discount %><% } %></span></div>
     <div style="grid-column:1/3"><b>Address:</b> <span style="min-width:480px"><%= order.address %></span></div>
   </div>
   <table class="memo-table">
@@ -34,7 +39,7 @@
       <div class="row"><span>Delivery Charge</span><b>৳<%= order.delivery %></b></div>
       <div class="row"><span>Discount</span><b>−৳<%= order.discount %></b></div>
       <div class="row grand"><span>TOTAL</span><span>৳<%= order.total %></span></div>
-      <% if(!(order.paymentMethod||'').startsWith('Online Payment')){ %><div class="row"><span>Due (Product Price)</span><b>৳<%= order.subtotal-order.discount %></b></div><% } else { %><div class="row"><span>PAID</span><b>৳<%= order.total %></b></div><% } %>
+      <% if(!(order.paymentMethod||'').startsWith('Online Payment')){ %><div class="row"><span>Due (Product Price)</span><b>৳<%= order.subtotal-order.discount %></b></div><% } else if(order.paymentStatus==='Payment Verified'){ %><div class="row"><span>PAID</span><b>৳<%= order.total %></b></div><% } else { %><div class="row"><span>Payment</span><b>Pending Verification</b></div><% } %>
     </div>
   </div>
   <div class="thanks"><b>Thank you for shopping with INAAYA WORLD</b><br><i>Style for Every Generation ♡</i></div>

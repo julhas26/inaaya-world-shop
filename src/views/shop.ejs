@@ -1,9 +1,11 @@
 <%- include('partials/head',{title:'Shop All Products — INAAYA WORLD', description:'Shop premium family fashion at INAAYA WORLD — women, men, kids and baby clothing delivered all over Bangladesh.'}) %>
 <%- include('partials/header') %>
+<section class="page-banner"><div class="page-banner-inner">
+  <p class="breadcrumb"><a href="/">Home</a> › <span>Shop</span></p>
+  <h1>All Products</h1>
+  <p>Every item, one place — search, filter and sort your way</p>
+</div></section>
 <section class="section">
-  <p class="eyebrow center">INAAYA WORLD Shop</p>
-  <h2 data-aos="fade-up">All Products</h2>
-  <p class="sub" data-aos="fade-up">Every item, one place — search, filter and sort your way</p>
   <%- include('partials/filter-bar',{showCatFilter:true}) %>
   <% if (!products.length) { %>
     <div class="empty-state"><p class="empty-title">New collection coming soon</p>

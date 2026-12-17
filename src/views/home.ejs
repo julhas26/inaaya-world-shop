@@ -1,22 +1,92 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
 
-<section class="hero">
-  <div class="hero-text">
-    <p class="eyebrow gs-reveal">Premium Family Fashion • Bangladesh</p>
-    <h1 class="gs-reveal">Style for <em>Every Generation</em></h1>
-    <p class="gs-reveal">Luxury clothing for women, men, kids and baby — elegant design, honest quality and luxury packaging, delivered all over Bangladesh.</p>
-    <div class="gs-reveal"><a class="btn" href="/shop">Shop Now</a><a class="btn ghost" href="#departments">Explore Collections</a></div>
-    <div class="hero-points gs-reveal"><span>Cash on Delivery</span><span>bKash / Nagad / Rocket</span><span>Nationwide Delivery</span></div>
+<section class="home-hero">
+  <div class="home-hero-inner">
+    <div class="home-hero-text">
+      <p class="hero-script gs-reveal">Welcome to</p>
+      <h1 class="gs-reveal">INAAYA WORLD</h1>
+      <p class="hero-tagline gs-reveal">Dress Your Family with Love ♡</p>
+      <div class="hero-highlights gs-reveal">
+        <span>◆<small>Premium<br>Quality</small></span>
+        <span>🛡<small>Secure<br>Shopping</small></span>
+        <span>🚚<small>Fast<br>Delivery</small></span>
+        <span>🎧<small>24/7<br>Support</small></span>
+      </div>
+      <a class="btn hero-btn gs-reveal" href="/shop">Shop Now →</a>
+    </div>
+    <div class="home-hero-art gs-float">
+      <div class="hero-arch"><img src="/images/logo.png" alt="INAAYA WORLD — Premium Family Fashion"></div>
+    </div>
   </div>
-  <div class="logo-card gs-float"><img src="/images/logo.png" alt="INAAYA WORLD — Style for Every Generation"></div>
 </section>
-<div class="strip">Delivery Charge Advance (bKash/Nagad/Rocket) &nbsp;•&nbsp; Cash on Delivery &nbsp;•&nbsp; Luxury Packaging &nbsp;•&nbsp; Coupon: <%= settings.promo1Code %></div>
+
+<section class="section cat-shortcuts-section">
+  <div class="cat-shortcuts">
+    <% const shortcuts = [
+      ['Saree','/women?cat=Saree','Saree'],['Girls Dress','/kids?cat=Girls%20Clothing','Girls Clothing'],
+      ['Boys Fashion','/kids?cat=Boys%20Clothing','Boys Clothing'],['Kurti','/women?cat=Kurti','Kurti'],
+      ['Abaya','/women?cat=Abaya','Abaya'],['Hijab','/women?cat=Hijab','Hijab'],
+      ['Baby Dress','/baby?cat=Baby%20Clothing','Baby Clothing'],["Men's Fashion",'/men','Panjabi'],
+      ['Beauty','/beauty','Cosmetics']
+    ]; %>
+    <% shortcuts.forEach(([label, href, cat]) => { const p = products.find(x => x.cat === cat && x.images && x.images.length); %>
+    <a class="cat-shortcut" href="<%= href %>">
+      <% if (p) { %><img src="<%= p.images[0] %>" alt="<%= label %>" loading="lazy">
+      <% } else { %><span class="cat-shortcut-fallback">✿</span><% } %>
+      <small><%= label %></small>
+    </a>
+    <% }) %>
+    <a class="cat-shortcut view-all" href="/shop"><span class="cat-shortcut-fallback">▦</span><small>View All →</small></a>
+  </div>
+</section>
+
+<section class="section product-section">
+  <div class="section-head"><h2>Best Sellers 🔥</h2><a href="/shop?sort=best">View All →</a></div>
+  <% if (!bestSellers.length) { %>
+    <div class="empty-state"><p class="empty-title">New collection coming soon</p>
+    <p>We are preparing beautiful new pieces for you.</p><a class="btn ghost" href="/shop">Browse the Shop</a></div>
+  <% } else { %>
+  <div class="best-layout">
+    <div class="grid best-grid">
+      <% bestSellers.slice(0,4).forEach(p=>{ %><%- include('partials/product-card',{p}) %><% }) %>
+    </div>
+    <aside class="offer-banner">
+      <span class="offer-ribbon">Special Offer</span>
+      <p class="offer-big">5% OFF</p>
+      <p>On website orders with code</p>
+      <p class="offer-code"><%= settings.promo3Code || 'INAAYAWORLD26' %></p>
+      <a class="btn offer-btn" href="/shop">Shop Now →</a>
+    </aside>
+  </div>
+  <% } %>
+</section>
+
+<% const sections = [
+  ['New Arrivals','Fresh pieces, just added', newArrivals, '/shop?sort=newest'],
+  ['Trending Now','What everyone is looking at', trending, '/shop'],
+  ['Special Offers','Premium pieces at special prices', offers, '/shop']
+]; %>
+<% sections.forEach(([title, sub, list, href])=>{ %>
+<section class="section product-section">
+  <div class="section-head"><h2><%= title %></h2><a href="<%= href %>">View All →</a></div>
+  <p class="sub left"><%= sub %></p>
+  <% if (!list.length) { %>
+    <div class="empty-state"><p class="empty-title">New collection coming soon</p>
+    <p>We are preparing beautiful new pieces for you. Follow us and be the first to shop.</p>
+    <a class="btn ghost" href="/shop">Browse the Shop</a></div>
+  <% } else { %>
+  <div class="grid">
+    <% list.forEach(p=>{ %><%- include('partials/product-card',{p}) %><% }) %>
+  </div>
+  <% } %>
+</section>
+<% }) %>
 
 <section class="section" id="departments">
   <p class="eyebrow center">Featured Categories</p>
-  <h2 data-aos="fade-up">Shop for the Whole Family</h2>
-  <p class="sub" data-aos="fade-up">Women, men, kids &amp; baby — one premium destination</p>
+  <h2>Shop for the Whole Family</h2>
+  <p class="sub">Women, men, kids, baby &amp; beauty — one premium destination</p>
   <div class="dept-grid">
     <% departments.forEach((d,i)=>{ %>
     <a class="dept-card dept-<%= d.key %>" href="<%= d.path %>" data-aos="zoom-in" data-aos-delay="<%= i*80 %>">
@@ -26,40 +96,16 @@
   </div>
 </section>
 
-<% const sections = [
-  ['New Arrivals','Fresh pieces, just added', newArrivals],
-  ['Best Sellers','Loved most by our customers', bestSellers],
-  ['Trending Now','What everyone is looking at', trending],
-  ['Special Offers','Premium pieces at special prices', offers]
-]; %>
-<% sections.forEach(([title, sub, list])=>{ %>
-<section class="section product-section">
-  <p class="eyebrow center">INAAYA WORLD</p>
-  <h2 data-aos="fade-up"><%= title %></h2>
-  <p class="sub" data-aos="fade-up"><%= sub %></p>
-  <% if (!list.length) { %>
-    <div class="empty-state" data-aos="fade-up">
-      <p class="empty-title">New collection coming soon</p>
-      <p>We are preparing beautiful new pieces for you. Follow us and be the first to shop.</p>
-      <a class="btn ghost" href="/shop">Browse the Shop</a>
-    </div>
-  <% } else { %>
-  <div class="grid">
-    <% list.forEach(p=>{ %><%- include('partials/product-card',{p}) %><% }) %>
+<section class="section why-section">
+  <p class="eyebrow center">Why Choose INAAYA WORLD</p>
+  <h2>Premium Quality, Honest Service</h2>
+  <div class="bag-trust why-trust">
+    <div><span class="why-icon">◆</span><span>Premium Quality<br>Fashion</span></div>
+    <div><span class="why-icon">🚚</span><span>Fast Delivery<br>Across Bangladesh</span></div>
+    <div><span class="why-icon">🛡</span><span>Secure &amp; Trusted<br>Shopping</span></div>
+    <div><span class="why-icon">♡</span><span>Happy Customers<br>Always</span></div>
   </div>
-  <% } %>
-</section>
-<% }) %>
-
-<section class="section">
-  <p class="eyebrow center">Featured Collections</p>
-  <h2 data-aos="fade-up">Collections for Every Occasion</h2>
-  <p class="sub" data-aos="fade-up">From festive saree and panjabi to everyday comfort for kids &amp; baby</p>
-  <div class="cats">
-    <% [['Women','/women','Saree • Three Piece • Abaya • Hijab'],['Men','/men','Panjabi • Shirt • T-Shirt'],['Kids','/kids','Girls • Boys • Shoes • Toys'],['Baby','/baby','Clothing • Care • Feeding']].forEach((c,i)=>{ %>
-    <a class="cat" href="<%= c[1] %>" data-aos="zoom-in" data-aos-delay="<%= i*70 %>"><%= c[0] %><small><%= c[2] %></small></a>
-    <% }) %>
-  </div>
+  <p class="sub">Cash on Delivery available — pay only the ৳<%= settings.deliveryInside %> delivery charge in advance by bKash, Nagad or Rocket Send Money, and the product amount when you receive your parcel.</p>
 </section>
 
 <section class="section story" id="story">
@@ -74,9 +120,9 @@
 
 <section class="section" id="reviews">
   <p class="eyebrow center">Customer Reviews</p>
-  <h2 data-aos="fade-up">What Our Customers Say</h2>
+  <h2>What Our Customers Say</h2>
   <% if (!reviews.length) { %>
-    <div class="empty-state" data-aos="fade-up">
+    <div class="empty-state">
       <p class="empty-title">Reviews coming soon</p>
       <p>Real customer reviews will appear here after our first orders are delivered. We never publish fake reviews.</p>
     </div>
@@ -96,12 +142,12 @@
 <section class="section newsletter" id="newsletter">
   <div class="newsletter-card" data-aos="fade-up">
     <p class="eyebrow center">Newsletter</p>
-    <h2>Be First to Know</h2>
-    <p class="sub">New arrivals, special offers and festive collections — straight to your inbox.</p>
+    <h2>Subscribe to Our Newsletter</h2>
+    <p class="sub">Get the latest updates and exclusive offers.</p>
     <% if (newsletterMsg==='ok') { %><p class="ok-msg">Thank you! You are subscribed to INAAYA WORLD updates.</p><% } %>
     <% if (newsletterMsg==='invalid') { %><p class="err">Please enter a valid email address.</p><% } %>
     <form class="newsletter-form" method="post" action="/newsletter">
-      <input type="email" name="email" placeholder="Your email address" required aria-label="Email address">
+      <input type="email" name="email" placeholder="Enter your email address" required aria-label="Email address">
       <button class="btn" type="submit">Subscribe</button>
     </form>
   </div>

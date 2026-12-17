@@ -8,10 +8,11 @@
     <button class="main-btn" type="submit">Track Order</button>
   </form>
   <% if (error) { %><div class="err"><%= error %></div><% } %>
-  <% if (order) { const idx={'Pending':0,'Confirmed':1,'Dispatched':2,'Delivered & Paid':3}[order.status]??0; %>
+  <% if (order) { const idx={'Pending':1,'Confirmed':2,'Dispatched':3,'Delivered & Paid':4,'Returned':4}[order.status]??0; %>
   <div class="steps">
     <p style="text-align:center">Order ID: <b class="purple"><%= order.billNo %></b> • Total Bill: <b>৳<%= order.total %></b></p>
-    <% [['Order Placed','We have received your order'],['Confirmed','Your order is confirmed'],['On the Way','Your parcel has left our store for delivery'],['Delivered','You have received your parcel']].forEach((s,i)=>{ %>
+    <p style="text-align:center" class="muted">Payment: <%= order.paymentMethod||'Cash on Delivery' %> • <%= order.paymentStatus||'Payment Pending Verification' %><% if(!(order.paymentMethod||'').startsWith('Online Payment')){ %> • Pay on Delivery: <b>৳<%= order.subtotal-order.discount %></b><% } %></p>
+    <% [['Order Placed','We have received your order'],['Advance Payment Verification','We verify your delivery-charge payment'],['Confirmed / Processing','Your order is confirmed and being prepared'],['Out for Delivery','Your parcel is on the way'],['Delivered','You have received your parcel']].forEach((s,i)=>{ %>
     <div class="step <%= i<=idx?'done':'' %>"><div class="dot"><%= i<=idx?'✓':i+1 %></div>
       <div><b><%= s[0] %></b><small><%= s[1] %></small></div></div>
     <% }) %>

@@ -1,7 +1,7 @@
 <%- include('partials/head') %>
 <%- include('partials/header') %>
 <div class="wrap wide">
-  <p class="crumb"><a href="/shop">Shop</a> / <a href="/shop?cat=<%= encodeURIComponent(product.cat) %>"><%= product.cat %></a> / <%= product.name %></p>
+  <p class="crumb"><a href="/">Home</a> / <a href="/shop">Shop</a> / <a href="/shop?cat=<%= encodeURIComponent(product.cat) %>"><%= product.cat %></a> / <%= product.name %></p>
   <div class="product-layout">
     <div class="gallery" data-aos="fade-up">
       <% if (product.images.length) { %>
@@ -83,7 +83,11 @@
         <% } %>
         <button class="wish-btn inline" onclick="toggleWish(<%= product.id %>,this)" aria-label="Add to wishlist">♡ Wishlist</button>
       </div>
-      <p class="muted delivery-note">Delivery charge advance by bKash/Nagad/Rocket Send Money (<%= settings.phoneDisplay %>) with TrxID. Product price on delivery, or full advance. All over Bangladesh ৳150.</p>
+      <div class="product-perks">
+        <p>🚚 <b>Delivery:</b> Flat ৳<%= settings.deliveryInside %> all over Bangladesh. Delivery charge advance by bKash/Nagad/Rocket Send Money (<%= settings.phoneDisplay %>) with TrxID; product price on delivery or full advance.</p>
+        <p>↩ <b>Return:</b> Damaged or wrong product? Contact us on WhatsApp within 48 hours with a photo. <a href="/return">Return Policy</a></p>
+        <p>🛡 <b>Secure Shopping:</b> Payment stays Pending Verification until our admin confirms your TrxID.</p>
+      </div>
     </div>
   </div>
 

@@ -1,4 +1,4 @@
-<%- include('partials/head',{title:({terms:'Terms & Conditions',privacy:'Privacy Policy',about:'About Us',contact:'Contact Us',return:'Return & Exchange Policy'}[kind]||'INAAYA WORLD')+' — INAAYA WORLD'}) %>
+<%- include('partials/head',{title:({terms:'Terms & Conditions',privacy:'Privacy Policy',about:'About Us',contact:'Contact Us',return:'Return & Exchange Policy',faq:'FAQ',shipping:'Shipping Policy'}[kind]||'INAAYA WORLD')+' — INAAYA WORLD'}) %>
 <%- include('partials/header') %>
 <div class="auth-box" style="max-width:760px;text-align:left">
 <% if(kind==='terms'){ %>
@@ -18,8 +18,26 @@
 <p>We believe every generation deserves beautiful, comfortable and trustworthy fashion at a fair price.</p>
 <% } else if(kind==='contact'){ %>
 <h1>Contact Us</h1>
-<p>WhatsApp / Phone: <a href="https://wa.me/8801729860253">01729-860253</a></p>
+<p>WhatsApp / Phone: <a href="https://wa.me/8801729860253"><%= settings.phoneDisplay %></a></p>
 <p>Message us anytime for order help, product questions or delivery updates. We reply as soon as possible.</p>
+<form class="contact-form" onsubmit="event.preventDefault();var n=document.getElementById('cfName').value,m=document.getElementById('cfMsg').value;window.open('https://wa.me/88<%= settings.phone %>?text='+encodeURIComponent('Hello INAAYA WORLD, I am '+n+'. '+m),'_blank')">
+<label>Your name<input id="cfName" required placeholder="Your name"></label>
+<label>Your message<textarea id="cfMsg" rows="4" required placeholder="How can we help?"></textarea></label>
+<button class="main-btn" type="submit">Send via WhatsApp</button>
+</form>
+<% } else if(kind==='faq'){ %>
+<h1>Frequently Asked Questions</h1>
+<h3>How do I order?</h3><p>Add products to your bag, go to checkout, fill in your delivery details and pay the delivery charge in advance.</p>
+<h3>What is the delivery charge?</h3><p>Flat ৳<%= settings.deliveryInside %> all over Bangladesh — inside Dhaka, outside Dhaka and every district.</p>
+<h3>How do I pay?</h3><p>Cash on Delivery: pay only the ৳<%= settings.deliveryInside %> delivery charge in advance by bKash, Nagad or Rocket Send Money to <%= settings.phoneDisplay %>, and the product amount when you receive your parcel. Or pay the full amount online by Send Money.</p>
+<h3>Is there a discount code?</h3><p>Use code <b><%= settings.promo3Code || 'INAAYAWORLD26' %></b> for 5% off website orders. No discount without the code.</p>
+<h3>How do I track my order?</h3><p>Use the <a href="/track">Track Your Order</a> page with your Order ID or phone number.</p>
+<h3>What if I receive a damaged or wrong product?</h3><p>Contact us on WhatsApp within 48 hours with a photo — see our <a href="/return">Return Policy</a>.</p>
+<% } else if(kind==='shipping'){ %>
+<h1>Shipping Policy</h1>
+<p>We deliver all over Bangladesh. Delivery charge is a flat <b>৳<%= settings.deliveryInside %></b> for every district — inside Dhaka, outside Dhaka, everywhere.</p>
+<p>The delivery charge must be paid in advance by bKash, Nagad or Rocket Send Money to <%= settings.phoneDisplay %> with your TrxID at checkout. Once the delivery charge is sent, it cannot be refunded.</p>
+<p>Delivery time depends on your location and the courier service. You can follow your parcel on the <a href="/track">Track Your Order</a> page.</p>
 <% } else if(kind==='return'){ %>
 <h1>Return &amp; Exchange Policy</h1>
 <p>If you receive a damaged or wrong product, contact us on WhatsApp (01729-860253) within 48 hours with a photo. We will arrange a replacement or refund as applicable.</p>
