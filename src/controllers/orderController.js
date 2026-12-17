@@ -9,10 +9,10 @@ export const checkout = (req, res) => {
   if (!cart.length) return res.redirect('/shop');
   // Delivery charge is paid in advance by bKash/Nagad Send Money (01729860253):
   // TrxID is required; product price is paid on delivery or in full advance.
-  if (!req.body.agree) return res.redirect('/?cart=open&error=terms');
-  if (!String(trxId || '').trim() || String(trxId).trim().length < 6) return res.redirect('/?cart=open&error=trxid');
-  if (!/^01[3-9]\d{8}$/.test(String(phone||'').trim())) return res.redirect('/?cart=open&error=phone');
-  if (!String(address||'').trim() || String(address).trim().length < 10) return res.redirect('/?cart=open&error=address');
+  if (!req.body.agree) return res.redirect('/checkout?error=terms');
+  if (!String(trxId || '').trim() || String(trxId).trim().length < 6) return res.redirect('/checkout?error=trxid');
+  if (!/^01[3-9]\d{8}$/.test(String(phone||'').trim())) return res.redirect('/checkout?error=phone');
+  if (!String(address||'').trim() || String(address).trim().length < 10) return res.redirect('/checkout?error=address');
   const dup = getDB().orders.find(o => o.trxId === String(trxId).trim());
   if (dup) return res.redirect('/memo/' + dup.billNo);
   const lines = [];
