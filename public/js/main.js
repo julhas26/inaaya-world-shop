@@ -95,7 +95,7 @@ function renderCart() {
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   set('subTotal', '৳' + sub); set('delCharge', '৳' + delivery);
   set('disAmt', '−৳' + discount); var total=sub+delivery-discount; set('grandTotal', '৳' + total);
-  var pm=document.getElementById('paymentMethod')?.value||''; var full=pm.startsWith('Full Payment');
+  var pm=document.getElementById('paymentMethod')?.value||''; var full=pm.startsWith('Online Payment');
   set('payNow','৳'+(full?total:delivery)); set('payLater','৳'+(full?0:total-delivery));
 }
 function prepareCheckout() {
