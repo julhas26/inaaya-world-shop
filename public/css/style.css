@@ -832,3 +832,8 @@ footer{margin-top:0}
 }
 .hero-slide{object-position:82% center}
 .hero-slide:first-child{object-position:62% center}
+/* Hero position final */
+.home-hero-inner{grid-template-columns:1fr 1.08fr}
+.hero-slide{object-position:74% center}
+.hero-slide:first-child{object-position:58% center}
+@media(max-width:900px){.home-hero-inner{grid-template-columns:1fr}.hero-slide{object-position:70% center}}
