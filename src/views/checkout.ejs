@@ -1,0 +1,181 @@
+<%- include('partials/head',{title:'Checkout — INAAYA WORLD'}) %>
+<%- include('partials/header') %>
+<div class="bag-topbar co-topbar">
+  <span>🎁 Premium Family Fashion</span><span class="co-top-sep">|</span>
+  <span>🚚 Across Bangladesh</span><span class="co-top-sep">|</span>
+  <span>🛡 Secure &amp; Trusted</span>
+  <span class="bag-topbar-links"><span>Welcome to INAAYA WORLD ♡</span></span>
+</div>
+
+<main class="bag-wrap co-wrap">
+  <ol class="co-steps" aria-label="Checkout progress">
+    <li class="done"><span>1</span><small>Cart</small></li>
+    <li class="active"><span>2</span><small>Checkout</small></li>
+    <li><span>3</span><small>Payment</small></li>
+    <li><span>4</span><small>Order Confirmed</small></li>
+  </ol>
+
+  <div class="co-title">
+    <span class="bag-hero-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 7V6a6 6 0 1 1 12 0v1h3l-1.2 14.1a1 1 0 0 1-1 .9H5.2a1 1 0 0 1-1-.9L3 7h3zm2 0h8V6a4 4 0 1 0-8 0v1z"/></svg></span>
+    <div>
+      <h1>Checkout</h1>
+      <p>Choose your payment method to complete your order.</p>
+    </div>
+  </div>
+
+  <% if (typeof error !== 'undefined' && error) { %>
+  <p class="co-error" role="alert">
+    <% if (error === 'terms') { %>Please agree to the Terms &amp; Conditions and Privacy Policy.
+    <% } else if (error === 'trxid') { %>Please enter a valid Transaction ID (TrxID) after sending the money.
+    <% } else if (error === 'phone') { %>Please enter a valid 11-digit mobile number (01XXXXXXXXX).
+    <% } else if (error === 'address') { %>Please write your complete delivery address.
+    <% } else { %>Something was missing — please check the form and try again.<% } %>
+  </p>
+  <% } %>
+
+  <div id="coEmpty" class="bag-empty" hidden>
+    <span class="bag-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 7V6a6 6 0 1 1 12 0v1h3l-1.2 14.1a1 1 0 0 1-1 .9H5.2a1 1 0 0 1-1-.9L3 7h3zm2 0h8V6a4 4 0 1 0-8 0v1z"/></svg></span>
+    <h2>Your Shopping Bag is Empty</h2>
+    <p>Discover something beautiful for your family.</p>
+    <a class="bag-start-btn" href="/shop">Start Shopping</a>
+  </div>
+
+  <form id="coMain" method="post" action="/checkout" onsubmit="return prepareCheckout()" hidden>
+    <input type="hidden" name="items" id="coItemsField">
+    <input type="hidden" name="promo" id="coPromo">
+    <input type="hidden" name="paymentMethod" id="coPaymentMethod" value="Cash on Delivery">
+    <input type="hidden" name="zone" value="<%= settings.deliveryInside %>">
+    <div class="bag-grid co-grid">
+      <div class="bag-left">
+        <section class="co-card co-delivery">
+          <h2>Delivery Details</h2>
+          <div class="co-fields">
+            <label>Customer name<input name="name" value="<%= user?user.name:'' %>" placeholder="Your full name" required></label>
+            <label>Phone number<input name="phone" value="<%= user?user.phone:'' %>" placeholder="01XXXXXXXXX" required></label>
+            <label>District<input name="district" placeholder="District" required></label>
+            <label>Upazila / Thana<input name="upazila" placeholder="Upazila / Thana" required></label>
+            <label class="co-wide">Complete delivery address<textarea name="address" rows="2" placeholder="House, road, area…" required><%= user?user.address:'' %></textarea></label>
+            <label class="co-wide">Order note (optional)<textarea name="note" rows="2" placeholder="Anything we should know?"></textarea></label>
+          </div>
+        </section>
+
+        <section class="co-card co-cod selected" id="codCard" onclick="selectPayOption('cod')">
+          <div class="co-card-head">
+            <span class="co-radio" aria-hidden="true"></span>
+            <div>
+              <h2>Cash on Delivery (COD)</h2>
+              <p>Pay only the delivery charge now. Pay the product amount when you receive your parcel.</p>
+            </div>
+            <span class="co-badge green">★ Popular</span>
+          </div>
+          <div class="co-cod-grid">
+            <div class="co-paynow-box">
+              <small>Pay Now – Delivery Charge</small>
+              <b class="co-big-green">৳<%= settings.deliveryInside %></b>
+              <button type="button" class="co-green-btn" onclick="selectPayOption('cod');document.getElementById('senderNumber')?.focus()">📞 Pay Delivery Charge ৳<%= settings.deliveryInside %></button>
+            </div>
+            <div id="codPaySlot"></div>
+          </div>
+          <div class="co-remaining">
+            <span class="bag-coupon-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3.4 11 3.6 12 8zm0 0s4.5.2 4.5-2.4C16.5 3.4 13 3.6 12 8z"/></svg></span>
+            <div><b>Pay on Delivery</b><br><small>Remaining product amount: <b class="co-remaining-amt" id="coRemaining">৳0</b></small></div>
+          </div>
+        </section>
+
+        <section class="co-card co-online" id="onlineCard" onclick="selectPayOption('online')">
+          <div class="co-card-head">
+            <span class="co-radio" aria-hidden="true"></span>
+            <div>
+              <h2>Full Online Payment</h2>
+              <p>Pay the complete order amount online now.</p>
+            </div>
+            <span class="co-badge blue">★ Pay 100% Now</span>
+          </div>
+          <div class="co-online-grid">
+            <div>
+              <div class="bag-row"><span id="coOnlineSubtotalLabel">Product Subtotal (0 items)</span><b id="coOnlineSubtotal">৳0</b></div>
+              <div class="bag-row"><span>Delivery Charge</span><b>৳<%= settings.deliveryInside %></b></div>
+              <div class="bag-row"><span>Discount</span><b id="coOnlineDiscount">−৳0</b></div>
+              <div class="bag-row bag-total co-online-total"><span>Total Payable Now</span><b id="coOnlineTotal">৳0</b></div>
+              <button type="submit" class="co-blue-btn" id="coPayOnlineBtn" onclick="selectPayOption('online')">💳 Pay Online</button>
+            </div>
+            <div>
+              <p class="co-methods-title">Available Payment Methods</p>
+              <div class="co-methods">
+                <button type="button" class="co-method on" data-method="bKash" onclick="selectPayMethod('bKash')"><span class="co-logo bkash">bKash</span></button>
+                <button type="button" class="co-method" data-method="Nagad" onclick="selectPayMethod('Nagad')"><span class="co-logo nagad">Nagad</span></button>
+                <button type="button" class="co-method" data-method="Rocket" onclick="selectPayMethod('Rocket')"><span class="co-logo rocket">Rocket</span></button>
+                <span class="co-method disabled"><span class="co-logo visa">VISA</span><small>Coming Soon</small></span>
+                <span class="co-method disabled"><span class="co-logo mc">●●</span><small>Coming Soon</small></span>
+              </div>
+              <div class="co-qr">
+                <span class="co-qr-icon" aria-hidden="true">▦</span>
+                <div><b>Bangla QR</b><br><span class="co-qr-badge">Coming Soon</span></div>
+              </div>
+              <div id="onlinePaySlot"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="advance-note co-advance">
+          <b>⚠ Delivery charge must be paid in advance</b><br>
+          <small>To confirm your order, please pay only the delivery charge in advance (or the full amount online). Once the delivery charge is sent, it cannot be refunded in any way.</small>
+        </div>
+        <label class="co-terms"><input type="checkbox" name="agree" required>
+          <span>I agree to the <a href="/terms" target="_blank">Terms &amp; Conditions</a> and <a href="/privacy" target="_blank">Privacy Policy</a></span></label>
+      </div>
+
+      <aside>
+        <div class="bag-summary co-summary">
+          <div class="bag-summary-head">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 7V6a6 6 0 1 1 12 0v1h3l-1.2 14.1a1 1 0 0 1-1 .9H5.2a1 1 0 0 1-1-.9L3 7h3zm2 0h8V6a4 4 0 1 0-8 0v1z"/></svg>
+            <h2>Order Summary</h2>
+          </div>
+          <div class="bag-summary-body">
+            <div id="coItems"></div>
+            <div class="bag-row"><span id="coSubtotalLabel">Subtotal (0 items)</span><b id="coSubtotal">৳0</b></div>
+            <div class="bag-row"><span>Delivery Charge</span><b>৳<%= settings.deliveryInside %></b></div>
+            <div class="bag-row"><span>Discount</span><b id="coDiscount">−৳0</b></div>
+            <p class="co-coupon-note" id="coCouponNote"></p>
+            <div class="co-grand"><span>Total Order Amount</span><b id="coTotal">৳0</b></div>
+          </div>
+        </div>
+        <div class="co-secure-box">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.6-3-3 1.4-1.4 1.6 1.6 4-4 1.4 1.4-5.4 5.4z"/></svg>
+          <div><b>Your Payment is 100% Secure</b><br><small>Shop with confidence at INAAYA WORLD</small></div>
+        </div>
+      </aside>
+    </div>
+  </form>
+
+  <!-- Shared Send Money details; JS moves this into the selected payment card -->
+  <div id="payDetails" class="co-pay-details">
+    <p class="co-send-title">Send Money via <span id="sendMethodName">bKash</span></p>
+    <div class="co-method-chips" role="group" aria-label="Send money method">
+      <button type="button" class="co-chip on" data-method="bKash" onclick="selectPayMethod('bKash')">bKash</button>
+      <button type="button" class="co-chip" data-method="Nagad" onclick="selectPayMethod('Nagad')">Nagad</button>
+      <button type="button" class="co-chip" data-method="Rocket" onclick="selectPayMethod('Rocket')">Rocket</button>
+    </div>
+    <p class="co-number-label"><span id="numberMethodName">bKash</span> Number</p>
+    <div class="co-number-row">
+      <b class="co-number" id="payNumber"><%= settings.phone %></b>
+      <button type="button" class="co-copy" onclick="copyPayNumber(this)">⧉ Copy</button>
+    </div>
+    <div class="co-fields co-pay-fields">
+      <label><span id="senderLabel">Sender bKash Number</span><input name="senderNumber" id="senderNumber" form="coMain" placeholder="Enter your number" required></label>
+      <label>Transaction ID (TrxID)<input name="trxId" id="trxId" form="coMain" placeholder="Enter your TrxID" required></label>
+    </div>
+    <button type="submit" class="co-submit-btn" id="coSubmitBtn" form="coMain">🔒 Submit Delivery Payment</button>
+    <p class="co-pending-note">Payment will remain Pending Verification until admin approval.</p>
+  </div>
+
+  <div class="bag-trust co-trust">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 6h12v11H2zM14 10h4l3 3v4h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><span>Fast Delivery<br>Across Bangladesh</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg><span>Secure Payment<br>&amp; Shopping</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2.5" y="13" width="4" height="7" rx="2"/><rect x="17.5" y="13" width="4" height="7" rx="2"/><path d="M19.5 20a4 4 0 0 1-4 2h-2"/></svg><span>24/7 Customer<br>Support</span></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20.5S3.5 15.4 3.5 9.6A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.5 2.9c0 5.8-8.5 10.9-8.5 10.9z"/></svg><span>Happy Customers<br>Always</span></div>
+  </div>
+  <a class="bag-continue" href="/cart">← Back to Cart</a>
+</main>
+<%- include('partials/cart-drawer') %>
+<%- include('partials/footer') %>
