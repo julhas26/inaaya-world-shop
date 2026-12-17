@@ -39,6 +39,7 @@ export function filterProducts(list, q = {}) {
   if (q.max) out = out.filter(p => p.price <= Number(q.max));
   if (q.size) out = out.filter(p => p.sizes.includes(q.size));
   if (q.colour) out = out.filter(p => p.colours.includes(q.colour));
+  if (q.stock === 'in') out = out.filter(p => p.stock === null || p.stock > 0);
   return sortProducts(out, q.sort || 'newest');
 }
 const filterOptions = (list) => ({
