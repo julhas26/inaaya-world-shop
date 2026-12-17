@@ -903,3 +903,8 @@ footer{margin-top:0}
 .hero-highlights small{font-size:11px}
 .hero-slides{min-height:240px;height:240px}
 }
+/* Hero image toward round, less than half, button fill */
+.home-hero-inner{grid-template-columns:1.08fr .92fr}
+.hero-slide,.hero-slide:first-child{object-position:58% 8%}
+.home-hero-text .btn,.home-hero-text a.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 38px;border-radius:999px;background:#850B4B;color:#fff;font-weight:700}
+@media(max-width:900px){.home-hero-inner{grid-template-columns:1fr}.hero-slide{object-position:62% 5%}}
