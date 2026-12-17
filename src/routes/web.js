@@ -23,6 +23,8 @@ r.get('/privacy', (req,res)=>res.render('policy',{kind:'privacy'}));
 r.get('/about', (req,res)=>res.render('policy',{kind:'about'}));
 r.get('/contact', (req,res)=>res.render('policy',{kind:'contact'}));
 r.get('/return', (req,res)=>res.render('policy',{kind:'return'}));
+r.get('/faq', (req,res)=>res.render('policy',{kind:'faq'}));
+r.get('/shipping', (req,res)=>res.render('policy',{kind:'shipping'}));
 r.get('/wishlist', wishlistPage);
 r.get('/cart', (req,res)=>res.render('cart',{title:'Your Shopping Bag — INAAYA WORLD'}));
 r.get('/api/products', apiProducts);
