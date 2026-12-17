@@ -24,16 +24,15 @@
 <section class="section cat-shortcuts-section">
   <div class="cat-shortcuts">
     <% const shortcuts = [
-      ['Saree','/women?cat=Saree','Saree'],['Girls Dress','/kids?cat=Girls%20Clothing','Girls Clothing'],
-      ['Boys Fashion','/kids?cat=Boys%20Clothing','Boys Clothing'],['Kurti','/women?cat=Kurti','Kurti'],
-      ['Abaya','/women?cat=Abaya','Abaya'],['Hijab','/women?cat=Hijab','Hijab'],
-      ['Baby Dress','/baby?cat=Baby%20Clothing','Baby Clothing'],["Men's Fashion",'/men','Panjabi'],
-      ['Beauty','/beauty','Cosmetics']
+      ['Saree','/women?cat=Saree','cat-saree'],['Girls Dress','/kids?cat=Girls%20Clothing','cat-girls-dress'],
+      ['Boys Fashion','/kids?cat=Boys%20Clothing','cat-boys-fashion'],['Kurti','/women?cat=Kurti','cat-kurti'],
+      ['Abaya','/women?cat=Abaya','cat-abaya'],['Hijab','/women?cat=Hijab','cat-hijab'],
+      ['Baby Dress','/baby?cat=Baby%20Clothing','cat-baby-dress'],["Men's Fashion",'/men','cat-mens-fashion'],
+      ['Beauty','/beauty','cat-beauty']
     ]; %>
-    <% shortcuts.forEach(([label, href, cat]) => { const p = products.find(x => x.cat === cat && x.images && x.images.length); %>
+    <% shortcuts.forEach(([label, href, img]) => { %>
     <a class="cat-shortcut" href="<%= href %>">
-      <% if (p) { %><img src="<%= p.images[0] %>" alt="<%= label %>" loading="lazy">
-      <% } else { %><span class="cat-shortcut-fallback">✿</span><% } %>
+      <img src="/images/<%= img %>.webp" alt="<%= label %>" loading="lazy">
       <small><%= label %></small>
     </a>
     <% }) %>
@@ -52,11 +51,14 @@
       <% bestSellers.slice(0,4).forEach(p=>{ %><%- include('partials/product-card',{p}) %><% }) %>
     </div>
     <aside class="offer-banner">
-      <span class="offer-ribbon">Special Offer</span>
-      <p class="offer-big">5% OFF</p>
-      <p>On website orders with code</p>
-      <p class="offer-code"><%= settings.promo3Code || 'INAAYAWORLD26' %></p>
-      <a class="btn offer-btn" href="/shop">Shop Now →</a>
+      <div class="offer-text">
+        <span class="offer-ribbon">Special Offer</span>
+        <p class="offer-big">5% OFF</p>
+        <p>On website orders with code</p>
+        <p class="offer-code"><%= settings.promo3Code || 'INAAYAWORLD26' %></p>
+        <a class="btn offer-btn" href="/shop">Shop Now →</a>
+      </div>
+      <img class="offer-img" src="/images/offer-girl.webp" alt="INAAYA WORLD special offer" loading="lazy">
     </aside>
   </div>
   <% } %>
@@ -139,17 +141,23 @@
   <% } %>
 </section>
 
-<section class="section newsletter" id="newsletter">
-  <div class="newsletter-card" data-aos="fade-up">
-    <p class="eyebrow center">Newsletter</p>
-    <h2>Subscribe to Our Newsletter</h2>
-    <p class="sub">Get the latest updates and exclusive offers.</p>
-    <% if (newsletterMsg==='ok') { %><p class="ok-msg">Thank you! You are subscribed to INAAYA WORLD updates.</p><% } %>
+<section class="newsletter-bar" id="newsletter">
+  <div class="newsletter-bar-inner">
+    <div class="newsletter-label"><span class="newsletter-icon">✉</span>
+      <span><b>Subscribe to Our Newsletter</b><small>Get the latest updates and exclusive offers.</small></span>
+    </div>
+    <% if (newsletterMsg==='ok') { %><p class="ok-msg">Thank you! You are subscribed.</p><% } %>
     <% if (newsletterMsg==='invalid') { %><p class="err">Please enter a valid email address.</p><% } %>
     <form class="newsletter-form" method="post" action="/newsletter">
       <input type="email" name="email" placeholder="Enter your email address" required aria-label="Email address">
       <button class="btn" type="submit">Subscribe</button>
     </form>
+    <div class="follow-us"><b>Follow Us:</b>
+      <a href="<%= settings.facebook %>" aria-label="Facebook">f</a>
+      <a href="<%= settings.youtube %>" aria-label="YouTube">▶</a>
+      <a href="<%= settings.instagram %>" aria-label="Instagram">◎</a>
+      <a href="<%= settings.tiktok %>" aria-label="TikTok">♪</a>
+    </div>
   </div>
 </section>
 
