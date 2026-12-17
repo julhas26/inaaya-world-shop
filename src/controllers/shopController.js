@@ -182,3 +182,5 @@ export const menPage = categoryPage('Men', MEN_CATS, '/men');
 export const kidsPage = categoryPage('Kids', KIDS_CATS, '/kids');
 export const babyPage = categoryPage('Baby', BABY_CATS, '/baby');
 export const beautyPage = categoryPage('Beauty', BEAUTY_CATS, '/beauty');
+
+export const offersPage=(req,res)=>{const visible=Product.visible().filter(p=>p.old>p.price);res.render('shop',{products:filterProducts(visible,req.query),allProducts:visible,filters:req.query,options:filterOptions(visible),pageTitle:'Offers'});};
