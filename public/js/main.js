@@ -19,6 +19,9 @@ try {
 } catch { cart = []; }
 const saveCart = () => localStorage.setItem('inaaya_cart', JSON.stringify(cart));
 const productById = (id) => (window.PRODUCTS || []).find(p => p.id == id);
+const escHtml = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stockOf = (p) => (!p || p.stock === null || p.stock === undefined || p.stock === '') ? Infinity : Number(p.stock);
+const qtyInCart = (id) => cart.filter(l => l.id == id).reduce((s, l) => s + l.qty, 0);
 function toggleCart() { document.getElementById('drawer')?.classList.toggle('open'); }
 
 function requireLoginFor(id, opts) {
@@ -28,7 +31,13 @@ function requireLoginFor(id, opts) {
   document.body.appendChild(m);
 }
 function addLine(id, opts = {}) {
-  const qty = Math.max(1, Number(opts.qty) || 1);
+  let qty = Math.max(1, Number(opts.qty) || 1);
+  const stock = stockOf(productById(id));
+  if (qtyInCart(id) + qty > stock) {
+    qty = stock - qtyInCart(id);
+    if (qty < 1) { showToast('Out of stock'); return; }
+    showToast('Only ' + stock + ' in stock');
+  }
   const key = l => [l.id, l.size || '', l.colour || '', l.age || ''].join('|');
   const line = { id: Number(id), qty, size: opts.size || '', colour: opts.colour || '', age: opts.age || '' };
   const existing = cart.find(l => key(l) === key(line));
@@ -44,8 +53,7 @@ function buyNow(id) {
   const opts = pickedOptions();
   if (!window.LOGGED_IN) return requireLoginFor(id, opts);
   addLine(id, opts);
-  document.getElementById('drawer')?.classList.add('open');
-  document.querySelector('#drawer input[name="name"]')?.focus();
+  location.href = '/checkout';
 }
 // Product page option pickers
 function pickOpt(btn) {
@@ -63,44 +71,226 @@ function chgPickQty(d) {
 }
 function addPicked(id) { addToCart(id, pickedOptions()); }
 
-function removeFromCart(i){cart.splice(i,1);saveCart();renderCart();showToast('Removed from Cart')}
+function removeFromCart(i){
+  if (!confirm('Remove this product from your bag?')) return;
+  cart.splice(i,1); saveCart(); renderCart(); showToast('Removed from Cart');
+}
 function chgQty(index, d) {
-  cart[index].qty += d;
-  if (cart[index].qty < 1) cart[index].qty = 1;
+  const line = cart[index]; if (!line) return;
+  if (d > 0) {
+    const stock = stockOf(productById(line.id));
+    if (qtyInCart(line.id) + d > stock) { showToast('Only ' + stock + ' in stock'); return; }
+  }
+  line.qty += d;
+  if (line.qty < 1) line.qty = 1;
   saveCart(); renderCart();
 }
 function renderCart() {
   const count = cart.reduce((s, l) => s + l.qty, 0);
   const badge = document.getElementById('cartCount');
   if (badge) { badge.textContent = count; badge.style.display = count ? "" : "none"; }
-  const box = document.getElementById('cartItems'); if (!box) return;
+  const box = document.getElementById('cartItems'); if (!box) { renderCartPage(); renderCheckoutPage(); return; }
   let sub = 0, html = '';
   cart.forEach((l, i) => {
     const p = productById(l.id); if (!p) return;
     sub += p.price * l.qty;
     const variant = [l.size, l.colour, l.age].filter(Boolean).join(' / ');
-    html += `<div class="item">${p.images&&p.images.length?`<img src="${p.images[0]}" style="width:56px;height:56px;object-fit:cover;border-radius:12px">`:`<div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,${p.c1},${p.c2})"></div>`}<div><b>${p.name}</b>${variant ? `<br><small>${variant}</small>` : ''}<br>৳${p.price} × ${l.qty} = <b>৳${p.price * l.qty}</b></div>
+    html += `<div class="item">${p.images&&p.images.length?`<img src="${p.images[0]}" style="width:56px;height:56px;object-fit:cover;border-radius:12px">`:`<div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,${p.c1},${p.c2})"></div>`}<div><b>${escHtml(p.name)}</b>${variant ? `<br><small>${escHtml(variant)}</small>` : ''}<br>৳${p.price} × ${l.qty} = <b>৳${p.price * l.qty}</b></div>
       <div class="qty"><button type="button" onclick="chgQty(${i},-1)">−</button> ${l.qty}
       <button type="button" onclick="chgQty(${i},1)">+</button></div><button type="button" class="remove-item" onclick="removeFromCart(${i})">×</button></div>`;
   });
   box.innerHTML = html || '<p>Cart is empty.</p>';
   const zone = document.getElementById('zone');
-  const delivery = zone ? Number(zone.value) : 0;
-  const code = (document.getElementById('promo')?.value || '').trim().toUpperCase();
   const st = window.SETTINGS || {};
-  let discount = 0;
-  if (code && code === st.promo1Code) discount = Math.round(sub * (st.promo1Percent || 0) / 100);
-  else if (code && code === st.promo2Code) discount = Math.min(st.promo2Amount || 0, sub);
-  else if (code && code === (st.promo3Code || 'INAAYAWORLD26')) discount = Math.round(sub * (st.promo3Percent || 5) / 100);
+  const delivery = zone ? Number(zone.value) : (Number(st.deliveryInside) || 150);
+  const promoEl = document.getElementById('promo');
+  if (promoEl && document.activeElement === promoEl)
+    localStorage.setItem('inaaya_promo', promoEl.value.trim().toUpperCase());
+  const code = (localStorage.getItem('inaaya_promo') || '').trim().toUpperCase();
+  if (promoEl && document.activeElement !== promoEl && promoEl.value !== code) promoEl.value = code;
+  const discount = calcDiscount(sub, code);
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   set('subTotal', '৳' + sub); set('delCharge', '৳' + delivery);
   set('disAmt', '−৳' + discount); var total=sub+delivery-discount; set('grandTotal', '৳' + total);
   var pm=document.getElementById('paymentMethod')?.value||''; var full=pm.startsWith('Online Payment');
   set('payNow','৳'+(full?total:delivery)); set('payLater','৳'+(full?0:total-delivery));
+  renderCartPage({ sub, discount, delivery, count });
+  renderCheckoutPage({ sub, discount, delivery, count });
 }
+
+function calcDiscount(sub, code) {
+  const st = window.SETTINGS || {};
+  code = String(code || '').trim().toUpperCase();
+  if (!code || sub <= 0) return 0;
+  if (code === st.promo1Code) return Math.round(sub * (st.promo1Percent || 0) / 100);
+  if (code === st.promo2Code) return Math.min(st.promo2Amount || 0, sub);
+  if (code === (st.promo3Code || 'INAAYAWORLD26')) return Math.round(sub * (st.promo3Percent || 5) / 100);
+  return 0;
+}
+function isValidCoupon(code) {
+  const st = window.SETTINGS || {};
+  code = String(code || '').trim().toUpperCase();
+  return !!code && [st.promo1Code, st.promo2Code, st.promo3Code || 'INAAYAWORLD26'].includes(code);
+}
+let couponMsg = null; // {ok:boolean} — text is rebuilt with live amounts
+function applyCoupon() {
+  const input = document.getElementById('couponInput'); if (!input) return;
+  const code = input.value.trim().toUpperCase();
+  if (!code) { couponMsg = { ok: false, text: 'Please enter a coupon code.' }; renderCart(); return; }
+  if (isValidCoupon(code)) {
+    localStorage.setItem('inaaya_promo', code);
+    couponMsg = { ok: true };
+  } else {
+    localStorage.removeItem('inaaya_promo');
+    couponMsg = { ok: false, text: 'This coupon code is not valid.' };
+  }
+  renderCart();
+}
+function proceedToCheckout() {
+  if (!cart.length) return;
+  const oos = cart.some(l => { const p = productById(l.id); return p && stockOf(p) <= 0; });
+  if (oos) { showToast('An item in your bag is out of stock'); return; }
+  if (!window.LOGGED_IN) { location.href = '/auth?tab=login&next=' + encodeURIComponent('/checkout'); return; }
+  location.href = '/checkout';
+}
+function renderCartPage(totals) {
+  const main = document.getElementById('bagMain'); if (!main) return;
+  const st = window.SETTINGS || {};
+  const lines = cart.map((l, i) => ({ l, i, p: productById(l.id) })).filter(x => x.p);
+  const count = lines.reduce((s, x) => s + x.l.qty, 0);
+  const sub = totals ? totals.sub : lines.reduce((s, x) => s + x.p.price * x.l.qty, 0);
+  const delivery = totals ? totals.delivery : (Number(st.deliveryInside) || 150);
+  const code = (localStorage.getItem('inaaya_promo') || '').trim().toUpperCase();
+  const discount = totals ? totals.discount : calcDiscount(sub, code);
+  const msg = document.getElementById('bagCountMsg');
+  if (msg) msg.textContent = 'You have ' + count + ' beautiful item' + (count === 1 ? '' : 's') + ' in your bag.';
+  const empty = document.getElementById('bagEmpty');
+  if (!lines.length) { main.hidden = true; if (empty) empty.hidden = false; return; }
+  main.hidden = false; if (empty) empty.hidden = true;
+  document.getElementById('bagItems').innerHTML = lines.map(({ l, i, p }) => {
+    const stock = stockOf(p);
+    const badge = stock <= 0 ? '<span class="bag-stock out">✕ Out of Stock</span>'
+      : (l.qty > stock ? '<span class="bag-stock low">Only ' + stock + ' left</span>'
+      : '<span class="bag-stock">✓ In Stock</span>');
+    const sku = p.sku || ('IW-' + String(p.id).padStart(4, '0'));
+    const colour = l.colour || (Array.isArray(p.colours) && p.colours[0]) || 'As shown';
+    const size = l.size || l.age || ((Array.isArray(p.sizes) && p.sizes.length) ? '—' : 'Free Size');
+    const img = (p.images && p.images.length)
+      ? '<img class="bag-card-img" src="' + escHtml(p.images[0]) + '" alt="' + escHtml(p.name) + '">'
+      : '<div class="bag-card-img bag-card-img-fallback" style="background:linear-gradient(135deg,' + escHtml(p.c1 || '#6d144f') + ',' + escHtml(p.c2 || '#3d0a2e') + ')">' + escHtml(p.cat || '') + '</div>';
+    return '<article class="bag-card">' + img + badge +
+      '<div class="bag-card-info"><h3>' + escHtml(p.name) + '</h3>' +
+      '<p class="bag-meta">SKU: ' + escHtml(sku) + '<br>Color: ' + escHtml(colour) + '<br>Size: ' + escHtml(size) + '</p>' +
+      '<p class="bag-price">৳' + Number(p.price).toLocaleString('en-IN') +
+        (p.old > p.price ? '<s>৳' + Number(p.old).toLocaleString('en-IN') + '</s>' : '') + '</p>' +
+      '<div class="bag-card-actions">' +
+        '<span class="bag-qty"><button type="button" aria-label="Decrease quantity" onclick="chgQty(' + i + ',-1)">−</button><b>' + l.qty + '</b>' +
+        '<button type="button" aria-label="Increase quantity" onclick="chgQty(' + i + ',1)">+</button></span>' +
+        '<button type="button" class="bag-remove" onclick="removeFromCart(' + i + ')">' +
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v6M14 11v6"/></svg>Remove</button>' +
+      '</div></div></article>';
+  }).join('');
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const fmt = (n) => '৳' + Number(n).toLocaleString('en-IN');
+  set('sumSubtotalLabel', 'Subtotal (' + count + ' item' + (count === 1 ? '' : 's') + ')');
+  set('sumSubtotal', fmt(sub));
+  set('sumDelivery', fmt(delivery));
+  set('sumDiscount', '−' + fmt(discount));
+  set('sumTotal', fmt(sub + delivery - discount));
+  const proceed = document.getElementById('proceedBtn');
+  if (proceed) proceed.disabled = lines.some(x => stockOf(x.p) <= 0);
+  const input = document.getElementById('couponInput');
+  if (input && document.activeElement !== input) input.value = code;
+  const cmsg = document.getElementById('couponMsg');
+  if (cmsg) {
+    if (couponMsg && couponMsg.ok) { cmsg.className = 'bag-coupon-msg ok'; cmsg.textContent = '✓ Coupon applied — you saved ' + fmt(discount) + '.'; }
+    else if (couponMsg) { cmsg.className = 'bag-coupon-msg err'; cmsg.textContent = couponMsg.text; }
+    else if (code && isValidCoupon(code) && discount > 0) { cmsg.className = 'bag-coupon-msg ok'; cmsg.textContent = '✓ Coupon ' + code + ' applied — you saved ' + fmt(discount) + '.'; }
+    else { cmsg.className = 'bag-coupon-msg'; cmsg.textContent = ''; }
+  }
+}
+
+
+let payOption = 'cod';   // 'cod' | 'online'
+let payMethod = 'bKash'; // bKash | Nagad | Rocket (Send Money)
+function selectPayOption(opt) {
+  payOption = opt;
+  document.getElementById('codCard')?.classList.toggle('selected', opt === 'cod');
+  document.getElementById('onlineCard')?.classList.toggle('selected', opt === 'online');
+  const details = document.getElementById('payDetails');
+  const slot = document.getElementById(opt === 'cod' ? 'codPaySlot' : 'onlinePaySlot');
+  if (details && slot && details.parentElement !== slot) slot.appendChild(details);
+  const submit = document.getElementById('coSubmitBtn');
+  if (submit) submit.textContent = opt === 'cod' ? '🔒 Submit Delivery Payment' : '🔒 Submit Full Payment';
+  const pm = document.getElementById('coPaymentMethod');
+  if (pm) pm.value = opt === 'cod' ? 'Cash on Delivery' : 'Online Payment — ' + payMethod;
+}
+function selectPayMethod(method) {
+  payMethod = method;
+  document.querySelectorAll('.co-chip,.co-method[data-method]').forEach(el =>
+    el.classList.toggle('on', el.dataset.method === method));
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('sendMethodName', method); set('numberMethodName', method);
+  set('senderLabel', 'Sender ' + method + ' Number');
+  selectPayOption(payOption);
+}
+function copyPayNumber(btn) {
+  const num = document.getElementById('payNumber')?.textContent.trim() || '';
+  const done = () => { const old = btn.textContent; btn.textContent = '✓ Copied'; setTimeout(() => btn.textContent = old, 1600); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(num).then(done).catch(() => showToast(num));
+  else showToast(num);
+}
+function renderCheckoutPage(totals) {
+  const main = document.getElementById('coMain'); if (!main) return;
+  const st = window.SETTINGS || {};
+  const lines = cart.map((l, i) => ({ l, i, p: productById(l.id) })).filter(x => x.p);
+  const count = lines.reduce((s, x) => s + x.l.qty, 0);
+  const sub = totals ? totals.sub : lines.reduce((s, x) => s + x.p.price * x.l.qty, 0);
+  const delivery = totals ? totals.delivery : (Number(st.deliveryInside) || 150);
+  const code = (localStorage.getItem('inaaya_promo') || '').trim().toUpperCase();
+  const discount = totals ? totals.discount : calcDiscount(sub, code);
+  const total = sub + delivery - discount;
+  const empty = document.getElementById('coEmpty');
+  if (!lines.length) { main.hidden = true; if (empty) empty.hidden = false; return; }
+  main.hidden = false; if (empty) empty.hidden = true;
+  selectPayOption(payOption);
+  document.getElementById('coItems').innerHTML = lines.map(({ l, i, p }) => {
+    const colour = l.colour || (Array.isArray(p.colours) && p.colours[0]) || 'As shown';
+    const size = l.size || l.age || ((Array.isArray(p.sizes) && p.sizes.length) ? '—' : 'Free Size');
+    const img = (p.images && p.images.length)
+      ? '<img src="' + escHtml(p.images[0]) + '" alt="' + escHtml(p.name) + '">'
+      : '<div class="co-item-fallback" style="background:linear-gradient(135deg,' + escHtml(p.c1 || '#6d144f') + ',' + escHtml(p.c2 || '#3d0a2e') + ')">' + escHtml(p.cat || '') + '</div>';
+    return '<div class="co-item">' + img +
+      '<div><h4>' + escHtml(p.name) + '</h4>' +
+      '<small>Color: ' + escHtml(colour) + '<br>Size: ' + escHtml(size) + '</small>' +
+      '<p class="co-item-price">৳' + Number(p.price).toLocaleString('en-IN') + '</p>' +
+      '<small>Qty: ' + l.qty + '</small></div>' +
+      '<button type="button" class="co-item-remove" aria-label="Remove item" onclick="removeFromCart(' + i + ')">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v6M14 11v6"/></svg></button></div>';
+  }).join('');
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const fmt = (n) => '৳' + Number(n).toLocaleString('en-IN');
+  const label = 'Subtotal (' + count + ' item' + (count === 1 ? '' : 's') + ')';
+  set('coSubtotalLabel', label); set('coOnlineSubtotalLabel', 'Product ' + label);
+  set('coSubtotal', fmt(sub)); set('coOnlineSubtotal', fmt(sub));
+  set('coDiscount', '−' + fmt(discount)); set('coOnlineDiscount', '−' + fmt(discount));
+  set('coTotal', fmt(total)); set('coOnlineTotal', fmt(total));
+  set('coRemaining', fmt(sub - discount));
+  set('coCouponNote', discount > 0 && code ? '✓ Coupon ' + code + ' applied' : '');
+  const payBtn = document.getElementById('coPayOnlineBtn');
+  if (payBtn) payBtn.textContent = '💳 Pay Online – ' + fmt(total);
+  const promoField = document.getElementById('coPromo');
+  if (promoField) promoField.value = code;
+}
+
 function prepareCheckout() {
   if (!cart.length) { alert('Cart is empty'); return false; }
-  document.getElementById('itemsField').value = JSON.stringify(cart);
+  if (cart.some(l => { const p = productById(l.id); return p && stockOf(p) <= 0; })) {
+    alert('An item in your bag is out of stock'); return false;
+  }
+  document.querySelectorAll('input[name="items"]').forEach(el => el.value = JSON.stringify(cart));
+  const code = (localStorage.getItem('inaaya_promo') || '').trim().toUpperCase();
+  document.querySelectorAll('input[name="promo"]').forEach(el => { if (el.type === 'hidden') el.value = code; });
   return true;
 }
 function initCart() {
