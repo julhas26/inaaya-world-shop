@@ -961,3 +961,5 @@ footer{margin-top:0}
 /* Welcome heading eye-catching */
 .hero-script{font-size:38px;color:#850B4B;text-shadow:0 2px 0 #fff,0 6px 18px rgba(212,175,55,.55)}
 .home-hero h1{background:linear-gradient(90deg,#850B4B,#c2186b,#D4AF37);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px rgba(133,11,75,.25))}
+.offer-text{padding-left:22px}
+.offer-big{font-size:44px}
