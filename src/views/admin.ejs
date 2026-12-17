@@ -11,6 +11,7 @@
     <div class="stat" data-aos="zoom-in" data-aos-delay="80"><small>TOTAL SALES (from the beginning)</small><div class="big">৳<%= stats.totalSell %></div></div>
     <div class="stat" data-aos="zoom-in" data-aos-delay="160"><small>PENDING AMOUNT (not received yet)</small><div class="big">৳<%= stats.pendingAmt %></div></div>
     <div class="stat" data-aos="zoom-in" data-aos-delay="240"><small>TOTAL ORDERS</small><div class="big"><%= stats.totalOrders %></div></div>
+    <div class="stat"><small>TODAY UNIQUE VISITORS</small><div class="big"><%= daily.length?daily[0].visitors:0 %></div></div>
   </div>
 
   <form class="filters" method="get" action="/admin">
