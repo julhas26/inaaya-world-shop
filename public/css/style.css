@@ -392,3 +392,7 @@ body{background:linear-gradient(180deg,#fff7fa,#fff)}
 .checkout{background:#2a0a1e;color:#e8c87a;border-radius:16px}
 #paymentMethod{border:2px solid #e8c87a;border-radius:16px;padding:14px;font-size:16px;background:#fff8f2}
 .trx-box{background:#fff;border:1px solid #f0e2ea;border-radius:16px;padding:14px}
+.drawer{border-radius:28px 0 0 28px}
+.item{border-radius:20px;padding:14px}
+.item img{border-radius:16px}
+.checkout{border-radius:18px;padding:16px;font-size:17px}
