@@ -24,6 +24,7 @@ r.get('/about', (req,res)=>res.render('policy',{kind:'about'}));
 r.get('/contact', (req,res)=>res.render('policy',{kind:'contact'}));
 r.get('/return', (req,res)=>res.render('policy',{kind:'return'}));
 r.get('/wishlist', wishlistPage);
+r.get('/cart', (req,res)=>res.render('cart',{title:'Your Shopping Bag — INAAYA WORLD'}));
 r.get('/api/products', apiProducts);
 r.get('/webhook/meta', webhookVerify);
 r.post('/webhook/meta', webhookReceive);
@@ -47,6 +48,7 @@ r.get('/account', requireLogin, auth.account);
 r.post('/account/profile', requireLogin, auth.updateProfile);
 r.post('/account/notifications/read', requireLogin, auth.markNotificationsRead);
 // Orders
+r.get('/checkout', requireLogin, (req,res)=>res.render('checkout',{title:'Checkout — INAAYA WORLD', error:req.query.error||''}));
 r.post('/checkout', requireLogin, order.checkout);
 r.get('/memo/:billNo', order.memo);
 r.get('/track', order.trackPage);
