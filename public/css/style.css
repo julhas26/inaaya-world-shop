@@ -979,3 +979,4 @@ footer{margin-top:0}
 .offer-banner-new{padding:0;overflow:hidden}.offer-banner-new img{width:100%;height:100%;object-fit:cover;display:block}
 .card,.offer-banner{height:100%}
 .card img,.offer-banner-new img{aspect-ratio:4/5;object-fit:cover}
+.cat-shortcut span,.cat-shortcut b{color:#850B4B!important;background:rgba(255,255,255,.92);padding:2px 8px;border-radius:99px}
