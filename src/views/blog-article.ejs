@@ -3,8 +3,8 @@
 <div style="background:#F8C9DC;padding:20px;border-radius:20px"><h2>Check Your Size</h2>
 <label>উচ্চতা ফুট <input id="ft" type="number" value="5"></label> <label>ইঞ্চি <input id="inch" type="number" value="2"></label><br>
 <label>বডি/বুকের মাপ (ইঞ্চি) <input id="body" type="number" value="40"></label><br>
-<select id="shoe"><option value="0">ফ্ল্যাট জুতা</option><option value="2">হিল</option></select>
-<select id="len"><option value="0">গোড়ালির কাছে</option><option value="2">মাটি ছুঁই ছুঁই</option></select>
+<label>জুতা</label><select id="shoe"><option value="0">ফ্ল্যাট জুতা</option><option value="2">হিল</option></select>
+<label>বোরকার লম্বা কেমন চান?</label><select id="len"><option value="0">গোড়ালির কাছে</option><option value="2">মাটি ছুঁই ছুঁই</option></select>
 <button class="btn" onclick="checkSize()">আমার সাইজ দেখুন</button><p id="result"></p></div>
 <script>function checkSize(){var h=+ft.value*12+ +inch.value;var s=Math.round((h-10)/2)*2+ +shoe.value+ +len.value;s=Math.max(50,Math.min(60,s));result.textContent='আপনার সাইজ: '+s+(+body.value>46?' — বডির মাপ বেশি, WhatsApp 01729-860253-এ নিশ্চিত হোন':' — ফ্রি সাইজ বডিতে আরামে হবে')+' WhatsApp: 01729-860253';}</script>
 <p><b>সতর্কতা:</b> এটা সাধারণ হিসাবের গাইড, অর্ডারের আগে পণ্যের বিবরণের মাপই শেষ কথা।</p>
