@@ -844,3 +844,7 @@ footer{margin-top:0}
 .home-hero-inner{grid-template-columns:.88fr 1.12fr}
 .hero-slide,.hero-slide:first-child{object-position:92% center}
 @media(max-width:900px){.home-hero-inner{grid-template-columns:1fr}.hero-slide{object-position:85% center}}
+/* Hero arch smaller radius so wife fits */
+.hero-slides{border-radius:130px 24px 24px 24px}
+.hero-slide,.hero-slide:first-child{object-position:88% center}
+@media(max-width:900px){.hero-slides{border-radius:90px 90px 18px 18px}.hero-slide{object-position:82% center}}
