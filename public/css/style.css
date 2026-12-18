@@ -994,3 +994,5 @@ footer{margin-top:0}
 .best-grid .card img{aspect-ratio:1/1}
 .card .thumb{aspect-ratio:4/5!important;width:100%}
 .card .thumb{height:250px!important}
+.dept-beauty{background:linear-gradient(150deg,#850B4B,#b03060)!important;color:#fff!important}
+.dept-beauty small,.dept-beauty .dept-cta{color:#fff!important}
