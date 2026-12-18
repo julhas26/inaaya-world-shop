@@ -993,3 +993,4 @@ footer{margin-top:0}
 .auth-box .card{padding:20px}
 .best-grid .card img{aspect-ratio:1/1}
 .card .thumb{aspect-ratio:4/5!important;width:100%}
+.card .thumb{height:250px!important}
