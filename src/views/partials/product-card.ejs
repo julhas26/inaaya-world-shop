@@ -14,7 +14,7 @@
   <div class="body">
     <h3><a href="/product/<%= p.id %>"><%= p.name %></a></h3>
     <div class="catname"><%= p.cat %><% if (p.fabric) { %> • <%= p.fabric %><% } %></div>
-    <% if (p.stock !== null) { %><div class="catname"><%= p.stock>0 ? "In Stock: "+p.stock+" pcs" : "Stock Out" %></div><% } %>
+    <div class="catname"><%= p.stock===null ? "In Stock" : (p.stock>0 ? "In Stock: "+p.stock+" pcs" : "Stock Out") %></div>
     <div class="price">৳<%= Number(p.price).toLocaleString('en-IN') %><% if (p.old > p.price) { %><s>৳<%= Number(p.old).toLocaleString('en-IN') %></s><% } %></div>
     <% if (p.demo) { %>
       <button class="add" onclick="showToast('Coming Soon — real collection is on its way!')">🛒 Add to Cart</button>
