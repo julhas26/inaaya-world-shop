@@ -1005,3 +1005,5 @@ footer{margin-top:0}
 .dept-baby{background:linear-gradient(150deg,#850B4B,#b03060)!important;color:#fff!important}
 .dept-baby small,.dept-baby .dept-cta{color:#fff!important}
 footer a[href*="t.me"]{color:#fff!important;background:#850B4B!important}
+.offer-banner-new img{object-fit:contain!important}
+.card h3{min-height:22px}
