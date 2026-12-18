@@ -1021,3 +1021,5 @@ footer a[href*="t.me"]{color:#fff!important;background:#850B4B!important}
 .offer-fill strong{font-size:42px;white-space:nowrap}
 .offer-fill em{font-size:13px;font-style:normal;word-break:break-all}
 .offer-fill b{white-space:nowrap;font-size:14px}
+.offer-banner-new a.offer-fill{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%}
+.offer-fill>*{display:block!important;width:100%;text-align:center}
