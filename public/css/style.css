@@ -1007,3 +1007,5 @@ footer{margin-top:0}
 footer a[href*="t.me"]{color:#fff!important;background:#850B4B!important}
 .offer-banner-new img{object-fit:contain!important}
 .card h3{min-height:22px}
+.card .body{display:flex;flex-direction:column;flex:1}
+.card .price{margin-top:auto;padding-top:8px}
