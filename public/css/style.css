@@ -999,3 +999,9 @@ footer{margin-top:0}
 .offer-banner-new a{display:block;height:100%}
 .offer-banner-new img{height:100%!important;object-fit:cover}
 .offer-banner-new img{object-fit:contain!important;background:#850B4B}
+.offer-banner-new{background:#850B4B}
+.offer-banner-new img{object-fit:cover!important;object-position:center}
+.card .price{margin-top:auto}
+.dept-baby{background:linear-gradient(150deg,#850B4B,#b03060)!important;color:#fff!important}
+.dept-baby small,.dept-baby .dept-cta{color:#fff!important}
+footer a[href*="t.me"]{color:#fff!important;background:#850B4B!important}
