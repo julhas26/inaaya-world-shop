@@ -992,3 +992,4 @@ footer{margin-top:0}
 .offer-banner{max-width:calc(100% - 13px);justify-self:start;width:100%}
 .auth-box .card{padding:20px}
 .best-grid .card img{aspect-ratio:1/1}
+.card .thumb{aspect-ratio:4/5!important;width:100%}
