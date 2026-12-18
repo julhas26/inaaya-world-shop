@@ -1015,3 +1015,9 @@ footer a[href*="t.me"]{color:#fff!important;background:#850B4B!important}
 .offer-fill span{color:#D4AF37;letter-spacing:2px;font-weight:700}
 .offer-fill strong{font-size:54px;color:#D4AF37;line-height:1}
 .offer-fill b{background:#D4AF37;color:#850B4B;padding:10px 22px;border-radius:999px}
+.offer-fill{gap:18px;padding:20px 12px}
+.offer-fill span{font-size:15px}
+.offer-fill small{font-size:12px;letter-spacing:3px}
+.offer-fill strong{font-size:42px;white-space:nowrap}
+.offer-fill em{font-size:13px;font-style:normal;word-break:break-all}
+.offer-fill b{white-space:nowrap;font-size:14px}
